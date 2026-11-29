@@ -61,6 +61,9 @@ export const zhApps: Translation<typeof enApps> = {
 		"一座小小的寺院庭院：上香、跟着 lofi 节奏敲木鱼、放松心情。",
 	"apps.chuanhoWeb.signIn":
 		"无需账号即可游玩；在网站上选择登录，即可在任何设备上保留功德和房间。",
+	"apps.hanhtrinhWeb.description":
+		"你的职业记忆库：工作、每年收入（加密）、技能、未来几年的路线图，并通过 MCP 连接你自己的 AI。",
+	"apps.hanhtrinhWeb.signIn": "在网站上选择“登录”即可打开你自己的记忆库。",
 	"apps.kbWeb.description":
 		"涵盖各类主题的双语知识库，汇成一个宇宙，供你阅读、搜索并向 AI 提问。",
 	"apps.kbWeb.signIn":

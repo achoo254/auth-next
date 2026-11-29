@@ -139,7 +139,7 @@ function scribeMcp(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
 /**
  * Web apps listed only once their client is configured (their `webApps`
  * entry is set from the environment): Scribe, Web Nhanh, Tiểu Đệ,
- * Tử Vi, Clip, Chùa Nhỏ, Knowledge Base.
+ * Tử Vi, Clip, Chùa Nhỏ, Hành Trình, Knowledge Base.
  */
 export const OPTIONAL_WEB_APPS = [
 	{
@@ -197,6 +197,15 @@ export const OPTIONAL_WEB_APPS = [
 		signIn: "apps.chuanhoWeb.signIn",
 	},
 	{
+		key: "hanhtrinh",
+		id: STATIC_CLIENT_IDS.hanhtrinhWeb,
+		name: "Hành Trình",
+		tone: "violet",
+		icon: "hanhtrinh",
+		description: "apps.hanhtrinhWeb.description",
+		signIn: "apps.hanhtrinhWeb.signIn",
+	},
+	{
 		key: "kb",
 		id: STATIC_CLIENT_IDS.kbWeb,
 		name: "Knowledge Base",
@@ -213,6 +222,7 @@ export const OPTIONAL_WEB_APPS = [
 		| "tuvi"
 		| "clip"
 		| "chuanho"
+		| "hanhtrinh"
 		| "kb";
 	readonly id: string;
 	readonly name: string;

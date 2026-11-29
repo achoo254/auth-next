@@ -60,25 +60,25 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <a class="btn btn-secondary" href="#how-sign-in-works" data-id="apps-how">How sign-in works</a>
 </div>
 </div>
-<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 300" role="img" aria-label="Your hoandat.com account, reached with Google, GitHub or Apple, signs you in to Localman, Tunelo, Chat, Scribe, Web Nhanh, and Knowledge Base." data-id="apps-hub">
-<path class="hub-line" d="M132 70 C156 70 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 70 C156 70 156 150 180 150"/><path class="hub-line" d="M132 150 C156 150 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 150 C156 150 156 150 180 150"/><path class="hub-line" d="M132 230 C156 230 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 230 C156 230 156 150 180 150"/><path class="hub-line" d="M340 150 C360 150 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 150 C360 150 360 25 380 25"/><path class="hub-line" d="M340 150 C360 150 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 150 C360 150 360 75 380 75"/><path class="hub-line" d="M340 150 C360 150 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 125 380 125"/><path class="hub-line" d="M340 150 C360 150 360 175 380 175"/><path class="hub-flow tone-red" d="M340 150 C360 150 360 175 380 175"/><path class="hub-line" d="M340 150 C360 150 360 225 380 225"/><path class="hub-flow tone-green" d="M340 150 C360 150 360 225 380 225"/><path class="hub-line" d="M340 150 C360 150 360 275 380 275"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 275 380 275"/>
+<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 350" role="img" aria-label="Your hoandat.com account, reached with Google, GitHub or Apple, signs you in to Localman, Tunelo, Chat, Scribe, Web Nhanh, Hành Trình, and Knowledge Base." data-id="apps-hub">
+<path class="hub-line" d="M132 95 C156 95 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 95 C156 95 156 175 180 175"/><path class="hub-line" d="M132 175 C156 175 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 175 C156 175 156 175 180 175"/><path class="hub-line" d="M132 255 C156 255 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 255 C156 255 156 175 180 175"/><path class="hub-line" d="M340 175 C360 175 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 25 380 25"/><path class="hub-line" d="M340 175 C360 175 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 175 C360 175 360 75 380 75"/><path class="hub-line" d="M340 175 C360 175 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 125 380 125"/><path class="hub-line" d="M340 175 C360 175 360 175 380 175"/><path class="hub-flow tone-red" d="M340 175 C360 175 360 175 380 175"/><path class="hub-line" d="M340 175 C360 175 360 225 380 225"/><path class="hub-flow tone-green" d="M340 175 C360 175 360 225 380 225"/><path class="hub-line" d="M340 175 C360 175 360 275 380 275"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 275 380 275"/><path class="hub-line" d="M340 175 C360 175 360 325 380 325"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 325 380 325"/>
 <g class="hub-node">
-<rect x="8" y="50" width="124" height="40" rx="10"/>
-<svg x="20" y="62" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-<text class="hub-text" x="46" y="75">Google</text>
+<rect x="8" y="75" width="124" height="40" rx="10"/>
+<svg x="20" y="87" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+<text class="hub-text" x="46" y="100">Google</text>
 </g><g class="hub-node">
-<rect x="8" y="130" width="124" height="40" rx="10"/>
-<svg x="20" y="142" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-<text class="hub-text" x="46" y="155">GitHub</text>
+<rect x="8" y="155" width="124" height="40" rx="10"/>
+<svg x="20" y="167" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+<text class="hub-text" x="46" y="180">GitHub</text>
 </g><g class="hub-node">
-<rect x="8" y="210" width="124" height="40" rx="10"/>
-<svg x="20" y="222" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-<text class="hub-text" x="46" y="235">Apple</text>
+<rect x="8" y="235" width="124" height="40" rx="10"/>
+<svg x="20" y="247" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+<text class="hub-text" x="46" y="260">Apple</text>
 </g>
 <g class="hub-node hub-core">
-<rect x="180" y="110" width="160" height="80" rx="16"/>
-<text class="hub-text hub-brand" x="260" y="148" text-anchor="middle">hoandat.com</text>
-<text class="hub-text hub-sub" x="260" y="168" text-anchor="middle">ISSUER_HOST</text>
+<rect x="180" y="135" width="160" height="80" rx="16"/>
+<text class="hub-text hub-brand" x="260" y="173" text-anchor="middle">hoandat.com</text>
+<text class="hub-text hub-sub" x="260" y="193" text-anchor="middle">ISSUER_HOST</text>
 </g>
 <g class="hub-node tone-violet">
 <rect x="380" y="5" width="160" height="40" rx="10"/>
@@ -100,10 +100,14 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <rect x="380" y="205" width="160" height="40" rx="10"/>
 <image href="/assets/img/apps/webnhanh-mark-128.webp" x="386" y="211" width="28" height="28" aria-hidden="true"/>
 <text class="hub-text hub-app" x="422" y="230">Web Nhanh</text>
-</g><g class="hub-node tone-blue">
+</g><g class="hub-node tone-violet">
 <rect x="380" y="255" width="160" height="40" rx="10"/>
-<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
-<text class="hub-text hub-app" x="422" y="280">Knowledge Base</text>
+<image href="/assets/img/apps/hanhtrinh-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="280">Hành Trình</text>
+</g><g class="hub-node tone-blue">
+<rect x="380" y="305" width="160" height="40" rx="10"/>
+<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="311" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="330">Knowledge Base</text>
 </g>
 </svg></div>
 </section>
@@ -154,6 +158,15 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <p class="app-card-desc">Make a website from a template and publish it at its own address; developers deploy from a git link or a zip.</p>
 <div class="app-card-how"><p class="app-card-how-label">How to sign in</p><p>Choose Sign in on the site to make and publish websites.</p></div>
 <div class="app-card-foot"><a class="btn btn-secondary" href="https://webnhanh.hoandat.com" data-id="app-open-webnhanh-web">Open</a></div>
+</li><li class="app-card tone-violet" data-id="app-hanhtrinh-web">
+<div class="app-card-head">
+<span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/hanhtrinh-mark-128.webp" width="44" height="44" alt=""></span>
+<div class="app-card-heading"><h3 class="app-card-name">Hành Trình</h3>
+<p class="app-card-meta"><span class="badge badge-neutral">Web app</span><span class="mono">hanhtrinh.hoandat.com</span></p></div>
+</div>
+<p class="app-card-desc">Your career memory: jobs, income per year (encrypted), skills, a roadmap for the years ahead, and your own AI connected over MCP.</p>
+<div class="app-card-how"><p class="app-card-how-label">How to sign in</p><p>Choose Sign in on the site to open your own career memory.</p></div>
+<div class="app-card-foot"><a class="btn btn-secondary" href="https://hanhtrinh.hoandat.com" data-id="app-open-hanhtrinh-web">Open</a></div>
 </li><li class="app-card tone-blue" data-id="app-kb-web">
 <div class="app-card-head">
 <span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/kb-mark-128.webp" width="44" height="44" alt=""></span>
@@ -256,25 +269,25 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <a class="btn btn-secondary" href="#how-sign-in-works" data-id="apps-how">Đăng nhập diễn ra thế nào</a>
 </div>
 </div>
-<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 300" role="img" aria-label="Tài khoản hoandat.com, vào bằng Google, GitHub hoặc Apple, đăng nhập cho bạn vào Localman, Tunelo, Chat, Scribe, Web Nhanh và Knowledge Base." data-id="apps-hub">
-<path class="hub-line" d="M132 70 C156 70 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 70 C156 70 156 150 180 150"/><path class="hub-line" d="M132 150 C156 150 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 150 C156 150 156 150 180 150"/><path class="hub-line" d="M132 230 C156 230 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 230 C156 230 156 150 180 150"/><path class="hub-line" d="M340 150 C360 150 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 150 C360 150 360 25 380 25"/><path class="hub-line" d="M340 150 C360 150 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 150 C360 150 360 75 380 75"/><path class="hub-line" d="M340 150 C360 150 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 125 380 125"/><path class="hub-line" d="M340 150 C360 150 360 175 380 175"/><path class="hub-flow tone-red" d="M340 150 C360 150 360 175 380 175"/><path class="hub-line" d="M340 150 C360 150 360 225 380 225"/><path class="hub-flow tone-green" d="M340 150 C360 150 360 225 380 225"/><path class="hub-line" d="M340 150 C360 150 360 275 380 275"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 275 380 275"/>
+<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 350" role="img" aria-label="Tài khoản hoandat.com, vào bằng Google, GitHub hoặc Apple, đăng nhập cho bạn vào Localman, Tunelo, Chat, Scribe, Web Nhanh, Hành Trình và Knowledge Base." data-id="apps-hub">
+<path class="hub-line" d="M132 95 C156 95 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 95 C156 95 156 175 180 175"/><path class="hub-line" d="M132 175 C156 175 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 175 C156 175 156 175 180 175"/><path class="hub-line" d="M132 255 C156 255 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 255 C156 255 156 175 180 175"/><path class="hub-line" d="M340 175 C360 175 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 25 380 25"/><path class="hub-line" d="M340 175 C360 175 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 175 C360 175 360 75 380 75"/><path class="hub-line" d="M340 175 C360 175 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 125 380 125"/><path class="hub-line" d="M340 175 C360 175 360 175 380 175"/><path class="hub-flow tone-red" d="M340 175 C360 175 360 175 380 175"/><path class="hub-line" d="M340 175 C360 175 360 225 380 225"/><path class="hub-flow tone-green" d="M340 175 C360 175 360 225 380 225"/><path class="hub-line" d="M340 175 C360 175 360 275 380 275"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 275 380 275"/><path class="hub-line" d="M340 175 C360 175 360 325 380 325"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 325 380 325"/>
 <g class="hub-node">
-<rect x="8" y="50" width="124" height="40" rx="10"/>
-<svg x="20" y="62" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-<text class="hub-text" x="46" y="75">Google</text>
+<rect x="8" y="75" width="124" height="40" rx="10"/>
+<svg x="20" y="87" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+<text class="hub-text" x="46" y="100">Google</text>
 </g><g class="hub-node">
-<rect x="8" y="130" width="124" height="40" rx="10"/>
-<svg x="20" y="142" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-<text class="hub-text" x="46" y="155">GitHub</text>
+<rect x="8" y="155" width="124" height="40" rx="10"/>
+<svg x="20" y="167" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+<text class="hub-text" x="46" y="180">GitHub</text>
 </g><g class="hub-node">
-<rect x="8" y="210" width="124" height="40" rx="10"/>
-<svg x="20" y="222" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-<text class="hub-text" x="46" y="235">Apple</text>
+<rect x="8" y="235" width="124" height="40" rx="10"/>
+<svg x="20" y="247" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+<text class="hub-text" x="46" y="260">Apple</text>
 </g>
 <g class="hub-node hub-core">
-<rect x="180" y="110" width="160" height="80" rx="16"/>
-<text class="hub-text hub-brand" x="260" y="148" text-anchor="middle">hoandat.com</text>
-<text class="hub-text hub-sub" x="260" y="168" text-anchor="middle">ISSUER_HOST</text>
+<rect x="180" y="135" width="160" height="80" rx="16"/>
+<text class="hub-text hub-brand" x="260" y="173" text-anchor="middle">hoandat.com</text>
+<text class="hub-text hub-sub" x="260" y="193" text-anchor="middle">ISSUER_HOST</text>
 </g>
 <g class="hub-node tone-violet">
 <rect x="380" y="5" width="160" height="40" rx="10"/>
@@ -296,10 +309,14 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <rect x="380" y="205" width="160" height="40" rx="10"/>
 <image href="/assets/img/apps/webnhanh-mark-128.webp" x="386" y="211" width="28" height="28" aria-hidden="true"/>
 <text class="hub-text hub-app" x="422" y="230">Web Nhanh</text>
-</g><g class="hub-node tone-blue">
+</g><g class="hub-node tone-violet">
 <rect x="380" y="255" width="160" height="40" rx="10"/>
-<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
-<text class="hub-text hub-app" x="422" y="280">Knowledge Base</text>
+<image href="/assets/img/apps/hanhtrinh-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="280">Hành Trình</text>
+</g><g class="hub-node tone-blue">
+<rect x="380" y="305" width="160" height="40" rx="10"/>
+<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="311" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="330">Knowledge Base</text>
 </g>
 </svg></div>
 </section>
@@ -350,6 +367,15 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <p class="app-card-desc">Làm website từ mẫu có sẵn và đăng ngay ở địa chỉ riêng; lập trình viên gắn link git hoặc tải file zip lên.</p>
 <div class="app-card-how"><p class="app-card-how-label">Cách đăng nhập</p><p>Chọn Đăng nhập trên trang để làm và đăng website.</p></div>
 <div class="app-card-foot"><a class="btn btn-secondary" href="https://webnhanh.hoandat.com" data-id="app-open-webnhanh-web">Mở</a></div>
+</li><li class="app-card tone-violet" data-id="app-hanhtrinh-web">
+<div class="app-card-head">
+<span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/hanhtrinh-mark-128.webp" width="44" height="44" alt=""></span>
+<div class="app-card-heading"><h3 class="app-card-name">Hành Trình</h3>
+<p class="app-card-meta"><span class="badge badge-neutral">Ứng dụng web</span><span class="mono">hanhtrinh.hoandat.com</span></p></div>
+</div>
+<p class="app-card-desc">Kho trí nhớ sự nghiệp: công việc, thu nhập từng năm (mã hoá), kỹ năng, roadmap các năm tới, và AI của bạn nối qua MCP.</p>
+<div class="app-card-how"><p class="app-card-how-label">Cách đăng nhập</p><p>Chọn Đăng nhập trên trang để mở kho của bạn.</p></div>
+<div class="app-card-foot"><a class="btn btn-secondary" href="https://hanhtrinh.hoandat.com" data-id="app-open-hanhtrinh-web">Mở</a></div>
 </li><li class="app-card tone-blue" data-id="app-kb-web">
 <div class="app-card-head">
 <span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/kb-mark-128.webp" width="44" height="44" alt=""></span>
@@ -452,25 +478,25 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <a class="btn btn-secondary" href="#how-sign-in-works" data-id="apps-how">登录如何进行</a>
 </div>
 </div>
-<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 300" role="img" aria-label="通过 Google、GitHub 或 Apple 进入你的 hoandat.com 账号，即可登录 Localman、Tunelo、Chat、Scribe、Web Nhanh和Knowledge Base。" data-id="apps-hub">
-<path class="hub-line" d="M132 70 C156 70 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 70 C156 70 156 150 180 150"/><path class="hub-line" d="M132 150 C156 150 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 150 C156 150 156 150 180 150"/><path class="hub-line" d="M132 230 C156 230 156 150 180 150"/><path class="hub-flow tone-primary" d="M132 230 C156 230 156 150 180 150"/><path class="hub-line" d="M340 150 C360 150 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 150 C360 150 360 25 380 25"/><path class="hub-line" d="M340 150 C360 150 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 150 C360 150 360 75 380 75"/><path class="hub-line" d="M340 150 C360 150 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 125 380 125"/><path class="hub-line" d="M340 150 C360 150 360 175 380 175"/><path class="hub-flow tone-red" d="M340 150 C360 150 360 175 380 175"/><path class="hub-line" d="M340 150 C360 150 360 225 380 225"/><path class="hub-flow tone-green" d="M340 150 C360 150 360 225 380 225"/><path class="hub-line" d="M340 150 C360 150 360 275 380 275"/><path class="hub-flow tone-blue" d="M340 150 C360 150 360 275 380 275"/>
+<div class="apps-hero-art"><svg class="hub" viewBox="0 0 544 350" role="img" aria-label="通过 Google、GitHub 或 Apple 进入你的 hoandat.com 账号，即可登录 Localman、Tunelo、Chat、Scribe、Web Nhanh、Hành Trình和Knowledge Base。" data-id="apps-hub">
+<path class="hub-line" d="M132 95 C156 95 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 95 C156 95 156 175 180 175"/><path class="hub-line" d="M132 175 C156 175 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 175 C156 175 156 175 180 175"/><path class="hub-line" d="M132 255 C156 255 156 175 180 175"/><path class="hub-flow tone-primary" d="M132 255 C156 255 156 175 180 175"/><path class="hub-line" d="M340 175 C360 175 360 25 380 25"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 25 380 25"/><path class="hub-line" d="M340 175 C360 175 360 75 380 75"/><path class="hub-flow tone-amber" d="M340 175 C360 175 360 75 380 75"/><path class="hub-line" d="M340 175 C360 175 360 125 380 125"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 125 380 125"/><path class="hub-line" d="M340 175 C360 175 360 175 380 175"/><path class="hub-flow tone-red" d="M340 175 C360 175 360 175 380 175"/><path class="hub-line" d="M340 175 C360 175 360 225 380 225"/><path class="hub-flow tone-green" d="M340 175 C360 175 360 225 380 225"/><path class="hub-line" d="M340 175 C360 175 360 275 380 275"/><path class="hub-flow tone-violet" d="M340 175 C360 175 360 275 380 275"/><path class="hub-line" d="M340 175 C360 175 360 325 380 325"/><path class="hub-flow tone-blue" d="M340 175 C360 175 360 325 380 325"/>
 <g class="hub-node">
-<rect x="8" y="50" width="124" height="40" rx="10"/>
-<svg x="20" y="62" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
-<text class="hub-text" x="46" y="75">Google</text>
+<rect x="8" y="75" width="124" height="40" rx="10"/>
+<svg x="20" y="87" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z"/></svg>
+<text class="hub-text" x="46" y="100">Google</text>
 </g><g class="hub-node">
-<rect x="8" y="130" width="124" height="40" rx="10"/>
-<svg x="20" y="142" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-<text class="hub-text" x="46" y="155">GitHub</text>
+<rect x="8" y="155" width="124" height="40" rx="10"/>
+<svg x="20" y="167" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+<text class="hub-text" x="46" y="180">GitHub</text>
 </g><g class="hub-node">
-<rect x="8" y="210" width="124" height="40" rx="10"/>
-<svg x="20" y="222" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
-<text class="hub-text" x="46" y="235">Apple</text>
+<rect x="8" y="235" width="124" height="40" rx="10"/>
+<svg x="20" y="247" width="16" height="16" viewBox="0 0 24 24"><path class="hub-mark" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+<text class="hub-text" x="46" y="260">Apple</text>
 </g>
 <g class="hub-node hub-core">
-<rect x="180" y="110" width="160" height="80" rx="16"/>
-<text class="hub-text hub-brand" x="260" y="148" text-anchor="middle">hoandat.com</text>
-<text class="hub-text hub-sub" x="260" y="168" text-anchor="middle">ISSUER_HOST</text>
+<rect x="180" y="135" width="160" height="80" rx="16"/>
+<text class="hub-text hub-brand" x="260" y="173" text-anchor="middle">hoandat.com</text>
+<text class="hub-text hub-sub" x="260" y="193" text-anchor="middle">ISSUER_HOST</text>
 </g>
 <g class="hub-node tone-violet">
 <rect x="380" y="5" width="160" height="40" rx="10"/>
@@ -492,10 +518,14 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <rect x="380" y="205" width="160" height="40" rx="10"/>
 <image href="/assets/img/apps/webnhanh-mark-128.webp" x="386" y="211" width="28" height="28" aria-hidden="true"/>
 <text class="hub-text hub-app" x="422" y="230">Web Nhanh</text>
-</g><g class="hub-node tone-blue">
+</g><g class="hub-node tone-violet">
 <rect x="380" y="255" width="160" height="40" rx="10"/>
-<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
-<text class="hub-text hub-app" x="422" y="280">Knowledge Base</text>
+<image href="/assets/img/apps/hanhtrinh-mark-128.webp" x="386" y="261" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="280">Hành Trình</text>
+</g><g class="hub-node tone-blue">
+<rect x="380" y="305" width="160" height="40" rx="10"/>
+<image href="/assets/img/apps/kb-mark-128.webp" x="386" y="311" width="28" height="28" aria-hidden="true"/>
+<text class="hub-text hub-app" x="422" y="330">Knowledge Base</text>
 </g>
 </svg></div>
 </section>
@@ -546,6 +576,15 @@ exports[`primary tenant (hoandat.com) is unchanged > renders /apps the same way 
 <p class="app-card-desc">用现成模板制作网站，并发布到专属地址；开发者可通过 git 链接或上传 zip 部署。</p>
 <div class="app-card-how"><p class="app-card-how-label">登录方式</p><p>在网站上选择登录，即可制作并发布网站。</p></div>
 <div class="app-card-foot"><a class="btn btn-secondary" href="https://webnhanh.hoandat.com" data-id="app-open-webnhanh-web">打开</a></div>
+</li><li class="app-card tone-violet" data-id="app-hanhtrinh-web">
+<div class="app-card-head">
+<span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/hanhtrinh-mark-128.webp" width="44" height="44" alt=""></span>
+<div class="app-card-heading"><h3 class="app-card-name">Hành Trình</h3>
+<p class="app-card-meta"><span class="badge badge-neutral">网页应用</span><span class="mono">hanhtrinh.hoandat.com</span></p></div>
+</div>
+<p class="app-card-desc">你的职业记忆库：工作、每年收入（加密）、技能、未来几年的路线图，并通过 MCP 连接你自己的 AI。</p>
+<div class="app-card-how"><p class="app-card-how-label">登录方式</p><p>在网站上选择“登录”即可打开你自己的记忆库。</p></div>
+<div class="app-card-foot"><a class="btn btn-secondary" href="https://hanhtrinh.hoandat.com" data-id="app-open-hanhtrinh-web">打开</a></div>
 </li><li class="app-card tone-blue" data-id="app-kb-web">
 <div class="app-card-head">
 <span class="app-card-icon"><img class="app-mark" src="/assets/img/apps/kb-mark-128.webp" width="44" height="44" alt=""></span>
@@ -1475,6 +1514,8 @@ exports[`primary tenant (hoandat.com) is unchanged > shows the same texts in en 
   "apps.group.fun.title": "Apps for fun",
   "apps.group.work.lead": "Build, test and share faster: mock APIs, tunnels, chat and transcripts.",
   "apps.group.work.title": "Apps for work",
+  "apps.hanhtrinhWeb.description": "Your career memory: jobs, income per year (encrypted), skills, a roadmap for the years ahead, and your own AI connected over MCP.",
+  "apps.hanhtrinhWeb.signIn": "Choose Sign in on the site to open your own career memory.",
   "apps.kbWeb.description": "Bilingual articles on infrastructure and software engineering, laid out as one universe to read, search and ask AI.",
   "apps.kbWeb.signIn": "Choose Sign in on the site to read the Universe and ask AI about it.",
   "apps.kind.cli": "Command line",
@@ -1850,6 +1891,8 @@ exports[`primary tenant (hoandat.com) is unchanged > shows the same texts in vi 
   "apps.group.fun.title": "Ứng dụng giải trí",
   "apps.group.work.lead": "Làm, thử và chia sẻ nhanh hơn: mock API, tunnel, nhắn tin và chép lời.",
   "apps.group.work.title": "Ứng dụng cho công việc",
+  "apps.hanhtrinhWeb.description": "Kho trí nhớ sự nghiệp: công việc, thu nhập từng năm (mã hoá), kỹ năng, roadmap các năm tới, và AI của bạn nối qua MCP.",
+  "apps.hanhtrinhWeb.signIn": "Chọn Đăng nhập trên trang để mở kho của bạn.",
   "apps.kbWeb.description": "Kho tri thức song ngữ về hạ tầng và kỹ thuật phần mềm, xếp thành một vũ trụ để đọc, tìm và hỏi AI.",
   "apps.kbWeb.signIn": "Chọn Đăng nhập trên trang để đọc Universe và hỏi AI về nó.",
   "apps.kind.cli": "Dòng lệnh",
@@ -2225,6 +2268,8 @@ exports[`primary tenant (hoandat.com) is unchanged > shows the same texts in zh-
   "apps.group.fun.title": "娱乐应用",
   "apps.group.work.lead": "更快地构建、测试和分享：模拟 API、隧道、聊天和转写。",
   "apps.group.work.title": "工作应用",
+  "apps.hanhtrinhWeb.description": "你的职业记忆库：工作、每年收入（加密）、技能、未来几年的路线图，并通过 MCP 连接你自己的 AI。",
+  "apps.hanhtrinhWeb.signIn": "在网站上选择“登录”即可打开你自己的记忆库。",
   "apps.kbWeb.description": "涵盖各类主题的双语知识库，汇成一个宇宙，供你阅读、搜索并向 AI 提问。",
   "apps.kbWeb.signIn": "在网站上选择登录，即可阅读 Universe 并就其内容向 AI 提问。",
   "apps.kind.cli": "命令行",

@@ -66,6 +66,9 @@ export const viApps: Translation<typeof enApps> = {
 		"Sân chùa nhỏ để thắp hương, gõ mõ theo nhạc lofi và thả lỏng.",
 	"apps.chuanhoWeb.signIn":
 		"Chơi ngay không cần tài khoản; chọn Đăng nhập trên trang để giữ công đức và phòng trên mọi máy.",
+	"apps.hanhtrinhWeb.description":
+		"Kho trí nhớ sự nghiệp: công việc, thu nhập từng năm (mã hoá), kỹ năng, roadmap các năm tới, và AI của bạn nối qua MCP.",
+	"apps.hanhtrinhWeb.signIn": "Chọn Đăng nhập trên trang để mở kho của bạn.",
 	"apps.kbWeb.description":
 		"Kho tri thức song ngữ về hạ tầng và kỹ thuật phần mềm, xếp thành một vũ trụ để đọc, tìm và hỏi AI.",
 	"apps.kbWeb.signIn":

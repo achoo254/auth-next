@@ -65,6 +65,10 @@ export const enApps = {
 		"A small temple courtyard: light incense, tap the wooden bell to lofi beats and unwind.",
 	"apps.chuanhoWeb.signIn":
 		"Play as a guest; choose Sign in on the site to keep your merit and rooms on every device.",
+	"apps.hanhtrinhWeb.description":
+		"Your career memory: jobs, income per year (encrypted), skills, a roadmap for the years ahead, and your own AI connected over MCP.",
+	"apps.hanhtrinhWeb.signIn":
+		"Choose Sign in on the site to open your own career memory.",
 	"apps.kbWeb.description":
 		"Bilingual articles on infrastructure and software engineering, laid out as one universe to read, search and ask AI.",
 	"apps.kbWeb.signIn":

@@ -173,6 +173,33 @@ describe("app list page", () => {
 		);
 	});
 
+	it("lists Hành Trình as a main app with its mark once its client is configured", () => {
+		const hanhtrinh = "https://hanhtrinh.staging.example";
+		const withHanhtrinh = {
+			...STAGING,
+			webApps: { ...STAGING.webApps, hanhtrinh },
+		};
+		const html = renderAppsPage(withHanhtrinh, testPage("en", "/apps"));
+		expect(html).toContain('data-id="app-open-hanhtrinh-web"');
+		expect(html).toContain(`href="${hanhtrinh}"`);
+		expect(html).toContain("/assets/img/apps/hanhtrinh-mark-128.webp");
+		expect(existsSync(`${STATIC_DIR}/img/apps/hanhtrinh-mark-128.webp`)).toBe(
+			true,
+		);
+		expect(html).toContain("Your career memory");
+		const fun = html.slice(html.indexOf('data-id="apps-group-fun"'));
+		expect(fun).not.toContain('data-id="app-hanhtrinh-web"');
+		expect(renderAppsPage(withHanhtrinh, testPage("vi", "/apps"))).toContain(
+			"Kho trí nhớ sự nghiệp",
+		);
+		expect(renderAppsPage(withHanhtrinh, testPage("zh-CN", "/apps"))).toContain(
+			"你的职业记忆库",
+		);
+		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
+			'data-id="app-hanhtrinh-web"',
+		);
+	});
+
 	it("lists Knowledge Base as a main app with its mark once its client is configured", () => {
 		const kb = "https://kb.staging.example";
 		const withKb = { ...STAGING, webApps: { ...STAGING.webApps, kb } };
