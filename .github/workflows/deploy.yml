@@ -1,8 +1,8 @@
 # Deploy of auth.hoandat.com: build and pack the release
 # (infra/pack-release.sh), upload it as the restricted `hoandat-auth-deploy` user to
 # /var/www/hoandat-auth/ci-incoming/<id> and switch through the one sudo command that user has
-# (infra/activate-incoming.sh: flock, production dependencies and indexes while the running release serves, `current`,
-# pm2, /healthz, previous release back on failure). Building (which runs dependency code) happens in a job without the
+# (infra/activate-incoming.sh: flock, production dependencies and indexes as the app user while the running release serves,
+# `current`, systemctl restart, /healthz, previous release back on failure). Building (which runs dependency code) happens in a job without the
 # deploy key; the deploy job only downloads the artifact, uploads and activates it. auth-next is first in the
 # cross-repo deploy order: when a contract changes, deploy the next repo only after this deploy is green.
 # The rule for every repo: docs/deploy-standard.md in the hoandat-app workspace.

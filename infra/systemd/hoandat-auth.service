@@ -1,0 +1,38 @@
+# /etc/systemd/system/hoandat-auth.service — the IdP of auth.hoandat.com on loopback :4500 behind nginx.
+# Installed only by infra/setup-host.sh (an admin login), never by a release. Each release lives in
+# /var/www/hoandat-auth/releases/<id>; infra/activate-incoming.sh points /var/www/hoandat-auth/current at it and
+# restarts this unit.
+[Unit]
+Description=hoandat.com IdP (auth.hoandat.com)
+After=network-online.target mongod.service
+Wants=network-online.target
+
+[Service]
+User=hoandat-auth
+Group=hoandat-auth
+WorkingDirectory=/var/www/hoandat-auth/current
+# The env file (owned by hoandat-auth, 600) is read by Node itself, so values with quotes or `#` mean the same as
+# they did under pm2. Never in the repo (docs/deployment-guide.md).
+Environment=NODE_ENV=production
+# IPv6 egress on the server is broken and IPv4 connects can take over 2 s, so Node's default happy eyeballs (250 ms
+# per address) times out: try IPv4 first and give each address 2.5 s.
+Environment="NODE_OPTIONS=--dns-result-order=ipv4first --network-family-autoselection-attempt-timeout=2500"
+ExecStart=/opt/node22/bin/node --env-file=/var/www/hoandat-auth/.env --enable-source-maps /var/www/hoandat-auth/current/dist/server.mjs
+# The server exits on purpose when MongoDB or the env is missing; wait instead of spinning.
+Restart=on-failure
+RestartSec=3
+# Graceful shutdown closes the HTTP server and MongoDB first.
+TimeoutStopSec=12
+MemoryMax=400M
+UMask=0027
+# The IdP writes nothing to disk: logs go to the journal.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+
+[Install]
+WantedBy=multi-user.target

@@ -3,9 +3,10 @@
 #   SSH_TARGET=<ssh host alias or root@host> [SSH_OPTS="-F ssh_config"] bash infra/deploy.sh
 # Refuses a dirty tree, a commit not on origin/main or a commit whose ci run is not green, runs lint, typecheck and
 # the build here, packs (infra/pack-release.sh), uploads to /var/www/hoandat-auth/ci-incoming/<id> and runs the same
-# activation as CI (infra/activate-incoming.sh: flock, install, indexes, switch, /healthz, rollback). The server keeps
+# activation as CI (infra/activate-incoming.sh: flock, install and indexes as the app user, switch, /healthz, rollback). The server keeps
 # .env and secrets/ in /var/www/hoandat-auth; they are never synced from here. First-time setup:
-# infra/setup-server.sh (see docs/deployment-guide.md).
+# infra/setup-server.sh, then infra/setup-host.sh (see docs/deployment-guide.md). The activation never installs the unit;
+# run setup-host.sh (admin login) before a release that changes it.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 

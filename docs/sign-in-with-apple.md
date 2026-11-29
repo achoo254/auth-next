@@ -61,7 +61,7 @@ APPLE_PRIVATE_KEY_PATH=/var/www/hoandat-auth/secrets/apple-signin-key.p8
 APPLE_PRIMARY_APP_ID=com.hoandat.scribe
 ```
 
-Bốn biến đầu đi cùng nhau: thiếu một biến, sai dạng ID, hay file không phải khoá EC P-256 thì IdP không khởi động và báo đúng tên biến (không in nội dung). Vì vậy restart rồi kiểm ngay: trong `/var/www/hoandat-auth` chạy `pm2 startOrReload infra/ecosystem.config.cjs --update-env` (chỉ process `hoandat-auth`; `.env` được đọc qua `--env-file` lúc khởi động), `curl -fsS https://auth.hoandat.com/healthz`, `pm2 logs hoandat-auth --lines 50 --nostream`. Lỗi thì xoá năm dòng trên và restart để quay lại như cũ. Chép bản sao `.p8` và `.env` vào `ENV production/auth-hoandat/server/` như các secret khác (deployment-guide, mục secret).
+Bốn biến đầu đi cùng nhau: thiếu một biến, sai dạng ID, hay file không phải khoá EC P-256 thì IdP không khởi động và báo đúng tên biến (không in nội dung). Vì vậy restart rồi kiểm ngay: trong `/var/www/hoandat-auth` chạy `systemctl restart hoandat-auth` (`.env` được đọc qua `--env-file` lúc khởi động), `curl -fsS https://auth.hoandat.com/healthz`, `journalctl -u hoandat-auth -n 50 --no-pager`. Lỗi thì xoá năm dòng trên và restart để quay lại như cũ. Chép bản sao `.p8` và `.env` vào `ENV production/auth-hoandat/server/` như các secret khác (deployment-guide, mục secret).
 
 Bản deploy phải chứa commit có ADR 0008. Lần khởi động đầu tạo thêm chỉ mục `tenant_providers_apple` trên `accounts` (nhẹ).
 

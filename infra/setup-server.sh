@@ -1,7 +1,8 @@
 #!/bin/bash
 # One-time preparation on the server, run as root from /var/www/hoandat-auth
 # after the first `infra/deploy.sh` sync (the deploy's restart step fails until
-# this has run). Idempotent: existing secrets and keys are kept.
+# this has run). Idempotent: existing secrets and keys are kept. Then
+# infra/setup-host.sh hands .env and secrets/ to the app user `hoandat-auth`.
 #   bash infra/setup-server.sh
 set -euo pipefail
 cd /var/www/hoandat-auth

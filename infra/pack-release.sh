@@ -1,6 +1,6 @@
 #!/bin/bash
 # Copies what an auth-next release needs from a built checkout (`pnpm build`) into <out-dir>: the bundles, the static
-# files and brand icons the server serves, infra/ (pm2 ecosystem, activation) and the manifests the server installs
+# files and brand icons the server serves, infra/ (systemd unit to compare, activation) and the manifests the server installs
 # production dependencies from. Used by .github/workflows/deploy.yml and by infra/deploy.sh.
 #   bash infra/pack-release.sh <out-dir>
 set -euo pipefail

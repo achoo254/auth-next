@@ -1,6 +1,6 @@
 # Deploy auth.hoandat.com
 
-IdP chạy trên server dùng chung `<SERVER_65_IP>` theo quy ước của server đó: process pm2 ở `/var/www/hoandat-auth`, nginx một file cho mỗi hostname, MongoDB native dùng chung (mỗi app một database và một user). Không dùng Docker Compose trên server này vì máy từng thiếu RAM và mongod đã giữ cổng 27017 (Jev `jev-1.13.0`, 1.00). `Dockerfile` và `docker-compose.yml` vẫn dùng được cho chạy local hoặc host khác.
+IdP chạy trên server dùng chung `<SERVER_65_IP>` theo quy ước của server đó: systemd `hoandat-auth` chạy bằng user hệ thống `hoandat-auth` ở `/var/www/hoandat-auth`, nginx một file cho mỗi hostname, MongoDB native dùng chung (mỗi app một database và một user). Không dùng Docker Compose trên server này vì máy từng thiếu RAM và mongod đã giữ cổng 27017 (Jev `jev-1.13.0`, 1.00). `Dockerfile` và `docker-compose.yml` vẫn dùng được cho chạy local hoặc host khác.
 
 ## Thành phần
 
@@ -10,16 +10,16 @@ IdP chạy trên server dùng chung `<SERVER_65_IP>` theo quy ước của serve
 | TLS phía origin | chứng chỉ tự ký dùng chung `/etc/pki/nginx/server.{crt,key}` (Cloudflare "full" chấp nhận) |
 | nginx | `/etc/nginx/conf.d/auth.hoandat.com.conf`, bản gốc ở `infra/nginx/` |
 | IP client thật | `set_real_ip_from` của Cloudflare đã đặt ở cấp `http` trên server; site chỉ chuyển `X-Forwarded-For $remote_addr`, IdP tin proxy `127.0.0.1` (`TRUST_PROXY=127.0.0.1`) |
-| Process | pm2 `hoandat-auth`, `infra/ecosystem.config.cjs`, cổng `127.0.0.1:4500` |
-| Cấu hình | `/var/www/hoandat-auth/.env` (mode 600, sinh bởi `infra/setup-server.sh`, không bao giờ sync từ máy dev) |
-| Khoá ký | `/var/www/hoandat-auth/secrets/signing-keys.json` (mode 600, sinh trên server): một khoá EC ES256 ký mọi token theo mặc định, một khoá RSA RS256 cho ID token của client khai RS256 (ADR 0005) |
+| Process | systemd `hoandat-auth` (`infra/systemd/hoandat-auth.service`), user `hoandat-auth`, Node `/opt/node22`, cổng `127.0.0.1:4500`; log ở `journalctl -u hoandat-auth` |
+| Cấu hình | `/var/www/hoandat-auth/.env` (mode 600, chủ `hoandat-auth`, sinh bởi `infra/setup-server.sh`, không bao giờ sync từ máy dev) |
+| Khoá ký | `/var/www/hoandat-auth/secrets/signing-keys.json` (mode 600, chủ `hoandat-auth`, sinh trên server): một khoá EC ES256 ký mọi token theo mặc định, một khoá RSA RS256 cho ID token của client khai RS256 (ADR 0005) |
 | Database | database `auth`, user `auth` chỉ có `readWrite` trên `auth` |
 | Backup | `infra/backup-auth-db.sh`, cron 02:30 hằng ngày, giữ 14 ngày trong `/var/www/hoandat-auth/backups` |
 
 **Kết nối ra ngoài ưu tiên IPv4.** IPv6 đi ra từ .65 không chạy và kết nối IPv4 đôi khi mất hơn 2 giây, nên với mặc
 định của Node 22 (happy eyeballs, 250 ms mỗi địa chỉ) lời gọi qua Cloudflare hay bên thứ ba hỏng với
 `AggregateError [ETIMEDOUT]`. Process chạy với `NODE_OPTIONS=--dns-result-order=ipv4first
---network-family-autoselection-attempt-timeout=2500` (trong `infra/ecosystem.config.cjs`): thử IPv4 trước, đợi mỗi địa
+--network-family-autoselection-attempt-timeout=2500` (`Environment=` trong `infra/systemd/hoandat-auth.service`): thử IPv4 trước, đợi mỗi địa
 chỉ 2,5 giây. Kiểm: `tr '\0' '\n' < /proc/<pid>/environ | grep NODE_OPTIONS`.
 
 Access log của nginx che token trong đường dẫn `/reset/...` (link đặt lại mật khẩu cũ; route đã bỏ theo ADR 0004 nhưng link cũ còn trong chat Telegram).
@@ -32,7 +32,7 @@ Access log của nginx che token trong đường dẫn `/reset/...` (link đặt
 4. Tạo user MongoDB bằng một user quản trị (trên .65 là `hoandat_admin`, thông tin nằm ở mục `SSH_SERVER_STAGING` của file server ngoài repo) (mật khẩu đọc từ stdin, không lộ qua argv):
    `bash infra/create-mongo-user.sh <admin-user> < <file-chứa-mật-khẩu-admin>`
 5. nginx: chép `infra/nginx/auth.hoandat.com.conf` vào `/etc/nginx/conf.d/`, chạy `nginx -t`, rồi `systemctl reload nginx`. Bản này có khối `location ^~ /internal/ { return 404; }` (ADR 0014): kiểm sau reload bằng `curl -s -o /dev/null -w '%{http_code}' https://auth.hoandat.com/internal/growth-numbers` phải ra 404, còn `curl -s -H 'Host: auth.hoandat.com' http://127.0.0.1:4500/internal/growth-numbers` trên server ra JSON.
-6. Chạy lại workflow deploy (hoặc `infra/deploy.sh`) để khởi động pm2 và kiểm `/healthz`.
+6. Cài phần máy chủ bằng SSH admin (xem mục "Cài phần máy chủ" dưới), rồi chạy lại workflow deploy (hoặc `infra/deploy.sh`) để khởi động unit và kiểm `/healthz`.
 7. Cron backup: `30 2 * * * /var/www/hoandat-auth/infra/backup-auth-db.sh >> /var/log/hoandat-auth-backup.log 2>&1`.
 8. Kiểm cấu hình client: `node --env-file=.env dist/seed-clients.mjs` (chỉ đọc).
 
@@ -49,11 +49,39 @@ thứ tự deploy giữa các repo: khi đổi hợp đồng, đợi deploy này
 Activate (root, `flock` trên `/run/hoandat-auth-activate.lock`):
 
 - bản upload thành `/var/www/hoandat-auth/releases/<id>` (từ chối link, file đặc biệt, thiếu bundle);
-- cài dependency production bằng pnpm 11.9 và dựng index (`dist/create-indexes.mjs`) trong lúc bản cũ còn phục vụ; lỗi ở
-  đây thì không đổi gì;
-- symlink `current` trỏ sang bản mới, `pm2 delete` + `pm2 start current/infra/ecosystem.config.cjs`, đợi `/healthz` 20
-  giây; hỏng thì trỏ lại bản trước (lần đầu: các file cũ nằm thẳng trong `/var/www/hoandat-auth`) và thoát 1;
+- cài dependency production bằng pnpm 11.9 và dựng index (`dist/create-indexes.mjs`) trong lúc bản cũ còn phục vụ,
+  cả hai **bằng user `hoandat-auth`** (không bao giờ bằng root); lỗi ở đây thì không đổi gì;
+- release thuộc `root:hoandat-auth`, user app chỉ đọc, người khác không vào được;
+- symlink `current` trỏ sang bản mới, `systemctl restart hoandat-auth`, đợi `/healthz` 20 giây; hỏng thì trỏ lại bản
+  trước, restart và thoát 1;
 - giữ 5 release. `.env`, `secrets/`, `backups/` nằm ngoài các release.
+
+Bản upload **không đổi được máy chủ**: unit systemd và chính lệnh activate chỉ cài bằng `infra/setup-host.sh` qua SSH
+admin. Activate chỉ so sánh unit trong bản upload với bản đang cài, khác thì in cảnh báo và vẫn kích hoạt code; chưa có
+unit thì từ chối. Lý do: khoá deploy nằm trên GitHub; nếu lộ, bản upload không được là đường lên root. Đổi unit thì sau
+khi push chạy `setup-host.sh`, rồi mới deploy. Site nginx vẫn cài tay như mục "Lần đầu".
+
+### Cài phần máy chủ (`infra/setup-host.sh`)
+
+Chép `infra/` của một commit đã lên `origin/main` lên server bằng SSH admin (không dùng bản trong `ci-incoming/` hay
+`releases/`), rồi chạy bằng root, ví dụ:
+
+```bash
+tar -czf - infra | ssh <alias root> 'rm -rf /tmp/hoandat-auth-setup && mkdir -p /tmp/hoandat-auth-setup && tar xzf - --no-same-owner -C /tmp/hoandat-auth-setup && bash /tmp/hoandat-auth-setup/infra/setup-host.sh; rc=$?; rm -rf /tmp/hoandat-auth-setup; exit $rc'
+```
+
+Script idempotent: tạo user hệ thống `hoandat-auth` (không shell đăng nhập), đổi chủ `.env` và `secrets/` sang user đó
+(giữ mode 600/700), cho `releases/` thuộc `root:hoandat-auth`, cài `/etc/systemd/system/hoandat-auth.service` và
+`/usr/local/sbin/hoandat-auth-activate-incoming`, rồi chuyển chạy, giữ lock của activate:
+
+1. pm2 còn process `hoandat-auth` (lần chuyển từ pm2): `pm2 delete hoandat-auth` (chỉ process đó; `chat-api` và app
+   khác dùng chung pm2 không bị đụng), `pm2 save`;
+2. `systemctl restart hoandat-auth`, đợi `/healthz` 20 giây;
+3. không lên: tắt và disable unit, `pm2 start current/infra/ecosystem.config.cjs --update-env` + `pm2 save` (đúng như
+   activate cũ chạy), thoát 1.
+
+Không còn process pm2 thì chỉ restart unit và kiểm `/healthz`. Script không đụng nginx, nội dung `.env` hay cron backup
+(cron chạy bằng root, chỉ đọc `.env` và gọi `mongodump`, không phụ thuộc pm2).
 
 User deploy dựng một lần: chép `infra/setup-deploy-user.sh` và `infra/activate-incoming.sh` lên server, chạy
 `bash infra/setup-deploy-user.sh < hoandat-auth-deploy.pub` bằng root (thư mục gốc thành `751` để user đó đi qua tới
@@ -139,7 +167,7 @@ Knowledge Base (repo `kb-next`, `https://kb.hoandat.com`, knowledge base song ng
 | `KB_WEB_URL` + `KB_WEB_CLIENT_SECRET` | đặt cả hai hoặc không (secret ≥ 32 ký tự; production bắt buộc https công khai): bật `kb-web` và thẻ Knowledge Base ở `/apps` (nhóm app chính). Cùng secret là `AUTH_CLIENT_SECRET` trong `.env` của Knowledge Base |
 | `KB_WEB_DEV_URL` + `KB_WEB_DEV_CLIENT_SECRET` | đặt cả hai hoặc không: bật `kb-web-dev` (redirect loopback cổng khớp chính xác, vd `http://localhost:5321/auth/callback`, không back-channel vì IdP không gọi được máy dev) |
 
-Bật trên production: sinh secret thẳng vào `.env` của IdP (`printf 'KB_WEB_CLIENT_SECRET=%s\n' "$(openssl rand -base64 48 | tr -d '\n')" >> /var/www/hoandat-auth/.env`, thêm dòng `KB_WEB_URL=https://kb.hoandat.com`), chép secret sang `.env` của Knowledge Base, `pm2 startOrReload infra/ecosystem.config.cjs --update-env`, rồi `pnpm seed:clients` phải liệt kê `kb-web "Knowledge Base"` với back-channel `https://kb.hoandat.com/auth/backchannel-logout`.
+Bật trên production: sinh secret thẳng vào `.env` của IdP (`printf 'KB_WEB_CLIENT_SECRET=%s\n' "$(openssl rand -base64 48 | tr -d '\n')" >> /var/www/hoandat-auth/.env`, thêm dòng `KB_WEB_URL=https://kb.hoandat.com`), chép secret sang `.env` của Knowledge Base, `systemctl restart hoandat-auth`, rồi `pnpm seed:clients` phải liệt kê `kb-web "Knowledge Base"` với back-channel `https://kb.hoandat.com/auth/backchannel-logout`.
 
 Rollback: xoá hai dòng `KB_WEB_*` rồi reload; nút đăng nhập của Knowledge Base trả lỗi, thẻ Knowledge Base rời `/apps`.
 
@@ -163,9 +191,9 @@ Bật trên production (không in secret ra terminal):
 
 1. Ở Apple Developer → Certificates, IDs & Profiles → Keys: tạo khoá có "Apple Push Notifications service (APNs)", tải `AuthKey_<KEYID>.p8` (chỉ tải được một lần; bản sao ở iCloud access-tokens). Ghi Key ID và Team ID.
 2. Backup DB như mục "Các lần sau", deploy commit có `src/push/`.
-3. Chép khoá lên máy: `install -m 600 -o <user pm2> AuthKey_<KEYID>.p8 /var/www/hoandat-auth/secrets/apns-auth-key.p8`.
+3. Chép khoá lên máy: `install -m 600 -o hoandat-auth -g hoandat-auth AuthKey_<KEYID>.p8 /var/www/hoandat-auth/secrets/apns-auth-key.p8`.
 4. Thêm vào `.env`: `IOS_APP_ID=<TEAMID>.com.hoandat.account`, `APNS_KEY_PATH=/var/www/hoandat-auth/secrets/apns-auth-key.p8`, `APNS_KEY_ID=<KEYID>`, `APNS_TEAM_ID=<TEAMID>`, `APNS_TOPIC=com.hoandat.account`.
-5. `pm2 startOrReload infra/ecosystem.config.cjs --update-env`, `curl -fsS https://auth.hoandat.com/healthz`, `curl -fsS https://auth.hoandat.com/.well-known/apple-app-site-association` (phải là JSON có đúng app id, không redirect), `pnpm seed:clients` (phải có `account-ios` redirect `https://auth.hoandat.com/ios/callback https://auth.hoandat.com/ios/linked`).
+5. `systemctl restart hoandat-auth`, `curl -fsS https://auth.hoandat.com/healthz`, `curl -fsS https://auth.hoandat.com/.well-known/apple-app-site-association` (phải là JSON có đúng app id, không redirect), `pnpm seed:clients` (phải có `account-ios` redirect `https://auth.hoandat.com/ios/callback https://auth.hoandat.com/ios/linked`).
 6. Nginx: `/.well-known/apple-app-site-association`, `/ios/*` và `/api/account*` đi thẳng tới IdP như mọi path khác (không chặn, không redirect, không cache ở Cloudflare cho `/api/account`). Apple tải AASA qua CDN của nó; đổi `IOS_APP_ID` có thể mất tới 24 giờ mới tới máy.
 
 Collection mới `push_devices` (có `tenantId`, unique `{tenantId, token}`, TTL `expiresAt`) tự tạo chỉ mục khi khởi động. Rollback: xoá các biến `APNS_*` (tắt đẩy) và `IOS_APP_ID` (tắt universal link) rồi reload; gỡ hẳn client thì revert commit (grant `account-ios` còn lại vô hiệu).
@@ -179,7 +207,7 @@ Collection mới `push_devices` (có `tenantId`, unique `{tenantId, token}`, TTL
 
 ## Số liệu tăng trưởng (ADR 0011)
 
-Collection `client_usage` (có `tenantId`, TTL 400 ngày trên `at`) tự tạo chỉ mục khi khởi động, hoặc trước đó bằng `dist/create-indexes.mjs`. Cập nhật `/privacy` đi cùng bản này. Đọc số liệu trong `/var/www/hoandat-auth`: `node --env-file=.env dist/growth-report.mjs` (8 tuần và 28 ngày gần nhất, theo `tenantId`: chỉ còn `primary`), thêm `--weeks N` (tối đa 57), `--tenant <id>`, `--json`. Script chỉ đọc. Có sự cố thì đặt `CLIENT_USAGE_ENABLED=false` trong `.env` rồi `pm2 startOrReload infra/ecosystem.config.cjs --update-env`; dữ liệu đã ghi tự hết theo TTL.
+Collection `client_usage` (có `tenantId`, TTL 400 ngày trên `at`) tự tạo chỉ mục khi khởi động, hoặc trước đó bằng `dist/create-indexes.mjs`. Cập nhật `/privacy` đi cùng bản này. Đọc số liệu trong `/var/www/hoandat-auth`: `node --env-file=.env dist/growth-report.mjs` (8 tuần và 28 ngày gần nhất, theo `tenantId`: chỉ còn `primary`), thêm `--weeks N` (tối đa 57), `--tenant <id>`, `--json`. Script chỉ đọc. Có sự cố thì đặt `CLIENT_USAGE_ENABLED=false` trong `.env` rồi `systemctl restart hoandat-auth`; dữ liệu đã ghi tự hết theo TTL.
 
 Màn chào mừng tài khoản mới (ADR 0015) bật mặc định; tắt bằng `WELCOME_PAGE_ENABLED=false` trong `.env` rồi khởi động
 lại, tài khoản mới về thẳng app.
@@ -195,10 +223,10 @@ Tắt mặc định; chỉ bật trong thời gian App Store duyệt app (tài k
    ```bash
    printf '%s' "$REVIEW_PASSWORD" | pnpm -s review-login:hash \
      | ssh -p <SSH_PORT> <user>@<SERVER_65_IP> 'umask 077; cat > /var/www/hoandat-auth/secrets/review-login.hash'
-   ssh -p <SSH_PORT> <user>@<SERVER_65_IP> 'chmod 600 /var/www/hoandat-auth/secrets/review-login.hash && ls -l /var/www/hoandat-auth/secrets/review-login.hash'
+   ssh -p <SSH_PORT> <user>@<SERVER_65_IP> 'chmod 600 /var/www/hoandat-auth/secrets/review-login.hash && chown hoandat-auth:hoandat-auth /var/www/hoandat-auth/secrets/review-login.hash && ls -l /var/www/hoandat-auth/secrets/review-login.hash'
    ```
 
-   File phải mode 600 và thuộc user chạy pm2 (`<user>` ở trên); thư mục `secrets/` không bị `infra/deploy.sh` đồng bộ. Mật khẩu dài 12–256 ký tự.
+   File phải mode 600 và thuộc user `hoandat-auth` (user chạy IdP); thư mục `secrets/` không bị `infra/deploy.sh` đồng bộ. Mật khẩu dài 12–256 ký tự.
 2. Thêm vào `/var/www/hoandat-auth/.env`:
 
    ```dotenv
@@ -207,7 +235,7 @@ Tắt mặc định; chỉ bật trong thời gian App Store duyệt app (tài k
    ```
 
    Hai biến đi cùng nhau; thiếu một biến, email sai dạng, file đọc được bởi group/other hoặc không phải hash thì IdP không khởi động và báo tên biến (không in nội dung). Email không được là email của một tài khoản thật (đăng nhập sẽ bị từ chối).
-3. `pm2 startOrReload infra/ecosystem.config.cjs --update-env`, `curl -fsS https://auth.hoandat.com/healthz`, `pm2 logs hoandat-auth --lines 50 --nostream`. Kiểm: trang đăng nhập có link "Tài khoản dành cho người duyệt ứng dụng"; đăng nhập bằng email + mật khẩu đó vào app Scribe được. Lần đầu tạo tài khoản `app_review` ("App Review", email chưa xác minh).
+3. `systemctl restart hoandat-auth`, `curl -fsS https://auth.hoandat.com/healthz`, `journalctl -u hoandat-auth -n 50 --no-pager`. Kiểm: trang đăng nhập có link "Tài khoản dành cho người duyệt ứng dụng"; đăng nhập bằng email + mật khẩu đó vào app Scribe được. Lần đầu tạo tài khoản `app_review` ("App Review", email chưa xác minh).
 4. Ghi email và mật khẩu vào App Review Information (Sign-in required) trên App Store Connect.
 
 Lần sai: 5 lần/IP/15 phút, 30 lần/giờ cho mọi IP; mỗi lần ghi `login.failed` (audit) và log `Review sign-in failed`.
@@ -230,13 +258,12 @@ Ngoài server, mọi secret của IdP (Google/GitHub client, bot Telegram, admin
 `/var/www/hoandat-auth`:
 
 ```bash
-source /root/.nvm/nvm.sh
 ln -sfn releases/<id-trước> current.next && mv -T current.next current
-pm2 delete hoandat-auth && pm2 start current/infra/ecosystem.config.cjs && pm2 save
+systemctl restart hoandat-auth
 ```
 
 Rồi kiểm `/healthz` và `/.well-known/openid-configuration` (200) qua `https://auth.hoandat.com`.
 
-**Tắt hẳn IdP** (phương án cuối cùng, mọi app mất đăng nhập): `pm2 stop hoandat-auth` và xoá file nginx của site (rồi `nginx -t` và reload). Database `auth` độc lập với các app khác; khôi phục từ backup: `mongorestore --gzip --archive=backups/auth-<stamp>.archive.gz --nsInclude='auth.*' --drop` với URI của user `auth`.
+**Tắt hẳn IdP** (phương án cuối cùng, mọi app mất đăng nhập): `systemctl stop hoandat-auth` và xoá file nginx của site (rồi `nginx -t` và reload). Database `auth` độc lập với các app khác; khôi phục từ backup: `mongorestore --gzip --archive=backups/auth-<stamp>.archive.gz --nsInclude='auth.*' --drop` với URI của user `auth`.
 
 Bản ghi deploy cũ: git log của file này.
