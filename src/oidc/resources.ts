@@ -77,6 +77,13 @@ export const SCRIBE_MCP_SCOPES = ["scribe:read"] as const;
 export const KB_MCP_SCOPES = ["kb:read", "kb:write"] as const;
 
 /**
+ * Scopes the Hành Trình MCP endpoint accepts: read and write the user's
+ * career journey data. Only the Tunelo agent may target this resource; DCR
+ * clients cannot.
+ */
+export const HANHTRINH_MCP_SCOPES = ["ht:read", "ht:write"] as const;
+
+/**
  * The linked Telegram chat, at userinfo only; just `localman-web` may ask
  * (its own bot sends the user's notifications there).
  */
@@ -102,6 +109,7 @@ export const SUPPORTED_SCOPES = [
 	...CHAT_MCP_SCOPES,
 	...SCRIBE_MCP_SCOPES,
 	...KB_MCP_SCOPES,
+	...HANHTRINH_MCP_SCOPES,
 	MACHINES_WRITE_SCOPE,
 ];
 
@@ -148,6 +156,7 @@ export function createResourcePolicy(
 		[resources.chatMcp, CHAT_MCP_SCOPES],
 		[resources.scribeMcp, SCRIBE_MCP_SCOPES],
 		[resources.kbMcp, KB_MCP_SCOPES],
+		[resources.hanhtrinhMcp, HANHTRINH_MCP_SCOPES],
 	]);
 	const isResourceIndicator = (value: unknown): value is string =>
 		typeof value === "string" && scopesByResource.has(value);

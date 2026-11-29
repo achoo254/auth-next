@@ -57,6 +57,10 @@ export const viConsent: Translation<typeof enConsent> = {
 		"Đọc và tìm bài trên Knowledge Base mà bạn được đọc, kể cả bài riêng tư của bạn",
 	"scope.kbWrite":
 		"Lưu ghi chú riêng tư vào Knowledge Base với tư cách của bạn",
+	"scope.htRead":
+		"Xem hành trình sự nghiệp của bạn trên Hành Trình: quá trình làm việc, thu nhập và lương, kỹ năng, chứng chỉ, kế hoạch và nhật ký",
+	"scope.htWrite":
+		"Cập nhật hành trình sự nghiệp của bạn trên Hành Trình: quá trình làm việc, thu nhập và lương, kỹ năng, chứng chỉ, kế hoạch và nhật ký",
 	"scope.machinesWrite":
 		"Thêm máy này vào danh sách máy của bạn trên Chat và Localman",
 	"scope.unknown": "Quyền “{scope}”",

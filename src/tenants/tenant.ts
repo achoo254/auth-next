@@ -37,6 +37,7 @@ export interface Tenant {
 export interface TenantAppHosts {
 	readonly auth: string;
 	readonly chat: string;
+	readonly hanhtrinh: string;
 	readonly kb: string;
 	readonly localman: string;
 	readonly scribe: string;
@@ -47,6 +48,7 @@ export function appHostsFor(domain: string): TenantAppHosts {
 	return {
 		auth: `auth.${domain}`,
 		chat: `chat.${domain}`,
+		hanhtrinh: `hanhtrinh.${domain}`,
 		kb: `kb.${domain}`,
 		localman: `localman.${domain}`,
 		scribe: `scribe.${domain}`,

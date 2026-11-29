@@ -6,7 +6,7 @@ import { type TestIdp, startTestIdp } from "./helpers/test-idp.js";
 import { RESOURCES } from "./helpers/test-tenant.js";
 import { approveAgent } from "./helpers/tunelo-agent-login.js";
 
-const { tunnel, chatMcp, localmanMcp, kbMcp } = RESOURCES;
+const { tunnel, chatMcp, localmanMcp, kbMcp, hanhtrinhMcp } = RESOURCES;
 
 let idp: TestIdp;
 
@@ -46,10 +46,17 @@ describe("tunelo-agent device login on the real pages", () => {
 		expect(approvalPage).toContain('data-id="device-agent-warning"');
 		expect(approvalPage).toContain('data-id="device-app-localman"');
 		expect(approvalPage).toContain('data-id="device-app-kb"');
+		expect(approvalPage).toContain('data-id="device-app-hanhtrinh"');
 
-		// The real consent page granted all four resources.
+		// The real consent page granted all five resources.
 		let latest = refreshToken;
-		for (const resource of [chatMcp, localmanMcp, kbMcp, tunnel]) {
+		for (const resource of [
+			chatMcp,
+			localmanMcp,
+			kbMcp,
+			hanhtrinhMcp,
+			tunnel,
+		]) {
 			const next = await client.refreshTokenGrant(agent, latest, {
 				resource,
 			});

@@ -53,6 +53,10 @@ export const enConsent = {
 	"scope.kbRead":
 		"Read and search the Knowledge Base documents you can read, your private ones included",
 	"scope.kbWrite": "Save private notes to Knowledge Base as you",
+	"scope.htRead":
+		"Read your career journey on Hành Trình: your work history, income and salary, skills, certifications, plans and journal",
+	"scope.htWrite":
+		"Update your career journey on Hành Trình: your work history, income and salary, skills, certifications, plans and journal",
 	"scope.machinesWrite":
 		"Add this machine to your machines in Chat and Localman",
 	"scope.unknown": "Permission “{scope}”",

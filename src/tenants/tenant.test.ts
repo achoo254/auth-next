@@ -50,10 +50,11 @@ describe("normalizeTenantDomain", () => {
 });
 
 describe("appHostsFor", () => {
-	it("follows the auth./chat./kb./localman./scribe./tunnel. convention", () => {
+	it("follows the auth./chat./hanhtrinh./kb./localman./scribe./tunnel. convention", () => {
 		expect(appHostsFor("example.org")).toEqual({
 			auth: "auth.example.org",
 			chat: "chat.example.org",
+			hanhtrinh: "hanhtrinh.example.org",
 			kb: "kb.example.org",
 			localman: "localman.example.org",
 			scribe: "scribe.example.org",

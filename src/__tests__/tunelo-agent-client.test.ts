@@ -67,11 +67,12 @@ async function deviceAuthorization(
 		.catch((error: { error?: string }) => error.error ?? "error");
 }
 
-const FOUR = [
+const FIVE = [
 	RESOURCES.tunnel,
 	RESOURCES.chatMcp,
 	RESOURCES.localmanMcp,
 	RESOURCES.kbMcp,
+	RESOURCES.hanhtrinhMcp,
 ];
 
 describe("tunelo-agent leaves every other client as it was", () => {
@@ -153,13 +154,13 @@ describe("tunelo-agent leaves every other client as it was", () => {
 });
 
 describe("tunelo-agent client", () => {
-	it("is a public device client for tunnel, Chat, Localman and Knowledge Base MCP with an explicit scope list", async () => {
+	it("is a public device client for tunnel, Chat, Localman, Knowledge Base and Hành Trình MCP with an explicit scope list", async () => {
 		const metadata = await metadataOf(AGENT);
 		expect(metadata).toMatchObject({
 			application_type: "native",
 			token_endpoint_auth_method: "none",
 			grant_types: [DEVICE_CODE_GRANT, "refresh_token"],
-			allowed_resources: FOUR,
+			allowed_resources: FIVE,
 		});
 		expect(String(metadata.scope).split(" ").sort()).toEqual(
 			[
@@ -178,6 +179,8 @@ describe("tunelo-agent client", () => {
 				"client:send",
 				"kb:read",
 				"kb:write",
+				"ht:read",
+				"ht:write",
 			].sort(),
 		);
 	});
@@ -197,18 +200,35 @@ describe("tunelo-agent client", () => {
 		);
 	});
 
+	it("gets ht:read and ht:write, and nothing else, on the Hành Trình MCP resource", () => {
+		const policy = createResourcePolicy(RESOURCES);
+		expect(RESOURCES.hanhtrinhMcp).toBe(
+			`https://hanhtrinh.${PRIMARY_TEST_TENANT.domain}/mcp`,
+		);
+		expect(
+			policy.resourceServerInfo(RESOURCES.hanhtrinhMcp, AGENT),
+		).toMatchObject({
+			scope: "ht:read ht:write",
+			audience: RESOURCES.hanhtrinhMcp,
+			accessTokenFormat: "jwt",
+		});
+		expect(SUPPORTED_SCOPES).toEqual(
+			expect.arrayContaining(["ht:read", "ht:write"]),
+		);
+	});
+
 	it("belongs to the device: refresh without the IdP session, no 90-day cap", () => {
 		expect(refreshesPerDevice(AGENT)).toBe(true);
 		expect(refreshesWithSession(AGENT)).toBe(false);
 		expect(hasHardCap(AGENT)).toBe(false);
 	});
 
-	it("starts a device login for the four resources", async () => {
+	it("starts a device login for the five resources", async () => {
 		expect(
 			await deviceAuthorization(
 				AGENT,
-				"openid offline_access tunnels:open chat:read machines:write mock:read kb:read kb:write",
-				FOUR,
+				"openid offline_access tunnels:open chat:read machines:write mock:read kb:read kb:write ht:read ht:write",
+				FIVE,
 			),
 		).toBe("accepted");
 	});
@@ -218,7 +238,17 @@ describe("tunelo-agent client", () => {
 			await deviceAuthorization(
 				AGENT,
 				"openid offline_access tunnels:open chat:read machines:write mock:read",
-				FOUR.slice(0, 3),
+				FIVE.slice(0, 3),
+			),
+		).toBe("accepted");
+	});
+
+	it("still starts the device login of an agent that does not know Hành Trình", async () => {
+		expect(
+			await deviceAuthorization(
+				AGENT,
+				"openid offline_access tunnels:open chat:read machines:write mock:read kb:read kb:write",
+				FIVE.slice(0, 4),
 			),
 		).toBe("accepted");
 	});
@@ -227,7 +257,7 @@ describe("tunelo-agent client", () => {
 		"refuses %s",
 		async (scope) => {
 			expect(
-				await deviceAuthorization(AGENT, `openid chat:read ${scope}`, FOUR),
+				await deviceAuthorization(AGENT, `openid chat:read ${scope}`, FIVE),
 			).toBe("invalid_scope");
 		},
 	);
@@ -255,21 +285,24 @@ describe("tunelo-agent client", () => {
 		).toBe("invalid_scope");
 	});
 
-	it("refuses kb scopes to a dynamically registered client", async () => {
-		await expect(
-			client.dynamicClientRegistration(
-				new URL(idp.issuer),
-				{
-					redirect_uris: ["http://127.0.0.1:33418/callback"],
-					token_endpoint_auth_method: "none",
-					grant_types: ["authorization_code", "refresh_token"],
-					scope: "chat:read kb:read",
-				},
-				client.None(),
-				{ execute: [client.allowInsecureRequests] },
-			),
-		).rejects.toMatchObject({ error: "invalid_client_metadata" });
-	});
+	it.each(["kb:read", "ht:read"])(
+		"refuses %s to a dynamically registered client",
+		async (scope) => {
+			await expect(
+				client.dynamicClientRegistration(
+					new URL(idp.issuer),
+					{
+						redirect_uris: ["http://127.0.0.1:33418/callback"],
+						token_endpoint_auth_method: "none",
+						grant_types: ["authorization_code", "refresh_token"],
+						scope: `chat:read ${scope}`,
+					},
+					client.None(),
+					{ execute: [client.allowInsecureRequests] },
+				),
+			).rejects.toMatchObject({ error: "invalid_client_metadata" });
+		},
+	);
 
 	it("refuses machines:write to a dynamically registered client", async () => {
 		await expect(

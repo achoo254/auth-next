@@ -53,6 +53,10 @@ export const zhConsent: Translation<typeof enConsent> = {
 	"scope.kbRead":
 		"阅读和搜索你在 Knowledge Base 上可读的文章，包括你的私密文章",
 	"scope.kbWrite": "以你的身份将私密笔记保存到 Knowledge Base",
+	"scope.htRead":
+		"查看你在 Hành Trình 上的职业历程：工作经历、收入和薪资、技能、证书、计划和日志",
+	"scope.htWrite":
+		"更新你在 Hành Trình 上的职业历程：工作经历、收入和薪资、技能、证书、计划和日志",
 	"scope.machinesWrite": "将这台电脑添加到你在 Chat 和 Localman 的电脑列表",
 	"scope.unknown": "权限“{scope}”",
 	"device.input.title": "设备登录",

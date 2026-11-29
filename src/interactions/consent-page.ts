@@ -39,6 +39,8 @@ const SCOPE_TEXT: ReadonlyMap<string, MessageKey> = new Map([
 	["scribe:read", "scope.scribeRead"],
 	["kb:read", "scope.kbRead"],
 	["kb:write", "scope.kbWrite"],
+	["ht:read", "scope.htRead"],
+	["ht:write", "scope.htWrite"],
 	[MACHINES_WRITE_SCOPE, "scope.machinesWrite"],
 ]);
 

@@ -18,8 +18,8 @@ import { RESOURCES } from "./helpers/test-tenant.js";
 const AGENT = STATIC_CLIENT_IDS.tuneloAgent;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const SCOPE =
-	"openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write";
-const { tunnel, chatMcp, localmanMcp, kbMcp } = RESOURCES;
+	"openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write ht:read ht:write";
+const { tunnel, chatMcp, localmanMcp, kbMcp, hanhtrinhMcp } = RESOURCES;
 
 let idp: TestIdp;
 
@@ -146,6 +146,7 @@ describe("one tunelo-agent grant, three resources", () => {
 			chatMcp,
 			localmanMcp,
 			kbMcp,
+			hanhtrinhMcp,
 		]);
 		const next = await client.refreshTokenGrant(
 			config,
@@ -162,6 +163,34 @@ describe("one tunelo-agent grant, three resources", () => {
 			{ resource: chatMcp },
 		);
 		expect(claimsOf(chat.access_token).aud).toBe(chatMcp);
+	});
+
+	it("refreshes into a Hành Trình token carrying ht:read and ht:write only", async () => {
+		const { config, tokens } = await agentLogin([
+			tunnel,
+			chatMcp,
+			localmanMcp,
+			kbMcp,
+			hanhtrinhMcp,
+		]);
+		const next = await client.refreshTokenGrant(
+			config,
+			tokens.refresh_token ?? "",
+			{ resource: hanhtrinhMcp },
+		);
+		expect(claimsOf(next.access_token)).toEqual({
+			aud: hanhtrinhMcp,
+			scope: "ht:read ht:write",
+		});
+		const kb = await client.refreshTokenGrant(
+			config,
+			next.refresh_token ?? "",
+			{ resource: kbMcp },
+		);
+		expect(claimsOf(kb.access_token)).toEqual({
+			aud: kbMcp,
+			scope: "kb:read kb:write",
+		});
 	});
 
 	// A machine signed in before Knowledge Base existed holds a grant for the
@@ -186,6 +215,30 @@ describe("one tunelo-agent grant, three resources", () => {
 		expect(await refreshOutcome(config, chat.refresh_token ?? "", kbMcp)).toBe(
 			"invalid_target",
 		);
+	});
+
+	// A machine signed in before Hành Trình existed holds a grant for the four
+	// older resources: it keeps refreshing them, Knowledge Base included, and
+	// Hành Trình is refused until the machine signs in again.
+	it("keeps an older four-resource login working and refuses it Hành Trình", async () => {
+		const older =
+			"openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write";
+		const { config, tokens } = await agentLogin(
+			[tunnel, chatMcp, localmanMcp, kbMcp],
+			older,
+		);
+		const kb = await client.refreshTokenGrant(
+			config,
+			tokens.refresh_token ?? "",
+			{ resource: kbMcp },
+		);
+		expect(claimsOf(kb.access_token)).toEqual({
+			aud: kbMcp,
+			scope: "kb:read kb:write",
+		});
+		expect(
+			await refreshOutcome(config, kb.refresh_token ?? "", hanhtrinhMcp),
+		).toBe("invalid_target");
 	});
 
 	// A refused refresh still spends its refresh token (oidc-provider consumes
