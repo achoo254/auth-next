@@ -49,10 +49,6 @@ export const viApps: Translation<typeof enApps> = {
 		"Cho công cụ AI như Claude Code đọc, tìm và hỏi đáp trên bản ghi và bản chép lời của bạn trên Scribe.",
 	"apps.scribeMcp.signIn":
 		"Thêm {address} vào công cụ AI làm MCP server, rồi duyệt những gì nó được làm ở trang cấp quyền.",
-	"apps.webnhanhWeb.description":
-		"Làm website từ mẫu có sẵn và đăng ngay ở địa chỉ riêng; lập trình viên gắn link git hoặc tải file zip lên.",
-	"apps.webnhanhWeb.signIn":
-		"Chọn Đăng nhập trên trang để làm và đăng website.",
 	"apps.tieudeWeb.description": "Bot AI làm giúp miễn phí các việc viết nhỏ.",
 	"apps.tieudeWeb.signIn":
 		"Chọn Đăng nhập trên trang để có thêm lượt dùng miễn phí.",

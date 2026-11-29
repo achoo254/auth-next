@@ -17,7 +17,7 @@ export const PRIMARY_TENANT_ID = "primary";
  * `TENANT_DOMAIN` (resources and audiences follow from it), its web apps
  * `LOCALMAN_WEB_URL`, `TUNELO_WEB_URL`, `CHAT_WEB_URL` and, once their client
  * secrets are set, `SCRIBE_WEB_URL`, `TIEUDE_WEB_URL`,
- * `TUVI_WEB_URL`, `CLIP_WEB_URL`, `WEBNHANH_WEB_URL`,
+ * `TUVI_WEB_URL`, `CLIP_WEB_URL`,
  * `CHUANHO_WEB_URL`, `HANHTRINH_WEB_URL` and `KB_WEB_URL`.
  */
 export function envTenant(
@@ -37,8 +37,6 @@ export function envTenant(
 		| "TUVI_WEB_CLIENT_SECRET"
 		| "CLIP_WEB_URL"
 		| "CLIP_WEB_CLIENT_SECRET"
-		| "WEBNHANH_WEB_URL"
-		| "WEBNHANH_WEB_CLIENT_SECRET"
 		| "CHUANHO_WEB_URL"
 		| "CHUANHO_WEB_CLIENT_SECRET"
 		| "HANHTRINH_WEB_URL"
@@ -117,7 +115,7 @@ export function envScribeClients(
 }
 
 /**
- * The primary tenant's Tiểu Đệ, Tử Vi, Clip, Web Nhanh, Chùa Nhỏ and
+ * The primary tenant's Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ and
  * Hành Trình clients, from the environment: an app is left out unless both its origin and its secret
  * are set (parseEnv rejects one alone).
  */
@@ -130,8 +128,6 @@ export function envSignInOnlyApps(
 		| "TUVI_WEB_CLIENT_SECRET"
 		| "CLIP_WEB_URL"
 		| "CLIP_WEB_CLIENT_SECRET"
-		| "WEBNHANH_WEB_URL"
-		| "WEBNHANH_WEB_CLIENT_SECRET"
 		| "CHUANHO_WEB_URL"
 		| "CHUANHO_WEB_CLIENT_SECRET"
 		| "HANHTRINH_WEB_URL"
@@ -144,7 +140,6 @@ export function envSignInOnlyApps(
 		tieude: app(env.TIEUDE_WEB_URL, env.TIEUDE_WEB_CLIENT_SECRET),
 		tuvi: app(env.TUVI_WEB_URL, env.TUVI_WEB_CLIENT_SECRET),
 		clip: app(env.CLIP_WEB_URL, env.CLIP_WEB_CLIENT_SECRET),
-		webnhanh: app(env.WEBNHANH_WEB_URL, env.WEBNHANH_WEB_CLIENT_SECRET),
 		chuanho: app(env.CHUANHO_WEB_URL, env.CHUANHO_WEB_CLIENT_SECRET),
 		hanhtrinh: app(env.HANHTRINH_WEB_URL, env.HANHTRINH_WEB_CLIENT_SECRET),
 	};
@@ -158,7 +153,7 @@ function signInOnlyOrigins(
 	apps: SignInOnlyApps,
 ): Pick<
 	Tenant["webApps"],
-	"tieude" | "tuvi" | "clip" | "webnhanh" | "chuanho" | "hanhtrinh"
+	"tieude" | "tuvi" | "clip" | "chuanho" | "hanhtrinh"
 > {
 	return Object.fromEntries(
 		Object.entries(apps).map(([key, app]) => [key, app.url]),

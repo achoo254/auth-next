@@ -51,8 +51,6 @@ export const viSignIn: Translation<typeof enSignIn> = {
 		"Làm video dọc từ mẫu có sẵn, bắt trend mà không cần biết dựng.",
 	"welcome.pitch.tuvi":
 		"Lập lá số, xin quẻ mỗi sáng, xem cho vui trước giờ làm.",
-	"welcome.pitch.webnhanh":
-		"Làm website từ mẫu có sẵn, đăng ngay ở địa chỉ riêng, không cần code.",
 	"welcome.open": "Mở",
 	"welcome.newTab": "(mở trong tab mới)",
 	"welcome.continueTo": "Quay lại {app}",

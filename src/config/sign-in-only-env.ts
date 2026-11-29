@@ -2,7 +2,7 @@ import type { z } from "zod";
 import { appClientSecret, appOrigin, checkDevPair } from "./primary-app-env.js";
 
 /**
- * Tiểu Đệ, Tử Vi, Clip, Web Nhanh, Chùa Nhỏ and Hành Trình (primary tenant only). Each is
+ * Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ and Hành Trình (primary tenant only). Each is
  * optional and all-or-nothing: the IdP registers an app's web client only when both its
  * origin and its client secret are set, and boots as before when neither is.
  */
@@ -13,8 +13,6 @@ export const signInOnlyEnvShape = {
 	TUVI_WEB_CLIENT_SECRET: appClientSecret.optional(),
 	CLIP_WEB_URL: appOrigin,
 	CLIP_WEB_CLIENT_SECRET: appClientSecret.optional(),
-	WEBNHANH_WEB_URL: appOrigin,
-	WEBNHANH_WEB_CLIENT_SECRET: appClientSecret.optional(),
 	CHUANHO_WEB_URL: appOrigin,
 	CHUANHO_WEB_CLIENT_SECRET: appClientSecret.optional(),
 	HANHTRINH_WEB_URL: appOrigin,
@@ -26,7 +24,6 @@ export const SIGN_IN_ONLY_URL_KEYS = [
 	"TIEUDE_WEB_URL",
 	"TUVI_WEB_URL",
 	"CLIP_WEB_URL",
-	"WEBNHANH_WEB_URL",
 	"CHUANHO_WEB_URL",
 	"HANHTRINH_WEB_URL",
 ] as const;
@@ -39,7 +36,6 @@ export function checkSignInOnlyGroups(
 	checkDevPair(env, "TIEUDE_WEB_URL", "TIEUDE_WEB_CLIENT_SECRET", ctx);
 	checkDevPair(env, "TUVI_WEB_URL", "TUVI_WEB_CLIENT_SECRET", ctx);
 	checkDevPair(env, "CLIP_WEB_URL", "CLIP_WEB_CLIENT_SECRET", ctx);
-	checkDevPair(env, "WEBNHANH_WEB_URL", "WEBNHANH_WEB_CLIENT_SECRET", ctx);
 	checkDevPair(env, "CHUANHO_WEB_URL", "CHUANHO_WEB_CLIENT_SECRET", ctx);
 	checkDevPair(env, "HANHTRINH_WEB_URL", "HANHTRINH_WEB_CLIENT_SECRET", ctx);
 }

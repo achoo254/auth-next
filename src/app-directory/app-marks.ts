@@ -13,8 +13,7 @@ export type AppIconName =
 	| "clip"
 	| "chuanho"
 	| "hanhtrinh"
-	| "kb"
-	| "webnhanh";
+	| "kb";
 
 /**
  * The AI-drawn app marks (rounded, transparent corners), served from
@@ -33,7 +32,6 @@ const ICON_FILES: Readonly<Record<AppIconName, string>> = {
 	chuanho: "chuanho-mark-128.webp",
 	hanhtrinh: "hanhtrinh-mark-128.webp",
 	kb: "kb-mark-128.webp",
-	webnhanh: "webnhanh-mark-128.webp",
 };
 
 /**

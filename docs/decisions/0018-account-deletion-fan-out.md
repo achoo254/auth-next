@@ -34,3 +34,5 @@ Mỗi app từng có luồng xoá riêng (Chat giữ 30 ngày và bắt chuyển
 - Mất đường lùi 30 ngày của Chat: đây là lựa chọn có chủ ý (một luật cho mọi app).
 
 Ghi chú 28/11/2026: Miu World đã ngừng và client của nó đã gỡ; URL nhận của Miu phải bỏ khỏi `ACCOUNT_DELETED_URLS`.
+
+Ghi chú 29/11/2026: Web Nhanh đã ngừng và client của nó đã gỡ; URL nhận của Web Nhanh phải bỏ khỏi `ACCOUNT_DELETED_URLS`.

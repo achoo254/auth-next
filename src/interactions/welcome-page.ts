@@ -30,7 +30,6 @@ const PITCHES: Partial<Record<WelcomeAppKey, MessageKey>> = {
 	chuanho: "welcome.pitch.chuanho",
 	clip: "welcome.pitch.clip",
 	tuvi: "welcome.pitch.tuvi",
-	webnhanh: "welcome.pitch.webnhanh",
 };
 
 /**
@@ -55,7 +54,7 @@ export interface WelcomeSuggestion {
 /**
  * The app suggested to an account made from `clientId`: the shared pairing
  * of @achoo254/app-switcher; when this tenant has not configured that app,
- * the shared fallback (Web Nhanh), then the first configured app. Never
+ * the shared fallback, then the first configured app. Never
  * the origin app itself; undefined only when no other app is configured.
  */
 export function welcomeSuggestion(

@@ -49,8 +49,6 @@ export const enSignIn = {
 		"Vertical videos from a template, trend-ready without learning to edit.",
 	"welcome.pitch.tuvi":
 		"Your horoscope chart and a fortune stick every morning, just for fun before work.",
-	"welcome.pitch.webnhanh":
-		"A website from a template, live at your own address, zero code.",
 	"welcome.open": "Open",
 	"welcome.newTab": "(opens in a new tab)",
 	"welcome.continueTo": "Back to {app}",

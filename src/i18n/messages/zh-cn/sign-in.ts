@@ -44,8 +44,6 @@ export const zhSignIn: Translation<typeof enSignIn> = {
 	"welcome.pitch.chuanho": "敲木鱼、点炷香，赶完截止日期放松一下。",
 	"welcome.pitch.clip": "用模板做竖屏短视频，不会剪辑也能跟上热点。",
 	"welcome.pitch.tuvi": "排命盘、每天早上求一支签，上班前看着玩。",
-	"welcome.pitch.webnhanh":
-		"用现成模板做网站，马上发布到你自己的地址，无需写代码。",
 	"welcome.open": "打开",
 	"welcome.newTab": "（在新标签页中打开）",
 	"welcome.continueTo": "返回 {app}",

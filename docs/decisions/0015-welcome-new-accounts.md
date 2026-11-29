@@ -50,3 +50,5 @@ Ba thẻ cùng lúc ít người bấm, và Chat, Chùa Nhỏ, Clip, KB chưa đ
    Bỏ qua màn này khi `WELCOME_PAGE_ENABLED=false`, khi không còn app nào khác để gợi ý, và ở app điện thoại như trước.
 
 Ghi chú 28/11/2026: Miu World đã ngừng; thẻ và câu giới thiệu của nó đã gỡ khỏi màn chào mừng.
+
+Ghi chú 29/11/2026: Web Nhanh đã ngừng; thẻ và câu giới thiệu của nó đã gỡ, nên app dự phòng là app theo bảng ghép mới của `@achoo254/app-switcher/cross-sell`, rồi app đầu tiên đã cấu hình.

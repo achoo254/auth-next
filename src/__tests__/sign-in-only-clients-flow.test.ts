@@ -28,8 +28,6 @@ import {
 	TUVI_WEB_SECRET,
 	TUVI_WEB_URL,
 	type TestIdp,
-	WEBNHANH_WEB_SECRET,
-	WEBNHANH_WEB_URL,
 	startTestIdp,
 } from "./helpers/test-idp.js";
 import { OTHER_TEST_TENANT } from "./helpers/test-tenant.js";
@@ -38,7 +36,7 @@ import { OTHER_TEST_TENANT } from "./helpers/test-tenant.js";
 const PROFILE_SCOPE = "openid profile email";
 
 /**
- * Tiểu Đệ, Tử Vi, Clip, Web Nhanh and Chùa Nhỏ sign visitors in to
+ * Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ and Hành Trình sign visitors in to
  * learn they have an account: a confidential web client, no refresh token, no API resource.
  * Tiểu Đệ asks for `openid` alone; the others also for the name, picture
  * and email of their account menu.
@@ -70,15 +68,6 @@ const APPS = [
 		url: CLIP_WEB_URL,
 		secret: CLIP_WEB_SECRET,
 		env: "CLIP",
-	},
-	{
-		app: "webnhanh",
-		scope: PROFILE_SCOPE,
-		name: "Web Nhanh",
-		clientId: STATIC_CLIENT_IDS.webnhanhWeb,
-		url: WEBNHANH_WEB_URL,
-		secret: WEBNHANH_WEB_SECRET,
-		env: "WEBNHANH",
 	},
 	{
 		app: "chuanho",
