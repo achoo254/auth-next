@@ -2,8 +2,10 @@
 # Break-glass deploy of hoandat-auth; a push to main deploys through .github/workflows/deploy.yml.
 #   SSH_TARGET=<ssh host alias or root@host> [SSH_OPTS="-F ssh_config"] bash infra/deploy.sh
 # Refuses a dirty tree, a commit not on origin/main or a commit whose ci run is not green, runs lint, typecheck and
-# the build here, packs (infra/pack-release.sh), uploads to /var/www/hoandat-auth/ci-incoming/<id> and runs the same
-# activation as CI (infra/activate-incoming.sh: flock, install and indexes as the app user, switch, /healthz, rollback). The server keeps
+# the build here, packs (infra/pack-release.sh), uploads to /var/www/hoandat-auth/ci-incoming/<id> as the deploy
+# user `hoandat-auth-deploy` (exactly what CI uploads) and runs the activation command already installed by
+# infra/setup-host.sh (flock, install and indexes as the app user, switch, /healthz, rollback); it never installs
+# that command from the upload. The server keeps
 # .env and secrets/ in /var/www/hoandat-auth; they are never synced from here. First-time setup:
 # infra/setup-server.sh, then infra/setup-host.sh (see docs/deployment-guide.md). The activation never installs the unit;
 # run setup-host.sh (admin login) before a release that changes it.
@@ -12,6 +14,7 @@ cd "$(dirname "$0")/.."
 
 SSH_TARGET="${SSH_TARGET:?set SSH_TARGET to the server ssh alias}"
 REMOTE_DIR=/var/www/hoandat-auth
+DEPLOY_USER=hoandat-auth-deploy
 # Extra ssh options, e.g. SSH_OPTS="-F /path/to/ssh_config" for a key kept outside ~/.ssh.
 SSH="ssh ${SSH_OPTS:-}"
 
@@ -44,9 +47,9 @@ stage="$(mktemp -d)"
 trap 'rm -rf "$stage"' EXIT
 bash infra/pack-release.sh "$stage/release"
 
-echo "== upload $release"
-$SSH "$SSH_TARGET" "mkdir -p $REMOTE_DIR/ci-incoming/$release" </dev/null
-rsync -rlptz -e "$SSH" "$stage/release/" "$SSH_TARGET:$REMOTE_DIR/ci-incoming/$release/"
+echo "== upload $release (as $DEPLOY_USER)"
+rsync -rltz --chmod=Du=rwx,Dgo=rx,Fu=rw,Fgo=r -e "$SSH" --rsync-path="runuser -u $DEPLOY_USER -- rsync" \
+	"$stage/release/" "$SSH_TARGET:$REMOTE_DIR/ci-incoming/$release/"
 
 echo "== activate (the same step CI runs; it waits for any other activation)"
-$SSH "$SSH_TARGET" "install -m 755 -o root -g root $REMOTE_DIR/ci-incoming/$release/infra/activate-incoming.sh /usr/local/sbin/hoandat-auth-activate-incoming && /usr/local/sbin/hoandat-auth-activate-incoming $release" </dev/null
+$SSH "$SSH_TARGET" "/usr/local/sbin/hoandat-auth-activate-incoming $release" </dev/null

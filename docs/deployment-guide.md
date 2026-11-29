@@ -33,8 +33,23 @@ Access log của nginx che token trong đường dẫn `/reset/...` (link đặt
    `bash infra/create-mongo-user.sh <admin-user> < <file-chứa-mật-khẩu-admin>`
 5. nginx: chép `infra/nginx/auth.hoandat.com.conf` vào `/etc/nginx/conf.d/`, chạy `nginx -t`, rồi `systemctl reload nginx`. Bản này có khối `location ^~ /internal/ { return 404; }` (ADR 0014): kiểm sau reload bằng `curl -s -o /dev/null -w '%{http_code}' https://auth.hoandat.com/internal/growth-numbers` phải ra 404, còn `curl -s -H 'Host: auth.hoandat.com' http://127.0.0.1:4500/internal/growth-numbers` trên server ra JSON.
 6. Cài phần máy chủ bằng SSH admin (xem mục "Cài phần máy chủ" dưới), rồi chạy lại workflow deploy (hoặc `infra/deploy.sh`) để khởi động unit và kiểm `/healthz`.
-7. Cron backup: `30 2 * * * /var/www/hoandat-auth/infra/backup-auth-db.sh >> /var/log/hoandat-auth-backup.log 2>&1`.
-8. Kiểm cấu hình client: `node --env-file=.env dist/seed-clients.mjs` (chỉ đọc).
+7. Cron backup (root): `30 2 * * * /var/www/hoandat-auth/infra/backup-auth-db.sh >> /var/log/hoandat-auth-backup.log 2>&1`. File đó (root, 755) chỉ do `infra/setup-host.sh` cài từ bản admin của `infra/`; release không chạm tới.
+8. Kiểm cấu hình client (chỉ đọc), như mọi script admin trong `dist/` (mục "Chạy script admin"):
+   `runuser -u hoandat-auth -- /opt/node22/bin/node --env-file=/var/www/hoandat-auth/.env /var/www/hoandat-auth/current/dist/seed-clients.mjs`.
+
+### Chạy script admin
+
+Script trong `dist/` (`seed-clients`, `create-indexes`, `growth-report`, `finish-account-deletion`,
+`generate-signing-key`...) chạy **bằng user `hoandat-auth`**, không bao giờ bằng root (code của release là code user đó
+chạy hằng ngày; root chạy nó thì một release xấu thành root):
+
+```bash
+runuser -u hoandat-auth -- /opt/node22/bin/node --env-file=/var/www/hoandat-auth/.env /var/www/hoandat-auth/current/dist/<script>.mjs [tham số]
+```
+
+File nào đặt vào `secrets/` (khoá ký, khoá Apple, khoá APNs, hash) phải thuộc `hoandat-auth`, mode 600: chép bằng
+`install -o hoandat-auth -g hoandat-auth -m 600 <file> /var/www/hoandat-auth/secrets/<tên>`, không `cp`/`scp` thẳng
+bằng root (file thành `root:root` và IdP không đọc được).
 
 ## Các lần sau
 
@@ -46,13 +61,22 @@ cuối cùng kiểm từ ngoài: discovery trả đúng `issuer`, `/healthz` 200
 thứ tự deploy giữa các repo: khi đổi hợp đồng, đợi deploy này xanh rồi mới deploy repo sau. Quy tắc chung:
 `docs/deploy-standard.md` của workspace `hoandat-app`.
 
-Activate (root, `flock` trên `/run/hoandat-auth-activate.lock`):
+Activate (root, `flock` trên `/run/hoandat-auth-activate.lock`). Root không bao giờ làm việc trên cây mà user khác còn
+chạm được:
 
-- bản upload thành `/var/www/hoandat-auth/releases/<id>` (từ chối link, file đặc biệt, thiếu bundle);
-- cài dependency production bằng pnpm 11.9 và dựng index (`dist/create-indexes.mjs`) trong lúc bản cũ còn phục vụ,
-  cả hai **bằng user `hoandat-auth`** (không bao giờ bằng root); lỗi ở đây thì không đổi gì;
-- release thuộc `root:hoandat-auth`, user app chỉ đọc, người khác không vào được;
-- symlink `current` trỏ sang bản mới, `systemctl restart hoandat-auth`, đợi `/healthz` 20 giây; hỏng thì trỏ lại bản
+- từ chối khi unit `hoandat-auth` chưa enable hoặc pm2 còn process `hoandat-auth` (cả hai làm cổng 4500 không thuộc
+  bản mới);
+- chép, không `mv`: `tar` đọc bản upload bằng chính user `hoandat-auth-deploy`, root giải nén vào thư mục mới
+  `releases/.activate.XXXXXXXX` (700, chỉ root); từ chối link, file đặc biệt, thiếu bundle; bản upload bị xoá;
+- cài dependency production bằng pnpm 11.9 **bằng user `hoandat-auth`** trong bản chép của nó
+  (`/var/www/hoandat-auth/.deps.*`) qua `systemd-run --uid --wait --pipe --collect -p PrivateTmp=yes` (mọi process con
+  chết khi xong); chỉ `node_modules` được chép về theo cách trên, link trong đó phải tương đối và không ra ngoài release;
+- release thành `root:hoandat-auth` (user app chỉ đọc, người khác không vào); còn file không thuộc root hay ghi được
+  cho group/others thì từ chối;
+- dựng index (`dist/create-indexes.mjs`) bằng user `hoandat-auth` (cũng qua `systemd-run`) trong lúc bản cũ còn phục
+  vụ; lỗi tới đây thì không đổi gì;
+- symlink `current` trỏ sang bản mới, `systemctl restart hoandat-auth`, đợi 20 giây tới khi `/healthz` trả lời **và**
+  process nghe cổng 4500 là `MainPID` của unit, chạy từ đúng release đó (`/proc/<pid>/cwd`); không thì trỏ lại bản
   trước, restart và thoát 1;
 - giữ 5 release. `.env`, `secrets/`, `backups/` nằm ngoài các release.
 
@@ -67,21 +91,19 @@ Chép `infra/` của một commit đã lên `origin/main` lên server bằng SSH
 `releases/`), rồi chạy bằng root, ví dụ:
 
 ```bash
-tar -czf - infra | ssh <alias root> 'rm -rf /tmp/hoandat-auth-setup && mkdir -p /tmp/hoandat-auth-setup && tar xzf - --no-same-owner -C /tmp/hoandat-auth-setup && bash /tmp/hoandat-auth-setup/infra/setup-host.sh; rc=$?; rm -rf /tmp/hoandat-auth-setup; exit $rc'
+tar -czf - infra | ssh <alias root> 'd="$(mktemp -d)" && tar xzf - --no-same-owner -C "$d" && bash "$d/infra/setup-host.sh"; rc=$?; rm -rf "$d"; exit $rc'
 ```
+
+Thư mục tạm luôn là `mktemp -d` mới (700, chỉ root), không đường dẫn `/tmp/<tên>` cố định mà user khác tạo trước được.
 
 Script idempotent: tạo user hệ thống `hoandat-auth` (không shell đăng nhập), đổi chủ `.env` và `secrets/` sang user đó
 (giữ mode 600/700), cho `releases/` thuộc `root:hoandat-auth`, cài `/etc/systemd/system/hoandat-auth.service` và
-`/usr/local/sbin/hoandat-auth-activate-incoming`, rồi chuyển chạy, giữ lock của activate:
-
-1. pm2 còn process `hoandat-auth` (lần chuyển từ pm2): `pm2 delete hoandat-auth` (chỉ process đó; `chat-api` và app
-   khác dùng chung pm2 không bị đụng), `pm2 save`;
-2. `systemctl restart hoandat-auth`, đợi `/healthz` 20 giây;
-3. không lên: tắt và disable unit, `pm2 start current/infra/ecosystem.config.cjs --update-env` + `pm2 save` (đúng như
-   activate cũ chạy), thoát 1.
-
-Không còn process pm2 thì chỉ restart unit và kiểm `/healthz`. Script không đụng nginx, nội dung `.env` hay cron backup
-(cron chạy bằng root, chỉ đọc `.env` và gọi `mongodump`, không phụ thuộc pm2).
+`/usr/local/sbin/hoandat-auth-activate-incoming` và script backup mà cron gọi (`/var/www/hoandat-auth/infra/backup-auth-db.sh`,
+root, 755; đường dẫn còn từ bố cục trước khi có release), rồi giữ lock của activate, restart unit và đợi `/healthz` 20
+giây. IdP đã chạy bằng systemd trên production: nếu pm2 còn process `hoandat-auth` thì script từ chối (thoát 1), không
+tự xoá và không bao giờ chạy `ecosystem.config.cjs` của release bằng pm2 root; xoá tay (`pm2 delete hoandat-auth && pm2
+save`, chỉ process đó) rồi chạy lại. Script không đụng nginx, nội dung `.env` hay dòng cron (cron chạy bằng root, chỉ
+đọc `.env` và gọi `mongodump`).
 
 User deploy dựng một lần: chép `infra/setup-deploy-user.sh` và `infra/activate-incoming.sh` lên server, chạy
 `bash infra/setup-deploy-user.sh < hoandat-auth-deploy.pub` bằng root (thư mục gốc thành `751` để user đó đi qua tới
@@ -94,18 +116,19 @@ SSH_TARGET=<alias root> [SSH_OPTS="-F ssh_config"] bash infra/deploy.sh
 ```
 
 Script từ chối worktree chưa sạch, `HEAD` chưa nằm trên `origin/main` hoặc CI của commit chưa xanh, chạy `lint`,
-`typecheck`, build ở máy, đóng gói, upload vào `ci-incoming`, cài lại `activate-incoming.sh` rồi chạy đúng bước activate
-như CI. Dependency production có `@achoo254/app-shell` và `@achoo254/brand` cài từ tag git của `achoo254/shared-next` (khung trang, `tokens.css`, `app-shell.css`, `app-shell-enhance.js` được phục vụ thẳng từ `node_modules`), nên server phải tải được từ GitHub lúc cài; lockfile ghi tarball và integrity của đúng tag.
+`typecheck`, build ở máy, đóng gói, upload vào `ci-incoming` **bằng user `hoandat-auth-deploy`** (`rsync
+--rsync-path="runuser -u hoandat-auth-deploy -- rsync"`, giống hệt CI) rồi gọi lệnh activate đã cài. Script không bao
+giờ cài lệnh activate từ bản upload: đổi `activate-incoming.sh` thì chạy `setup-host.sh` (mục trên) trước. Dependency production có `@achoo254/app-shell` và `@achoo254/brand` cài từ tag git của `achoo254/shared-next` (khung trang, `tokens.css`, `app-shell.css`, `app-shell-enhance.js` được phục vụ thẳng từ `node_modules`), nên server phải tải được từ GitHub lúc cài; lockfile ghi tarball và integrity của đúng tag.
 
 ## Dữ liệu có `tenantId` (ADR 0006, 0013)
 
-Mọi document của IdP mang `tenantId`, giá trị luôn `primary` (tenant duy nhất, dựng từ env). Chỉ mục ghép dẫn đầu bằng `tenantId` do `infra/deploy.sh` tạo trước khi reload (`node --env-file=.env dist/create-indexes.mjs`, idempotent, in thời gian từng nhóm); script lỗi thì deploy dừng trước reload, process cũ chạy tiếp. Server không tự gắn `tenantId` cho document cũ lúc khởi động.
+Mọi document của IdP mang `tenantId`, giá trị luôn `primary` (tenant duy nhất, dựng từ env). Chỉ mục ghép dẫn đầu bằng `tenantId` do activate tạo trước khi restart (`dist/create-indexes.mjs` bằng user `hoandat-auth`, idempotent, in thời gian từng nhóm); script lỗi thì deploy dừng trước reload, process cũ chạy tiếp. Server không tự gắn `tenantId` cho document cũ lúc khởi động.
 
 `.env` production không đặt `TENANT_DOMAIN` (mặc định `hoandat.com`) hay `TENANT_DISPLAY_NAME` (mặc định `appName` của `brand.config.json`). Đặt `TENANT_DOMAIN` khác thì audience đổi ngay khi deploy: kiểm trước bằng `grep -c '^TENANT_' .env` (phải ra 0).
 
 ## Xoá tài khoản dừng giữa chừng
 
-Xoá tài khoản (ADR 0009) khoá tài khoản trước (`disabledAt`) rồi mới xoá dữ liệu. Nếu một lượt xoá lỗi giữa chừng, tài khoản còn ở trạng thái khoá và không đăng nhập được. Sau khi backup (`infra/backup-auth-db.sh`), trong `/var/www/hoandat-auth`: `node --env-file=.env dist/finish-account-deletion.mjs <accountId>` (chỉ xem), rồi thêm `--confirm` để xoá phần còn lại. Script không gọi lại Apple hay back-channel logout.
+Xoá tài khoản (ADR 0009) khoá tài khoản trước (`disabledAt`) rồi mới xoá dữ liệu. Nếu một lượt xoá lỗi giữa chừng, tài khoản còn ở trạng thái khoá và không đăng nhập được. Sau khi backup (`infra/backup-auth-db.sh`), chạy `finish-account-deletion.mjs <accountId>` như mục "Chạy script admin" (chỉ xem), rồi thêm `--confirm` để xoá phần còn lại. Script không gọi lại Apple hay back-channel logout.
 
 ## Client của app chat
 
@@ -154,7 +177,7 @@ Khi đã bật, app hiện trên `/apps` (Tiểu Đệ, Tử Vi, Clip và Chùa 
 
 Mỗi app này cũng nhận sự kiện xoá tài khoản (ADR 0018): thêm URL nhận của nó vào `ACCOUNT_DELETED_URLS` của IdP, ví dụ Chùa Nhỏ là `https://chuanho.hoandat.com/api/idp/account-deleted`.
 
-Gặp `invalid_client` dù `seed-clients` liệt kê client ⟹ bản `dist` trên server cũ: `grep -c tieude-web /var/www/hoandat-auth/dist/server.mjs` phải ≥ 1, không thì chạy lại `infra/deploy.sh`. Kiểm từ ngoài: `curl -s -o /dev/null -w '%{http_code}\n' "https://tieude.hoandat.com/auth/login?lang=vi&cid=probe1234567890abcdef"` → 302 sang `auth.hoandat.com/auth`, và authorize của `tieude-web` trả 303 (như `chat-web`).
+Gặp `invalid_client` dù `seed-clients` liệt kê client ⟹ bản `dist` trên server cũ: `grep -c tieude-web /var/www/hoandat-auth/current/dist/server.mjs` phải ≥ 1, không thì chạy lại `infra/deploy.sh`. Kiểm từ ngoài: `curl -s -o /dev/null -w '%{http_code}\n' "https://tieude.hoandat.com/auth/login?lang=vi&cid=probe1234567890abcdef"` → 302 sang `auth.hoandat.com/auth`, và authorize của `tieude-web` trả 303 (như `chat-web`).
 
 Rollback: xoá hai dòng `<APP>_WEB_*` của app đó rồi reload; nút đăng nhập ở app trả lỗi, phần còn lại của app chạy bình thường.
 
@@ -207,7 +230,7 @@ Collection mới `push_devices` (có `tenantId`, unique `{tenantId, token}`, TTL
 
 ## Số liệu tăng trưởng (ADR 0011)
 
-Collection `client_usage` (có `tenantId`, TTL 400 ngày trên `at`) tự tạo chỉ mục khi khởi động, hoặc trước đó bằng `dist/create-indexes.mjs`. Cập nhật `/privacy` đi cùng bản này. Đọc số liệu trong `/var/www/hoandat-auth`: `node --env-file=.env dist/growth-report.mjs` (8 tuần và 28 ngày gần nhất, theo `tenantId`: chỉ còn `primary`), thêm `--weeks N` (tối đa 57), `--tenant <id>`, `--json`. Script chỉ đọc. Có sự cố thì đặt `CLIENT_USAGE_ENABLED=false` trong `.env` rồi `systemctl restart hoandat-auth`; dữ liệu đã ghi tự hết theo TTL.
+Collection `client_usage` (có `tenantId`, TTL 400 ngày trên `at`) tự tạo chỉ mục khi khởi động, hoặc trước đó bằng `dist/create-indexes.mjs`. Cập nhật `/privacy` đi cùng bản này. Đọc số liệu: `growth-report.mjs` chạy như mục "Chạy script admin" (8 tuần và 28 ngày gần nhất, theo `tenantId`: chỉ còn `primary`), thêm `--weeks N` (tối đa 57), `--tenant <id>`, `--json`. Script chỉ đọc. Có sự cố thì đặt `CLIENT_USAGE_ENABLED=false` trong `.env` rồi `systemctl restart hoandat-auth`; dữ liệu đã ghi tự hết theo TTL.
 
 Màn chào mừng tài khoản mới (ADR 0015) bật mặc định; tắt bằng `WELCOME_PAGE_ENABLED=false` trong `.env` rồi khởi động
 lại, tài khoản mới về thẳng app.
@@ -244,9 +267,9 @@ Lần sai: 5 lần/IP/15 phút, 30 lần/giờ cho mọi IP; mỗi lần ghi `lo
 
 ## Xoay khoá ký
 
-`node dist/generate-signing-key.mjs secrets/signing-keys.json [--alg ES256|RS256]` thêm khoá mới ở cuối (mặc định ES256). Khoá đầu tiên **của mỗi thuật toán** ký, nên khoá mới chỉ để xác minh nếu file đã có khoá cùng thuật toán. Sau khi các app đã cache JWKS mới, chuyển khoá đó lên trước các khoá cùng thuật toán và restart. Xem ADR 0001 mục 4 và ADR 0005.
+`runuser -u hoandat-auth -- /opt/node22/bin/node /var/www/hoandat-auth/current/dist/generate-signing-key.mjs /var/www/hoandat-auth/secrets/signing-keys.json [--alg ES256|RS256]` (bằng user `hoandat-auth`, để file vẫn thuộc user đó, mode 600) thêm khoá mới ở cuối (mặc định ES256). Khoá đầu tiên **của mỗi thuật toán** ký, nên khoá mới chỉ để xác minh nếu file đã có khoá cùng thuật toán. Sau khi các app đã cache JWKS mới, chuyển khoá đó lên trước các khoá cùng thuật toán (sửa một bản chép rồi `install -o hoandat-auth -g hoandat-auth -m 600 <bản chép> /var/www/hoandat-auth/secrets/signing-keys.json`) và restart. Xem ADR 0001 mục 4 và ADR 0005.
 
-Discovery phải quảng bá cả `ES256` và `RS256` cho ID token (OpenID Connect Discovery bắt buộc RS256); `node dist/seed-clients.mjs` báo lỗi nếu thiếu. Xoá khoá RSA khỏi file thì RS256 tự biến khỏi discovery sau restart.
+Discovery phải quảng bá cả `ES256` và `RS256` cho ID token (OpenID Connect Discovery bắt buộc RS256); `seed-clients.mjs` (mục "Chạy script admin") báo lỗi nếu thiếu. Xoá khoá RSA khỏi file thì RS256 tự biến khỏi discovery sau restart.
 
 ## Nơi lưu secret
 

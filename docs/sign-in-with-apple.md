@@ -46,9 +46,11 @@ Tài liệu: [Create a Sign in with Apple private key](https://developer.apple.c
 Không gửi file `.p8` qua chat hay commit. Chép thẳng từ máy chủ sở hữu (thư mục `secrets/` không bị `infra/deploy.sh` đồng bộ, nên deploy không ghi đè hay xoá nó):
 
 ```bash
-scp -P <SSH_PORT> AuthKey_<KEYID>.p8 <user>@<SERVER_65_IP>:/var/www/hoandat-auth/secrets/apple-signin-key.p8
-ssh -p <SSH_PORT> <user>@<SERVER_65_IP> 'chmod 600 /var/www/hoandat-auth/secrets/apple-signin-key.p8'
+ssh -p <SSH_PORT> <user>@<SERVER_65_IP> 'd="$(mktemp -d)" && cat >"$d/key.p8" && install -o hoandat-auth -g hoandat-auth -m 600 "$d/key.p8" /var/www/hoandat-auth/secrets/apple-signin-key.p8; rc=$?; rm -rf "$d"; exit $rc' < AuthKey_<KEYID>.p8
 ```
+
+File phải thuộc `hoandat-auth`, mode 600 (IdP chạy bằng user đó); `scp` thẳng bằng root để lại `root:root` và IdP không
+đọc được khoá.
 
 Thêm vào `/var/www/hoandat-auth/.env` (mode 600):
 
