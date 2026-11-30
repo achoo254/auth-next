@@ -3,7 +3,8 @@
 # uploaded; the deploy user cannot run it):
 #   bash <copy>/infra/setup-host.sh   (the copy in a fresh `mktemp -d`, see docs/deployment-guide.md)
 # Idempotent. Installs what a release may never change on the host:
-#   - the system user `hoandat-auth` the IdP runs as (no login shell, home /var/www/hoandat-auth);
+#   - the system user `hoandat-auth` the IdP runs as (no login shell, home /var/www/hoandat-auth, which stays
+#     root:root 751);
 #   - .env and secrets/ owned by that user, modes untouched (600 files, 700 directory);
 #   - releases/ readable by that user only (root:hoandat-auth, no access for others);
 #   - the unit /etc/systemd/system/hoandat-auth.service (from systemd/ next to this script) and daemon-reload;
@@ -31,6 +32,8 @@ flock -w 600 9 || { echo "an activation still holds /run/hoandat-auth-activate.l
 
 echo "== user, files, unit, activation command, backup script"
 id "$APP_USER" >/dev/null 2>&1 || useradd --system --home-dir "$ROOT" --shell /sbin/nologin "$APP_USER"
+# The activation refuses a root that another user owns or may write (it is the app user's home, never its own).
+chown root:root "$ROOT"
 chmod 751 "$ROOT"
 chown "$APP_USER:$APP_USER" "$ROOT/.env"
 chown -R "$APP_USER:$APP_USER" "$ROOT/secrets"
