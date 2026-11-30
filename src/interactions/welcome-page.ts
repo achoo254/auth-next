@@ -27,9 +27,6 @@ export const WELCOME_UNKNOWN_ORIGIN = "auth";
  */
 const PITCHES: Partial<Record<WelcomeAppKey, MessageKey>> = {
 	kb: "welcome.pitch.kb",
-	chuanho: "welcome.pitch.chuanho",
-	clip: "welcome.pitch.clip",
-	tuvi: "welcome.pitch.tuvi",
 };
 
 /**

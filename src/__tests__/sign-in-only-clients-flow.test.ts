@@ -17,16 +17,10 @@ import { createTestAccount, repositoryOf } from "./helpers/test-accounts.js";
 import type { TestAccount } from "./helpers/test-accounts.js";
 import type { TestBrowser } from "./helpers/test-browser.js";
 import {
-	CHUANHO_WEB_SECRET,
-	CHUANHO_WEB_URL,
-	CLIP_WEB_SECRET,
-	CLIP_WEB_URL,
 	HANHTRINH_WEB_SECRET,
 	HANHTRINH_WEB_URL,
 	TIEUDE_WEB_SECRET,
 	TIEUDE_WEB_URL,
-	TUVI_WEB_SECRET,
-	TUVI_WEB_URL,
 	type TestIdp,
 	startTestIdp,
 } from "./helpers/test-idp.js";
@@ -36,10 +30,10 @@ import { OTHER_TEST_TENANT } from "./helpers/test-tenant.js";
 const PROFILE_SCOPE = "openid profile email";
 
 /**
- * Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ and Hành Trình sign visitors in to
- * learn they have an account: a confidential web client, no refresh token, no API resource.
- * Tiểu Đệ asks for `openid` alone; the others also for the name, picture
- * and email of their account menu.
+ * Tiểu Đệ and Hành Trình sign visitors in to learn they have an account: a
+ * confidential web client, no refresh token, no API resource. Tiểu Đệ asks
+ * for `openid` alone; Hành Trình also for the name, picture and email of its
+ * account menu.
  */
 const APPS = [
 	{
@@ -50,33 +44,6 @@ const APPS = [
 		url: TIEUDE_WEB_URL,
 		secret: TIEUDE_WEB_SECRET,
 		env: "TIEUDE",
-	},
-	{
-		app: "tuvi",
-		scope: PROFILE_SCOPE,
-		name: "Tử Vi",
-		clientId: STATIC_CLIENT_IDS.tuviWeb,
-		url: TUVI_WEB_URL,
-		secret: TUVI_WEB_SECRET,
-		env: "TUVI",
-	},
-	{
-		app: "clip",
-		scope: PROFILE_SCOPE,
-		name: "Clip",
-		clientId: STATIC_CLIENT_IDS.clipWeb,
-		url: CLIP_WEB_URL,
-		secret: CLIP_WEB_SECRET,
-		env: "CLIP",
-	},
-	{
-		app: "chuanho",
-		scope: PROFILE_SCOPE,
-		name: "Chùa Nhỏ",
-		clientId: STATIC_CLIENT_IDS.chuanhoWeb,
-		url: CHUANHO_WEB_URL,
-		secret: CHUANHO_WEB_SECRET,
-		env: "CHUANHO",
 	},
 	{
 		app: "hanhtrinh",
@@ -273,15 +240,15 @@ describe.each(APPS)("configuration of $clientId", ({ app, url, env }) => {
 
 describe("buildSignInOnlyClients", () => {
 	it("builds nothing when not configured or for another tenant", () => {
-		const config = { url: TUVI_WEB_URL, secret: "s".repeat(32) };
+		const config = { url: HANHTRINH_WEB_URL, secret: "s".repeat(32) };
 		const primary = { id: PRIMARY_TENANT_ID };
 		const other = { id: OTHER_TEST_TENANT.id };
 		expect(buildSignInOnlyClients(primary, {})).toEqual([]);
-		expect(buildSignInOnlyClients(other, { tuvi: config })).toEqual([]);
-		const ids = buildSignInOnlyClients(primary, { tuvi: config }).map(
+		expect(buildSignInOnlyClients(other, { hanhtrinh: config })).toEqual([]);
+		const ids = buildSignInOnlyClients(primary, { hanhtrinh: config }).map(
 			(c) => c.client_id,
 		);
-		expect(ids).toEqual(["tuvi-web"]);
+		expect(ids).toEqual(["hanhtrinh-web"]);
 	});
 
 	it("is absent from other tenants even with the same environment", async () => {

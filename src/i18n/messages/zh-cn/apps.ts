@@ -16,8 +16,6 @@ export const zhApps: Translation<typeof enApps> = {
 	"apps.group.work.title": "工作应用",
 	"apps.group.work.lead":
 		"更快地构建、测试和分享：模拟 API、隧道、聊天和转写。",
-	"apps.group.fun.title": "娱乐应用",
-	"apps.group.fun.lead": "用同一个账号玩、学、娱乐。",
 	"apps.kind.web": "网页应用",
 	"apps.kind.mcp": "MCP 服务器",
 	"apps.kind.cli": "命令行",
@@ -48,16 +46,6 @@ export const zhApps: Translation<typeof enApps> = {
 		"在 AI 工具中把 {address} 添加为 MCP 服务器，然后在授权页面批准它可以执行的操作。",
 	"apps.tieudeWeb.description": "免费帮你写些小东西的 AI 机器人。",
 	"apps.tieudeWeb.signIn": "在网站上选择登录，即可获得更多免费次数。",
-	"apps.tuviWeb.description":
-		"用越南语排紫微斗数命盘，并导出图片分享；仅供娱乐。",
-	"apps.tuviWeb.signIn": "在网站上选择登录，即可保存命盘。",
-	"apps.clipWeb.description":
-		"选一个模板，写几行字，加几张照片，生成竖屏短视频。",
-	"apps.clipWeb.signIn": "在网站上选择登录，即可制作视频。",
-	"apps.chuanhoWeb.description":
-		"一座小小的寺院庭院：上香、跟着 lofi 节奏敲木鱼、放松心情。",
-	"apps.chuanhoWeb.signIn":
-		"无需账号即可游玩；在网站上选择登录，即可在任何设备上保留功德和房间。",
 	"apps.hanhtrinhWeb.description":
 		"你的职业记忆库：工作、每年收入（加密）、技能、未来几年的路线图，并通过 MCP 连接你自己的 AI。",
 	"apps.hanhtrinhWeb.signIn": "在网站上选择“登录”即可打开你自己的记忆库。",

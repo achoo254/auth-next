@@ -45,12 +45,6 @@ export const viSignIn: Translation<typeof enSignIn> = {
 	"welcome.suggested": "Gợi ý cho bạn",
 	"welcome.pitch.kb":
 		"Kho kiến thức song ngữ đủ chủ đề, có AI trả lời hộ khi sếp hỏi khó.",
-	"welcome.pitch.chuanho":
-		"Gõ mõ, thắp hương, xả stress sau deadline cho tâm bớt lag.",
-	"welcome.pitch.clip":
-		"Làm video dọc từ mẫu có sẵn, bắt trend mà không cần biết dựng.",
-	"welcome.pitch.tuvi":
-		"Lập lá số, xin quẻ mỗi sáng, xem cho vui trước giờ làm.",
 	"welcome.open": "Mở",
 	"welcome.newTab": "(mở trong tab mới)",
 	"welcome.continueTo": "Quay lại {app}",

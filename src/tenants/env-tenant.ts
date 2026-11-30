@@ -17,8 +17,7 @@ export const PRIMARY_TENANT_ID = "primary";
  * `TENANT_DOMAIN` (resources and audiences follow from it), its web apps
  * `LOCALMAN_WEB_URL`, `TUNELO_WEB_URL`, `CHAT_WEB_URL` and, once their client
  * secrets are set, `SCRIBE_WEB_URL`, `TIEUDE_WEB_URL`,
- * `TUVI_WEB_URL`, `CLIP_WEB_URL`,
- * `CHUANHO_WEB_URL`, `HANHTRINH_WEB_URL` and `KB_WEB_URL`.
+ * `HANHTRINH_WEB_URL` and `KB_WEB_URL`.
  */
 export function envTenant(
 	env: Pick<
@@ -33,12 +32,6 @@ export function envTenant(
 		| "SCRIBE_WEB_CLIENT_SECRET"
 		| "TIEUDE_WEB_URL"
 		| "TIEUDE_WEB_CLIENT_SECRET"
-		| "TUVI_WEB_URL"
-		| "TUVI_WEB_CLIENT_SECRET"
-		| "CLIP_WEB_URL"
-		| "CLIP_WEB_CLIENT_SECRET"
-		| "CHUANHO_WEB_URL"
-		| "CHUANHO_WEB_CLIENT_SECRET"
 		| "HANHTRINH_WEB_URL"
 		| "HANHTRINH_WEB_CLIENT_SECRET"
 		| "KB_WEB_URL"
@@ -115,8 +108,8 @@ export function envScribeClients(
 }
 
 /**
- * The primary tenant's Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ and
- * Hành Trình clients, from the environment: an app is left out unless both its origin and its secret
+ * The primary tenant's Tiểu Đệ and Hành Trình clients, from the
+ * environment: an app is left out unless both its origin and its secret
  * are set (parseEnv rejects one alone).
  */
 export function envSignInOnlyApps(
@@ -124,12 +117,6 @@ export function envSignInOnlyApps(
 		Env,
 		| "TIEUDE_WEB_URL"
 		| "TIEUDE_WEB_CLIENT_SECRET"
-		| "TUVI_WEB_URL"
-		| "TUVI_WEB_CLIENT_SECRET"
-		| "CLIP_WEB_URL"
-		| "CLIP_WEB_CLIENT_SECRET"
-		| "CHUANHO_WEB_URL"
-		| "CHUANHO_WEB_CLIENT_SECRET"
 		| "HANHTRINH_WEB_URL"
 		| "HANHTRINH_WEB_CLIENT_SECRET"
 	>,
@@ -138,9 +125,6 @@ export function envSignInOnlyApps(
 		url && secret ? { url, secret } : undefined;
 	const apps = {
 		tieude: app(env.TIEUDE_WEB_URL, env.TIEUDE_WEB_CLIENT_SECRET),
-		tuvi: app(env.TUVI_WEB_URL, env.TUVI_WEB_CLIENT_SECRET),
-		clip: app(env.CLIP_WEB_URL, env.CLIP_WEB_CLIENT_SECRET),
-		chuanho: app(env.CHUANHO_WEB_URL, env.CHUANHO_WEB_CLIENT_SECRET),
 		hanhtrinh: app(env.HANHTRINH_WEB_URL, env.HANHTRINH_WEB_CLIENT_SECRET),
 	};
 	return Object.fromEntries(
@@ -151,10 +135,7 @@ export function envSignInOnlyApps(
 /** The origins of the configured apps, for `Tenant.webApps`. */
 function signInOnlyOrigins(
 	apps: SignInOnlyApps,
-): Pick<
-	Tenant["webApps"],
-	"tieude" | "tuvi" | "clip" | "chuanho" | "hanhtrinh"
-> {
+): Pick<Tenant["webApps"], "tieude" | "hanhtrinh"> {
 	return Object.fromEntries(
 		Object.entries(apps).map(([key, app]) => [key, app.url]),
 	);

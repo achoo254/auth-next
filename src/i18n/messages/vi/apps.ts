@@ -16,8 +16,6 @@ export const viApps: Translation<typeof enApps> = {
 	"apps.group.work.title": "Ứng dụng cho công việc",
 	"apps.group.work.lead":
 		"Làm, thử và chia sẻ nhanh hơn: mock API, tunnel, nhắn tin và chép lời.",
-	"apps.group.fun.title": "Ứng dụng giải trí",
-	"apps.group.fun.lead": "Chơi, học và giải trí với cùng một tài khoản.",
 	"apps.kind.web": "Ứng dụng web",
 	"apps.kind.mcp": "MCP server",
 	"apps.kind.cli": "Dòng lệnh",
@@ -52,16 +50,6 @@ export const viApps: Translation<typeof enApps> = {
 	"apps.tieudeWeb.description": "Bot AI làm giúp miễn phí các việc viết nhỏ.",
 	"apps.tieudeWeb.signIn":
 		"Chọn Đăng nhập trên trang để có thêm lượt dùng miễn phí.",
-	"apps.tuviWeb.description":
-		"Lập lá số tử vi bằng tiếng Việt, xuất ảnh để chia sẻ; mang tính giải trí.",
-	"apps.tuviWeb.signIn": "Chọn Đăng nhập trên trang để lưu lá số.",
-	"apps.clipWeb.description":
-		"Chọn mẫu, gõ vài dòng, thêm ảnh để có video dọc ngắn.",
-	"apps.clipWeb.signIn": "Chọn Đăng nhập trên trang để làm video.",
-	"apps.chuanhoWeb.description":
-		"Sân chùa nhỏ để thắp hương, gõ mõ theo nhạc lofi và thả lỏng.",
-	"apps.chuanhoWeb.signIn":
-		"Chơi ngay không cần tài khoản; chọn Đăng nhập trên trang để giữ công đức và phòng trên mọi máy.",
 	"apps.hanhtrinhWeb.description":
 		"Kho trí nhớ sự nghiệp: công việc, thu nhập từng năm (mã hoá), kỹ năng, roadmap các năm tới, và AI của bạn nối qua MCP.",
 	"apps.hanhtrinhWeb.signIn": "Chọn Đăng nhập trên trang để mở kho của bạn.",

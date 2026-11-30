@@ -70,7 +70,7 @@ test("/account fits a 375 px phone without sideways scrolling", async ({
 	await page.getByLabel("Username").fill(user.username);
 	await page.locator('[data-id="upstream-signup-submit"]').click();
 	// The welcome screen fits the phone too.
-	await expect(page.locator('[data-id="welcome-app-tuvi"]')).toBeVisible();
+	await expect(page.locator('[data-id="welcome-app-kb"]')).toBeVisible();
 	expect(
 		await page.evaluate(
 			() => document.documentElement.scrollWidth - window.innerWidth,

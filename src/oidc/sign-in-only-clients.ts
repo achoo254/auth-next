@@ -11,17 +11,13 @@ const PROFILE_SCOPE = "openid profile email";
 
 /**
  * Apps whose visitors sign in only to prove they have an account: Tiểu Đệ
- * (repo tieu-de-next), Tử Vi (tu-vi-next), Clip (clip-next), Chùa Nhỏ
- * (chuanho-next) and Hành Trình (hanhtrinh-next). Each
+ * (repo tieu-de-next) and Hành Trình (hanhtrinh-next). Each
  * has one confidential web client and no mobile or development client. All but Tiểu Đệ read the name,
  * picture and email (userinfo) to show the signed-in account in their
  * header; Tiểu Đệ needs nothing but `sub`.
  */
 export const SIGN_IN_ONLY_APPS = {
 	tieude: { clientId: "tieude-web", name: "Tiểu Đệ", scope: SUB_ONLY_SCOPE },
-	tuvi: { clientId: "tuvi-web", name: "Tử Vi", scope: PROFILE_SCOPE },
-	clip: { clientId: "clip-web", name: "Clip", scope: PROFILE_SCOPE },
-	chuanho: { clientId: "chuanho-web", name: "Chùa Nhỏ", scope: PROFILE_SCOPE },
 	hanhtrinh: {
 		clientId: "hanhtrinh-web",
 		name: "Hành Trình",
@@ -33,9 +29,6 @@ export type SignInOnlyAppKey = keyof typeof SIGN_IN_ONLY_APPS;
 
 export const SIGN_IN_ONLY_CLIENT_IDS = {
 	tieudeWeb: SIGN_IN_ONLY_APPS.tieude.clientId,
-	tuviWeb: SIGN_IN_ONLY_APPS.tuvi.clientId,
-	clipWeb: SIGN_IN_ONLY_APPS.clip.clientId,
-	chuanhoWeb: SIGN_IN_ONLY_APPS.chuanho.clientId,
 	hanhtrinhWeb: SIGN_IN_ONLY_APPS.hanhtrinh.clientId,
 } as const;
 

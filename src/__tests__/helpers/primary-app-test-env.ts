@@ -2,7 +2,8 @@ import { randomBytes } from "node:crypto";
 
 /*
  * Client secrets and local origins of the primary-tenant apps (Scribe,
- * Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ, Knowledge Base) in the test IdP: all their clients exist.
+ * Tiểu Đệ, Hành Trình, Knowledge Base) in the test IdP: all their clients
+ * exist.
  */
 
 export const SCRIBE_WEB_SECRET = randomBytes(32).toString("base64url");
@@ -12,12 +13,6 @@ export const SCRIBE_WEB_DEV_URL = "http://localhost:5174";
 
 export const TIEUDE_WEB_SECRET = randomBytes(32).toString("base64url");
 export const TIEUDE_WEB_URL = "https://tieude.hoandat.com";
-export const TUVI_WEB_SECRET = randomBytes(32).toString("base64url");
-export const TUVI_WEB_URL = "https://tuvi.hoandat.com";
-export const CLIP_WEB_SECRET = randomBytes(32).toString("base64url");
-export const CLIP_WEB_URL = "https://clip.hoandat.com";
-export const CHUANHO_WEB_SECRET = randomBytes(32).toString("base64url");
-export const CHUANHO_WEB_URL = "https://chuanho.hoandat.com";
 export const HANHTRINH_WEB_SECRET = randomBytes(32).toString("base64url");
 export const HANHTRINH_WEB_URL = "https://hanhtrinh.hoandat.com";
 export const KB_WEB_SECRET = randomBytes(32).toString("base64url");
@@ -30,12 +25,6 @@ export const KB_WEB_DEV_URL = "http://localhost:5321";
 export const PRIMARY_APP_TEST_ENV = {
 	TIEUDE_WEB_URL,
 	TIEUDE_WEB_CLIENT_SECRET: TIEUDE_WEB_SECRET,
-	TUVI_WEB_URL,
-	TUVI_WEB_CLIENT_SECRET: TUVI_WEB_SECRET,
-	CLIP_WEB_URL,
-	CLIP_WEB_CLIENT_SECRET: CLIP_WEB_SECRET,
-	CHUANHO_WEB_URL,
-	CHUANHO_WEB_CLIENT_SECRET: CHUANHO_WEB_SECRET,
 	HANHTRINH_WEB_URL,
 	HANHTRINH_WEB_CLIENT_SECRET: HANHTRINH_WEB_SECRET,
 	KB_WEB_URL,

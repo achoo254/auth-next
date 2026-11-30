@@ -138,8 +138,8 @@ function scribeMcp(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
 
 /**
  * Web apps listed only once their client is configured (their `webApps`
- * entry is set from the environment): Scribe, Tiểu Đệ,
- * Tử Vi, Clip, Chùa Nhỏ, Hành Trình, Knowledge Base.
+ * entry is set from the environment): Scribe, Tiểu Đệ, Hành Trình,
+ * Knowledge Base.
  */
 export const OPTIONAL_WEB_APPS = [
 	{
@@ -161,33 +161,6 @@ export const OPTIONAL_WEB_APPS = [
 		signIn: "apps.tieudeWeb.signIn",
 	},
 	{
-		key: "tuvi",
-		id: STATIC_CLIENT_IDS.tuviWeb,
-		name: "Tử Vi",
-		tone: "violet",
-		icon: "tuvi",
-		description: "apps.tuviWeb.description",
-		signIn: "apps.tuviWeb.signIn",
-	},
-	{
-		key: "clip",
-		id: STATIC_CLIENT_IDS.clipWeb,
-		name: "Clip",
-		tone: "green",
-		icon: "clip",
-		description: "apps.clipWeb.description",
-		signIn: "apps.clipWeb.signIn",
-	},
-	{
-		key: "chuanho",
-		id: STATIC_CLIENT_IDS.chuanhoWeb,
-		name: "Chùa Nhỏ",
-		tone: "violet",
-		icon: "chuanho",
-		description: "apps.chuanhoWeb.description",
-		signIn: "apps.chuanhoWeb.signIn",
-	},
-	{
 		key: "hanhtrinh",
 		id: STATIC_CLIENT_IDS.hanhtrinhWeb,
 		name: "Hành Trình",
@@ -206,14 +179,7 @@ export const OPTIONAL_WEB_APPS = [
 		signIn: "apps.kbWeb.signIn",
 	},
 ] as const satisfies readonly {
-	readonly key:
-		| "scribe"
-		| "tieude"
-		| "tuvi"
-		| "clip"
-		| "chuanho"
-		| "hanhtrinh"
-		| "kb";
+	readonly key: "scribe" | "tieude" | "hanhtrinh" | "kb";
 	readonly id: string;
 	readonly name: string;
 	readonly tone: AppTone;

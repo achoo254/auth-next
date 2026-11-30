@@ -47,14 +47,14 @@ describe("signup source tags", () => {
 	it("reads the client and the valid tags of an interaction", () => {
 		expect(
 			signupSourceOf({
-				client_id: "tuvi-web",
+				client_id: "tieude-web",
 				utm_source: "FB",
 				utm_medium: "!!!",
 				utm_campaign: "short",
 			}),
-		).toEqual({ client: "tuvi-web", utmSource: "fb", utmCampaign: "short" });
-		expect(signupSourceOf({ client_id: "tuvi-web" })).toEqual({
-			client: "tuvi-web",
+		).toEqual({ client: "tieude-web", utmSource: "fb", utmCampaign: "short" });
+		expect(signupSourceOf({ client_id: "tieude-web" })).toEqual({
+			client: "tieude-web",
 		});
 		expect(signupSourceOf({})).toBeUndefined();
 	});

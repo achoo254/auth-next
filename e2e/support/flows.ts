@@ -94,19 +94,19 @@ export async function signUp(page: Page, user: TestUser): Promise<void> {
 }
 
 /**
- * The new account's welcome screen: one suggested app (Tử Vi, the only app
- * the e2e IdP configures, so the shared fallback lands on it) opens in a new
- * tab with the cross-sell tags, and the button finishes the sign-in back to
- * the app.
+ * The new account's welcome screen: one suggested app (Knowledge Base, the
+ * only optional app the e2e IdP configures and the shared pairing of Localman
+ * and /account) opens in a new tab with the cross-sell tags, and the button
+ * finishes the sign-in back to the app.
  */
 export async function continuePastWelcome(page: Page): Promise<void> {
 	const suggested = page.locator('[data-id^="welcome-open-"]');
 	await expect(suggested).toHaveCount(1);
-	await expect(suggested).toHaveAttribute("data-id", "welcome-open-tuvi");
+	await expect(suggested).toHaveAttribute("data-id", "welcome-open-kb");
 	await expect(suggested).toHaveAttribute("target", "_blank");
 	await expect(suggested).toHaveAttribute(
 		"href",
-		/^https:\/\/tuvi\.hoandat\.com\/\?utm_source=cross_sell&utm_medium=welcome&utm_campaign=\w+$/,
+		/^https:\/\/kb\.hoandat\.com\/\?utm_source=cross_sell&utm_medium=welcome&utm_campaign=\w+$/,
 	);
 	await page.locator('[data-id="welcome-continue"]').click();
 }

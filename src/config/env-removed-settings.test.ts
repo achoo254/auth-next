@@ -12,9 +12,10 @@ const REQUIRED = {
 
 /**
  * Settings of domain tenants, self-hosting and Scribe on tenants, gone
- * with them, and of retired apps' clients (Web Nhanh). Production's .env may
- * still hold them for a while after the release that removed them, even with
- * values the old checks refused (a URL without its client secret).
+ * with them, and of retired apps' clients (Web Nhanh, Tử Vi, Clip, Chùa
+ * Nhỏ). Production's .env may still hold them for a while after the release
+ * that removed them, even with values the old checks refused (a URL without
+ * its client secret, a secret too short).
  */
 const REMOVED_SETTINGS = {
 	SELF_HOSTED_CLAIMS: "maybe",
@@ -32,6 +33,11 @@ const REMOVED_SETTINGS = {
 	INTERNAL_PORT: "99999",
 	SERVICE_IPV4: "not an ip",
 	WEBNHANH_WEB_URL: "https://webnhanh.hoandat.com",
+	TUVI_WEB_URL: "https://tuvi.hoandat.com",
+	CLIP_WEB_URL: "https://clip.hoandat.com",
+	CLIP_WEB_CLIENT_SECRET: "short",
+	CHUANHO_WEB_URL: "https://chuanho.hoandat.com",
+	CHUANHO_WEB_CLIENT_SECRET: "c".repeat(32),
 };
 
 describe("parseEnv after domain tenants were removed", () => {

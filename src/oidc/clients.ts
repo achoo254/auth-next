@@ -129,9 +129,8 @@ function appUrl(base: string, path: string): string {
 
 /**
  * The first-party clients of the tenant: origins, resources, names and
- * secrets the tenant's. Scribe's, Tiểu Đệ's, Tử Vi's, Clip's,
- * Chùa Nhỏ's, Knowledge Base's and the iOS
- * account app's exist only when configured, on the primary tenant only.
+ * secrets the tenant's. Scribe's, Tiểu Đệ's, Hành Trình's, Knowledge
+ * Base's and the iOS account app's exist only when configured, on the primary tenant only.
  */
 export function buildStaticClients(
 	tenant: Pick<Tenant, "id" | "issuer" | "displayName" | "webApps">,

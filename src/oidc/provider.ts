@@ -94,7 +94,7 @@ export interface ProviderDependencies {
 	readonly chatMobileRedirectUri: string;
 	/** Scribe's clients; primary tenant only. */
 	readonly scribeClients?: PrimaryAppClientsConfig;
-	/** The sign-in-only apps' web clients (Tử Vi, Clip...); primary tenant only. */
+	/** The sign-in-only apps' web clients (Tiểu Đệ, Hành Trình); primary tenant only. */
 	readonly signInOnlyApps?: SignInOnlyApps;
 	/** Knowledge Base's web and development clients; primary tenant only. */
 	readonly kbClients?: KbClientsConfig;

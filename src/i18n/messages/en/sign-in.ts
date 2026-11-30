@@ -43,12 +43,6 @@ export const enSignIn = {
 	"welcome.suggested": "Picked for you",
 	"welcome.pitch.kb":
 		"Bilingual explainers on everything, plus an AI that answers when the boss asks something hard.",
-	"welcome.pitch.chuanho":
-		"Tap the wooden fish, light some incense, let the deadline stress go.",
-	"welcome.pitch.clip":
-		"Vertical videos from a template, trend-ready without learning to edit.",
-	"welcome.pitch.tuvi":
-		"Your horoscope chart and a fortune stick every morning, just for fun before work.",
 	"welcome.open": "Open",
 	"welcome.newTab": "(opens in a new tab)",
 	"welcome.continueTo": "Back to {app}",

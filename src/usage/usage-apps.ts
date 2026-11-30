@@ -24,9 +24,6 @@ const APP_OF_STATIC_CLIENT: Readonly<Record<string, string>> = {
 	[ids.scribeMobile]: "scribe",
 	[ids.scribeWebDev]: "scribe",
 	[ids.tieudeWeb]: "tieude",
-	[ids.tuviWeb]: "tuvi",
-	[ids.clipWeb]: "clip",
-	[ids.chuanhoWeb]: "chuanho",
 	[ids.hanhtrinhWeb]: "hanhtrinh",
 	[ids.kbWeb]: "kb",
 	[ids.kbWebDev]: "kb",
@@ -44,6 +41,9 @@ const APP_OF_RETIRED_CLIENT: Readonly<Record<string, string>> = {
 	"truyen-web": "truyen",
 	"lockin-web": "lockin",
 	"webnhanh-web": "webnhanh",
+	"tuvi-web": "tuvi",
+	"clip-web": "clip",
+	"chuanho-web": "chuanho",
 };
 
 /**

@@ -70,19 +70,19 @@ beforeAll(async () => {
 	});
 	await clientUsageCollection(db).insertMany([
 		// Three different days in the window: a regular user.
-		use(regular, "tuvi-web", daysAgo(1)),
-		use(regular, "clip-web", daysAgo(4)),
-		use(regular, "tuvi-web", daysAgo(9)),
+		use(regular, "tieude-web", daysAgo(1)),
+		use(regular, "hanhtrinh-web", daysAgo(4)),
+		use(regular, "tieude-web", daysAgo(9)),
 		// Twice the same day, and the IdP's own pages: active, not regular.
-		use(fresh, "clip-web", daysAgo(0.2)),
-		use(fresh, "clip-web", daysAgo(0.1)),
+		use(fresh, "hanhtrinh-web", daysAgo(0.2)),
+		use(fresh, "hanhtrinh-web", daysAgo(0.1)),
 		use(fresh, "hoandat-account", daysAgo(3)),
 		use(fresh, "hoandat-account", daysAgo(6)),
 		// The reviewer and another tenant never count.
-		use(reviewer, "tuvi-web", daysAgo(1)),
-		use(reviewer, "tuvi-web", daysAgo(2)),
-		use(reviewer, "tuvi-web", daysAgo(3)),
-		use(foreign, "tuvi-web", daysAgo(1), OTHER.id),
+		use(reviewer, "tieude-web", daysAgo(1)),
+		use(reviewer, "tieude-web", daysAgo(2)),
+		use(reviewer, "tieude-web", daysAgo(3)),
+		use(foreign, "tieude-web", daysAgo(1), OTHER.id),
 	]);
 });
 

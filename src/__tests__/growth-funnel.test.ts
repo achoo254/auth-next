@@ -97,7 +97,7 @@ describe("signup sources", () => {
 
 	it("groups new accounts by client and tags over Saigon days", async () => {
 		const fb = {
-			client: "tuvi-web",
+			client: "tieude-web",
 			utmSource: "fb",
 			utmMedium: "paid",
 			utmCampaign: "short",
@@ -107,7 +107,7 @@ describe("signup sources", () => {
 		// 23:30 Saigon on 9 November: a day too early for the last 7.
 		await account(T, at("2026-11-09T16:30:00Z"), { signupSource: fb });
 		await account(T, at("2026-11-15T03:00:00Z"), {
-			signupSource: { client: "tuvi-web" },
+			signupSource: { client: "tieude-web" },
 		});
 		// Made before the source was recorded.
 		await account(T, at("2026-11-14T03:00:00Z"));
@@ -122,13 +122,13 @@ describe("signup sources", () => {
 		expect(await signupSources({ db, tenant: T }, NOW)).toEqual({
 			last7d: [
 				row(null, null, null, 1),
-				row("tuvi-web", "fb", "short", 1),
-				row("tuvi-web", null, null, 1),
+				row("tieude-web", "fb", "short", 1),
+				row("tieude-web", null, null, 1),
 			],
 			last30d: [
-				row("tuvi-web", "fb", "short", 2),
+				row("tieude-web", "fb", "short", 2),
 				row(null, null, null, 1),
-				row("tuvi-web", null, null, 1),
+				row("tieude-web", null, null, 1),
 			],
 		});
 	});
@@ -136,7 +136,7 @@ describe("signup sources", () => {
 
 describe("activation", () => {
 	const T = { id: "t-funnel-activation" };
-	const app = "tuvi-web";
+	const app = "tieude-web";
 
 	it("counts app use on Saigon day 1 to 7 after the sign-up day", async () => {
 		// 20:00 Saigon on 20 October, inside the cohort (10 Oct to 8 Nov).

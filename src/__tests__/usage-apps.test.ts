@@ -10,6 +10,9 @@ describe("appOfClient", () => {
 		expect(appOfClient("truyen-web")).toBe("truyen");
 		expect(appOfClient("lockin-web")).toBe("lockin");
 		expect(appOfClient("webnhanh-web")).toBe("webnhanh");
+		expect(appOfClient("tuvi-web")).toBe("tuvi");
+		expect(appOfClient("clip-web")).toBe("clip");
+		expect(appOfClient("chuanho-web")).toBe("chuanho");
 	});
 
 	it("still counts any other unknown client as a Localman MCP client", () => {

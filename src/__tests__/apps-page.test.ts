@@ -62,7 +62,7 @@ describe("app list page", () => {
 				webApps: {
 					...STAGING.webApps,
 					scribe: "https://scribe.staging.example",
-					tuvi: "https://tuvi.staging.example",
+					kb: "https://kb.staging.example",
 					tieude: "https://tieude.staging.example",
 				},
 			},
@@ -73,7 +73,7 @@ describe("app list page", () => {
 				/(?:src|href)="\/assets\/img\/(apps\/[a-z0-9-]+\.webp)"/g,
 			),
 		].map((match) => match[1]);
-		// Localman, Tunelo, Chat, Scribe, Tử Vi, Tiểu Đệ: web apps only.
+		// Localman, Tunelo, Chat, Scribe, Knowledge Base, Tiểu Đệ: web apps only.
 		expect(new Set(marks).size).toBe(6);
 		for (const mark of marks) {
 			expect(existsSync(`${STATIC_DIR}/img/${mark}`), mark).toBe(true);
@@ -124,7 +124,7 @@ describe("app list page", () => {
 		expect(unconfigured).not.toContain('data-id="app-scribe-web"');
 	});
 
-	it("lists Tiểu Đệ with its mark once its client is configured", () => {
+	it("lists Tiểu Đệ as a main app with its mark once its client is configured", () => {
 		const tieude = "https://tieude.staging.example";
 		const withTieude = { ...STAGING, webApps: { ...STAGING.webApps, tieude } };
 		const html = renderAppsPage(withTieude, testPage("en", "/apps"));
@@ -132,6 +132,12 @@ describe("app list page", () => {
 		expect(html).toContain(`href="${tieude}"`);
 		expect(html).toContain("/assets/img/apps/tieude-mark-128.webp");
 		expect(html).toContain("small writing jobs for free");
+		// One group for every app now: Tiểu Đệ is listed and drawn with the rest.
+		expect(html).not.toContain('data-id="apps-group-fun"');
+		expect(html).not.toContain("Apps for fun");
+		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
+		expect(work).toContain('data-id="app-tieude-web"');
+		expect(html).toContain(">Tiểu Đệ</text>");
 		expect(renderAppsPage(withTieude, testPage("vi", "/apps"))).toContain(
 			"Bot AI làm giúp miễn phí",
 		);
@@ -157,8 +163,8 @@ describe("app list page", () => {
 			true,
 		);
 		expect(html).toContain("Your career memory");
-		const fun = html.slice(html.indexOf('data-id="apps-group-fun"'));
-		expect(fun).not.toContain('data-id="app-hanhtrinh-web"');
+		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
+		expect(work).toContain('data-id="app-hanhtrinh-web"');
 		expect(renderAppsPage(withHanhtrinh, testPage("vi", "/apps"))).toContain(
 			"Kho trí nhớ sự nghiệp",
 		);
@@ -181,10 +187,7 @@ describe("app list page", () => {
 		expect(html).toContain(
 			"Bilingual articles on infrastructure and software engineering",
 		);
-		const work = html.slice(
-			html.indexOf('data-id="apps-group-work"'),
-			html.indexOf('data-id="apps-group-fun"'),
-		);
+		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
 		expect(work).toContain('data-id="app-kb-web"');
 		expect(renderAppsPage(withKb, testPage("vi", "/apps"))).toContain(
 			"Kho tri thức song ngữ",
@@ -194,33 +197,6 @@ describe("app list page", () => {
 		);
 		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
 			'data-id="app-kb-web"',
-		);
-	});
-
-	it("lists Chùa Nhỏ as a fun app with its mark once its client is configured", () => {
-		const chuanho = "https://chuanho.staging.example";
-		const withChuanho = {
-			...STAGING,
-			webApps: { ...STAGING.webApps, chuanho },
-		};
-		const html = renderAppsPage(withChuanho, testPage("en", "/apps"));
-		expect(html).toContain('data-id="app-open-chuanho-web"');
-		expect(html).toContain(`href="${chuanho}"`);
-		expect(html).toContain("/assets/img/apps/chuanho-mark-128.webp");
-		expect(existsSync(`${STATIC_DIR}/img/apps/chuanho-mark-128.webp`)).toBe(
-			true,
-		);
-		expect(html).toContain("light incense, tap the wooden bell");
-		const fun = html.slice(html.indexOf('data-id="apps-group-fun"'));
-		expect(fun).toContain('data-id="app-chuanho-web"');
-		expect(renderAppsPage(withChuanho, testPage("vi", "/apps"))).toContain(
-			"Sân chùa nhỏ để thắp hương, gõ mõ theo nhạc lofi",
-		);
-		expect(renderAppsPage(withChuanho, testPage("zh-CN", "/apps"))).toContain(
-			"敲木鱼",
-		);
-		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
-			'data-id="app-chuanho-web"',
 		);
 	});
 

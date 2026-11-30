@@ -161,21 +161,18 @@ App Scribe (repo `scribe-next`, thư mục local `one-scribe`, `https://scribe.h
 
 Kiểm từ ngoài (cùng cách như chat): `for c in scribe-web scribe-mobile scribe-web-dev; do curl -s -o /dev/null -w "$c %{redirect_url}\n" "https://auth.hoandat.com/auth?client_id=$c&response_type=code&scope=openid" | cut -d'?' -f1; done`.
 
-## Client của Tiểu Đệ, Tử Vi, Clip, Chùa Nhỏ và Hành Trình
+## Client của Tiểu Đệ và Hành Trình
 
-Năm app đăng nhập để biết khách có tài khoản dùng chung một kiểu client (`src/oidc/sign-in-only-clients.ts`): confidential, `client_secret_basic`, không refresh token, redirect `/auth/callback`. Tiểu Đệ chỉ có scope `openid`; Tử Vi, Clip, Chùa Nhỏ và Hành Trình có `openid profile email` (tên, ảnh, email cho menu tài khoản trên header; Chùa Nhỏ chỉ xin `openid profile`).
+Hai app đăng nhập để biết khách có tài khoản dùng chung một kiểu client (`src/oidc/sign-in-only-clients.ts`): confidential, `client_secret_basic`, không refresh token, redirect `/auth/callback`. Tiểu Đệ chỉ có scope `openid`; Hành Trình có `openid profile email` (tên, ảnh, email cho menu tài khoản trên header).
 
 | App | Repo, origin | Client | Biến (đặt **cả hai**, secret ≥ 32 ký tự) | Secret phía app |
 |---|---|---|---|---|
 | Tiểu Đệ | `tieu-de-next`, `https://tieude.hoandat.com` | `tieude-web` | `TIEUDE_WEB_URL`, `TIEUDE_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/var/www/tieude/.env` |
-| Tử Vi | `tu-vi-next`, `https://tuvi.hoandat.com` | `tuvi-web` | `TUVI_WEB_URL`, `TUVI_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/var/www/tuvi/.env` |
-| Clip | `clip-next`, `https://clip.hoandat.com` | `clip-web` | `CLIP_WEB_URL`, `CLIP_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/var/www/clip/.env` |
-| Chùa Nhỏ | `chuanho-next`, `https://chuanho.hoandat.com` | `chuanho-web` | `CHUANHO_WEB_URL`, `CHUANHO_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `.env` của Chùa Nhỏ |
 | Hành Trình | `hanhtrinh-next`, `https://hanhtrinh.hoandat.com` | `hanhtrinh-web` | `HANHTRINH_WEB_URL`, `HANHTRINH_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/etc/hanhtrinh/production.env` |
 
-Khi đã bật, app hiện trên `/apps` (Tiểu Đệ, Tử Vi, Clip và Chùa Nhỏ ở nhóm giải trí).
+Khi đã bật, app hiện trên `/apps`, cùng một nhóm với các app khác.
 
-Mỗi app này cũng nhận sự kiện xoá tài khoản (ADR 0018): thêm URL nhận của nó vào `ACCOUNT_DELETED_URLS` của IdP, ví dụ Chùa Nhỏ là `https://chuanho.hoandat.com/api/idp/account-deleted`.
+Mỗi app này cũng nhận sự kiện xoá tài khoản (ADR 0018): thêm URL nhận của nó vào `ACCOUNT_DELETED_URLS` của IdP, ví dụ Tiểu Đệ là `https://tieude.hoandat.com/api/idp/account-deleted`.
 
 Gặp `invalid_client` dù `seed-clients` liệt kê client ⟹ bản `dist` trên server cũ: `grep -c tieude-web /var/www/hoandat-auth/current/dist/server.mjs` phải ≥ 1, không thì chạy lại `infra/deploy.sh`. Kiểm từ ngoài: `curl -s -o /dev/null -w '%{http_code}\n' "https://tieude.hoandat.com/auth/login?lang=vi&cid=probe1234567890abcdef"` → 302 sang `auth.hoandat.com/auth`, và authorize của `tieude-web` trả 303 (như `chat-web`).
 
@@ -187,7 +184,7 @@ Knowledge Base (repo `kb-next`, `https://kb.hoandat.com`, knowledge base song ng
 
 | Biến | Ý nghĩa |
 |---|---|
-| `KB_WEB_URL` + `KB_WEB_CLIENT_SECRET` | đặt cả hai hoặc không (secret ≥ 32 ký tự; production bắt buộc https công khai): bật `kb-web` và thẻ Knowledge Base ở `/apps` (nhóm app chính). Cùng secret là `AUTH_CLIENT_SECRET` trong `.env` của Knowledge Base |
+| `KB_WEB_URL` + `KB_WEB_CLIENT_SECRET` | đặt cả hai hoặc không (secret ≥ 32 ký tự; production bắt buộc https công khai): bật `kb-web` và thẻ Knowledge Base ở `/apps`. Cùng secret là `AUTH_CLIENT_SECRET` trong `.env` của Knowledge Base |
 | `KB_WEB_DEV_URL` + `KB_WEB_DEV_CLIENT_SECRET` | đặt cả hai hoặc không: bật `kb-web-dev` (redirect loopback cổng khớp chính xác, vd `http://localhost:5321/auth/callback`, không back-channel vì IdP không gọi được máy dev) |
 
 Bật trên production: sinh secret thẳng vào `.env` của IdP (`printf 'KB_WEB_CLIENT_SECRET=%s\n' "$(openssl rand -base64 48 | tr -d '\n')" >> /var/www/hoandat-auth/.env`, thêm dòng `KB_WEB_URL=https://kb.hoandat.com`), chép secret sang `.env` của Knowledge Base, `systemctl restart hoandat-auth`, rồi `pnpm seed:clients` phải liệt kê `kb-web "Knowledge Base"` với back-channel `https://kb.hoandat.com/auth/backchannel-logout`.
