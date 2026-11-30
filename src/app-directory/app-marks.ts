@@ -8,7 +8,6 @@ export type AppIconName =
 	| "tunnel"
 	| "chat"
 	| "scribe"
-	| "tieude"
 	| "hanhtrinh"
 	| "kb";
 
@@ -23,7 +22,6 @@ const ICON_FILES: Readonly<Record<AppIconName, string>> = {
 	tunnel: "tunelo-mark-128.webp",
 	chat: "chat-mark-128.webp",
 	scribe: "scribe-mark-128.webp",
-	tieude: "tieude-mark-128.webp",
 	hanhtrinh: "hanhtrinh-mark-128.webp",
 	kb: "kb-mark-128.webp",
 };

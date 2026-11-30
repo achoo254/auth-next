@@ -138,8 +138,9 @@ function scribeMcp(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
 
 /**
  * Web apps listed only once their client is configured (their `webApps`
- * entry is set from the environment): Scribe, Tiểu Đệ, Hành Trình,
- * Knowledge Base.
+ * entry is set from the environment): Scribe, Hành Trình, Knowledge Base.
+ * Tiểu Đệ keeps its client (the owner's dashboard signs in) but is a private
+ * tool of the owner, not listed here.
  */
 export const OPTIONAL_WEB_APPS = [
 	{
@@ -150,15 +151,6 @@ export const OPTIONAL_WEB_APPS = [
 		icon: "scribe",
 		description: "apps.scribeWeb.description",
 		signIn: "apps.scribeWeb.signIn",
-	},
-	{
-		key: "tieude",
-		id: STATIC_CLIENT_IDS.tieudeWeb,
-		name: "Tiểu Đệ",
-		tone: "amber",
-		icon: "tieude",
-		description: "apps.tieudeWeb.description",
-		signIn: "apps.tieudeWeb.signIn",
 	},
 	{
 		key: "hanhtrinh",
@@ -179,7 +171,7 @@ export const OPTIONAL_WEB_APPS = [
 		signIn: "apps.kbWeb.signIn",
 	},
 ] as const satisfies readonly {
-	readonly key: "scribe" | "tieude" | "hanhtrinh" | "kb";
+	readonly key: "scribe" | "hanhtrinh" | "kb";
 	readonly id: string;
 	readonly name: string;
 	readonly tone: AppTone;

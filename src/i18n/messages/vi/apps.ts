@@ -22,7 +22,7 @@ export const viApps: Translation<typeof enApps> = {
 	"apps.signInLabel": "Cách đăng nhập",
 	"apps.open": "Mở",
 	"apps.localmanWeb.description":
-		"Mock API và API client ngay trên trình duyệt.",
+		"Mock API và gửi thử request ngay trên trình duyệt.",
 	"apps.localmanWeb.signIn": "Chọn Đăng nhập trên trang.",
 	"apps.localmanMcp.description":
 		"Cho công cụ AI như Claude Code làm việc với project Localman của bạn.",
@@ -38,25 +38,22 @@ export const viApps: Translation<typeof enApps> = {
 	"apps.tuneloWeb.description": "Tunnel của bạn trên trình duyệt.",
 	"apps.tuneloWeb.signIn": "Chọn Đăng nhập trên trang.",
 	"apps.chatWeb.description":
-		"Nhắn tin nhanh, tìm lại lịch sử tin nhắn và dùng bot.",
+		"Nhắn tin, nhóm chat và bot; gom chat Telegram, Zalo về một chỗ và điều khiển AI trên máy riêng của bạn.",
 	"apps.chatWeb.signIn": "Chọn Đăng nhập trên trang.",
 	"apps.scribeWeb.description":
-		"Ghi âm và chuyển thành bản chép lời để tìm kiếm, chỉnh sửa.",
+		"Ghi âm rồi chép lời tiếng Việt để tìm lại và chỉnh sửa.",
 	"apps.scribeWeb.signIn": "Chọn Đăng nhập trên trang.",
 	"apps.scribeMcp.description":
 		"Cho công cụ AI như Claude Code đọc, tìm và hỏi đáp trên bản ghi và bản chép lời của bạn trên Scribe.",
 	"apps.scribeMcp.signIn":
 		"Thêm {address} vào công cụ AI làm MCP server, rồi duyệt những gì nó được làm ở trang cấp quyền.",
-	"apps.tieudeWeb.description": "Bot AI làm giúp miễn phí các việc viết nhỏ.",
-	"apps.tieudeWeb.signIn":
-		"Chọn Đăng nhập trên trang để có thêm lượt dùng miễn phí.",
 	"apps.hanhtrinhWeb.description":
-		"Kho trí nhớ sự nghiệp: công việc, thu nhập từng năm (mã hoá), kỹ năng, roadmap các năm tới, và AI của bạn nối qua MCP.",
+		"Kho trí nhớ sự nghiệp riêng tư: công việc, thu nhập, kỹ năng và kế hoạch các năm tới, AI của bạn ghi giúp qua MCP.",
 	"apps.hanhtrinhWeb.signIn": "Chọn Đăng nhập trên trang để mở kho của bạn.",
 	"apps.kbWeb.description":
-		"Kho tri thức song ngữ về hạ tầng và kỹ thuật phần mềm, xếp thành một vũ trụ để đọc, tìm và hỏi AI.",
+		"Kho kiến thức song ngữ Anh – Việt về hạ tầng và kỹ thuật phần mềm: đọc không cần tài khoản, tự viết bài, hỏi AI bằng key riêng.",
 	"apps.kbWeb.signIn":
-		"Chọn Đăng nhập trên trang để đọc Universe và hỏi AI về nó.",
+		"Chọn Đăng nhập trên trang để viết bài và hỏi AI; đọc không cần đăng nhập.",
 	"apps.steps.title": "Đăng nhập diễn ra thế nào",
 	"apps.steps.choose.title": "Chọn một ứng dụng",
 	"apps.steps.choose.body":

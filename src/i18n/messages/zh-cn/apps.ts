@@ -21,7 +21,7 @@ export const zhApps: Translation<typeof enApps> = {
 	"apps.kind.cli": "命令行",
 	"apps.signInLabel": "登录方式",
 	"apps.open": "打开",
-	"apps.localmanWeb.description": "在浏览器中使用 Mock API 和 API 客户端。",
+	"apps.localmanWeb.description": "在浏览器里模拟 API、发送测试请求。",
 	"apps.localmanWeb.signIn": "在网站上选择登录。",
 	"apps.localmanMcp.description":
 		"让 Claude Code 等 AI 工具操作你的 Localman 项目。",
@@ -36,23 +36,22 @@ export const zhApps: Translation<typeof enApps> = {
 		"在终端运行 {command}，然后在 {device} 输入它显示的代码。",
 	"apps.tuneloWeb.description": "在浏览器中查看你的隧道。",
 	"apps.tuneloWeb.signIn": "在网站上选择登录。",
-	"apps.chatWeb.description": "快速聊天，可搜索历史消息并使用机器人。",
+	"apps.chatWeb.description":
+		"聊天、群聊和机器人；把 Telegram、Zalo 聊天汇到一处，还能操控你自己电脑上的 AI。",
 	"apps.chatWeb.signIn": "在网站上选择登录。",
-	"apps.scribeWeb.description": "录音并转写为可搜索、可编辑的文字稿。",
+	"apps.scribeWeb.description": "录音并生成可搜索、可编辑的越南语文字稿。",
 	"apps.scribeWeb.signIn": "在网站上选择登录。",
 	"apps.scribeMcp.description":
 		"让 Claude Code 等 AI 工具读取、搜索你在 Scribe 上的录音和文字稿，并就其提问。",
 	"apps.scribeMcp.signIn":
 		"在 AI 工具中把 {address} 添加为 MCP 服务器，然后在授权页面批准它可以执行的操作。",
-	"apps.tieudeWeb.description": "免费帮你写些小东西的 AI 机器人。",
-	"apps.tieudeWeb.signIn": "在网站上选择登录，即可获得更多免费次数。",
 	"apps.hanhtrinhWeb.description":
-		"你的职业记忆库：工作、每年收入（加密）、技能、未来几年的路线图，并通过 MCP 连接你自己的 AI。",
+		"私密的职业记忆库：工作、收入、技能和未来几年的计划，由你自己的 AI 通过 MCP 帮你记录。",
 	"apps.hanhtrinhWeb.signIn": "在网站上选择“登录”即可打开你自己的记忆库。",
 	"apps.kbWeb.description":
-		"涵盖各类主题的双语知识库，汇成一个宇宙，供你阅读、搜索并向 AI 提问。",
+		"英越双语的基础设施与软件工程知识库：无需账号即可阅读，可自己写文章，用自己的密钥向 AI 提问。",
 	"apps.kbWeb.signIn":
-		"在网站上选择登录，即可阅读 Universe 并就其内容向 AI 提问。",
+		"在网站上选择登录，即可写文章并向 AI 提问；阅读无需登录。",
 	"apps.steps.title": "登录流程",
 	"apps.steps.choose.title": "选择一个应用",
 	"apps.steps.choose.body": "在它的网站上选择登录，或在终端运行 {command}。",

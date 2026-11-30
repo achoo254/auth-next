@@ -63,7 +63,6 @@ describe("app list page", () => {
 					...STAGING.webApps,
 					scribe: "https://scribe.staging.example",
 					kb: "https://kb.staging.example",
-					tieude: "https://tieude.staging.example",
 				},
 			},
 			testPage("en", "/apps"),
@@ -73,8 +72,8 @@ describe("app list page", () => {
 				/(?:src|href)="\/assets\/img\/(apps\/[a-z0-9-]+\.webp)"/g,
 			),
 		].map((match) => match[1]);
-		// Localman, Tunelo, Chat, Scribe, Knowledge Base, Tiểu Đệ: web apps only.
-		expect(new Set(marks).size).toBe(6);
+		// Localman, Tunelo, Chat, Scribe, Knowledge Base: web apps only.
+		expect(new Set(marks).size).toBe(5);
 		for (const mark of marks) {
 			expect(existsSync(`${STATIC_DIR}/img/${mark}`), mark).toBe(true);
 		}
@@ -118,35 +117,19 @@ describe("app list page", () => {
 			"signs you in to Localman, Tunelo, Chat, and Scribe.",
 		);
 		const vi = renderAppsPage(withScribe, testPage("vi", "/apps"));
-		expect(vi).toContain("Ghi âm và chuyển thành bản chép lời");
+		expect(vi).toContain("Ghi âm rồi chép lời tiếng Việt");
 
 		const unconfigured = renderAppsPage(STAGING, testPage("en", "/apps"));
 		expect(unconfigured).not.toContain('data-id="app-scribe-web"');
 	});
 
-	it("lists Tiểu Đệ as a main app with its mark once its client is configured", () => {
+	it("never lists Tiểu Đệ, a private tool of the owner, even with its client configured", () => {
 		const tieude = "https://tieude.staging.example";
 		const withTieude = { ...STAGING, webApps: { ...STAGING.webApps, tieude } };
 		const html = renderAppsPage(withTieude, testPage("en", "/apps"));
-		expect(html).toContain('data-id="app-open-tieude-web"');
-		expect(html).toContain(`href="${tieude}"`);
-		expect(html).toContain("/assets/img/apps/tieude-mark-128.webp");
-		expect(html).toContain("small writing jobs for free");
-		// One group for every app now: Tiểu Đệ is listed and drawn with the rest.
-		expect(html).not.toContain('data-id="apps-group-fun"');
-		expect(html).not.toContain("Apps for fun");
-		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
-		expect(work).toContain('data-id="app-tieude-web"');
-		expect(html).toContain(">Tiểu Đệ</text>");
-		expect(renderAppsPage(withTieude, testPage("vi", "/apps"))).toContain(
-			"Bot AI làm giúp miễn phí",
-		);
-		expect(renderAppsPage(withTieude, testPage("zh-CN", "/apps"))).toContain(
-			"AI 机器人",
-		);
-		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
-			'data-id="app-tieude-web"',
-		);
+		expect(html).not.toContain('data-id="app-tieude-web"');
+		expect(html).not.toContain(`href="${tieude}"`);
+		expect(html).not.toContain("Tiểu Đệ");
 	});
 
 	it("lists Hành Trình as a main app with its mark once its client is configured", () => {
@@ -162,14 +145,14 @@ describe("app list page", () => {
 		expect(existsSync(`${STATIC_DIR}/img/apps/hanhtrinh-mark-128.webp`)).toBe(
 			true,
 		);
-		expect(html).toContain("Your career memory");
+		expect(html).toContain("Your private career memory");
 		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
 		expect(work).toContain('data-id="app-hanhtrinh-web"');
 		expect(renderAppsPage(withHanhtrinh, testPage("vi", "/apps"))).toContain(
 			"Kho trí nhớ sự nghiệp",
 		);
 		expect(renderAppsPage(withHanhtrinh, testPage("zh-CN", "/apps"))).toContain(
-			"你的职业记忆库",
+			"私密的职业记忆库",
 		);
 		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
 			'data-id="app-hanhtrinh-web"',
@@ -185,15 +168,15 @@ describe("app list page", () => {
 		expect(html).toContain("/assets/img/apps/kb-mark-128.webp");
 		expect(existsSync(`${STATIC_DIR}/img/apps/kb-mark-128.webp`)).toBe(true);
 		expect(html).toContain(
-			"Bilingual articles on infrastructure and software engineering",
+			"A bilingual English–Vietnamese library on infrastructure and software engineering",
 		);
 		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
 		expect(work).toContain('data-id="app-kb-web"');
 		expect(renderAppsPage(withKb, testPage("vi", "/apps"))).toContain(
-			"Kho tri thức song ngữ",
+			"Kho kiến thức song ngữ",
 		);
 		expect(renderAppsPage(withKb, testPage("zh-CN", "/apps"))).toContain(
-			"双语知识库",
+			"英越双语的基础设施",
 		);
 		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
 			'data-id="app-kb-web"',

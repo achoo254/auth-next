@@ -267,12 +267,13 @@ describe("welcome page", () => {
 		expect(
 			welcomeSuggestion({ webApps: onlyTieude }, "tieude-web"),
 		).toBeUndefined();
-		expect(welcomeSuggestion({ webApps: onlyTieude }, "chat-web")?.key).toBe(
-			"tieude",
-		);
+		// Tiểu Đệ is the owner's private tool: never suggested to anyone.
 		expect(
-			welcomeSuggestion({ webApps: onlyTieude }, "localman-web")?.key,
-		).toBe("tieude");
+			welcomeSuggestion({ webApps: onlyTieude }, "chat-web"),
+		).toBeUndefined();
+		expect(
+			welcomeSuggestion({ webApps: onlyTieude }, "localman-web"),
+		).toBeUndefined();
 	});
 });
 

@@ -20,7 +20,7 @@ export const enApps = {
 	"apps.signInLabel": "How to sign in",
 	"apps.open": "Open",
 	"apps.localmanWeb.description":
-		"Mock APIs and an API client in your browser.",
+		"Mock APIs and send test requests right in your browser.",
 	"apps.localmanWeb.signIn": "Choose Sign in on the site.",
 	"apps.localmanMcp.description":
 		"Lets AI tools such as Claude Code work with your Localman projects.",
@@ -37,26 +37,23 @@ export const enApps = {
 	"apps.tuneloWeb.description": "Your tunnels in the browser.",
 	"apps.tuneloWeb.signIn": "Choose Sign in on the site.",
 	"apps.chatWeb.description":
-		"Fast messaging with searchable history and bots.",
+		"Messaging, group chats and bots; your Telegram and Zalo chats in one place, and the AI on your own machine at hand.",
 	"apps.chatWeb.signIn": "Choose Sign in on the site.",
 	"apps.scribeWeb.description":
-		"Record audio and turn it into searchable, editable transcripts.",
+		"Record audio and get a Vietnamese transcript you can search and edit.",
 	"apps.scribeWeb.signIn": "Choose Sign in on the site.",
 	"apps.scribeMcp.description":
 		"Lets AI tools such as Claude Code read, search and ask about your recordings and transcripts on Scribe.",
 	"apps.scribeMcp.signIn":
 		"Add {address} to your AI tool as an MCP server, then approve what it may do on the consent page.",
-	"apps.tieudeWeb.description":
-		"An AI bot that does small writing jobs for free.",
-	"apps.tieudeWeb.signIn": "Choose Sign in on the site to get more free uses.",
 	"apps.hanhtrinhWeb.description":
-		"Your career memory: jobs, income per year (encrypted), skills, a roadmap for the years ahead, and your own AI connected over MCP.",
+		"Your private career memory: jobs, income, skills and plans for the years ahead, kept up by your own AI over MCP.",
 	"apps.hanhtrinhWeb.signIn":
 		"Choose Sign in on the site to open your own career memory.",
 	"apps.kbWeb.description":
-		"Bilingual articles on infrastructure and software engineering, laid out as one universe to read, search and ask AI.",
+		"A bilingual English–Vietnamese library on infrastructure and software engineering: read without an account, write your own articles, ask AI with your own key.",
 	"apps.kbWeb.signIn":
-		"Choose Sign in on the site to read the Universe and ask AI about it.",
+		"Choose Sign in on the site to write articles and ask AI; reading needs no account.",
 	"apps.steps.title": "How sign-in works",
 	"apps.steps.choose.title": "Pick an app",
 	"apps.steps.choose.body":

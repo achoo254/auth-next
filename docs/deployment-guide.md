@@ -170,7 +170,7 @@ Hai app đăng nhập để biết khách có tài khoản dùng chung một ki�
 | Tiểu Đệ | `tieu-de-next`, `https://tieude.hoandat.com` | `tieude-web` | `TIEUDE_WEB_URL`, `TIEUDE_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/var/www/tieude/.env` |
 | Hành Trình | `hanhtrinh-next`, `https://hanhtrinh.hoandat.com` | `hanhtrinh-web` | `HANHTRINH_WEB_URL`, `HANHTRINH_WEB_CLIENT_SECRET` | `AUTH_CLIENT_SECRET` trong `/etc/hanhtrinh/production.env` |
 
-Khi đã bật, app hiện trên `/apps`, cùng một nhóm với các app khác.
+Khi đã bật, Hành Trình hiện trên `/apps`, cùng một nhóm với các app khác. Tiểu Đệ là công cụ riêng của chủ dự án (từ 30/11/2026): client vẫn dùng cho trang quản lý của nó nhưng không hiện trên `/apps` và không bao giờ được gợi ý ở màn chào mừng.
 
 Mỗi app này cũng nhận sự kiện xoá tài khoản (ADR 0018): thêm URL nhận của nó vào `ACCOUNT_DELETED_URLS` của IdP, ví dụ Tiểu Đệ là `https://tieude.hoandat.com/api/idp/account-deleted`.
 
