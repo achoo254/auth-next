@@ -61,6 +61,8 @@ export const viConsent: Translation<typeof enConsent> = {
 		"Xem hành trình sự nghiệp của bạn trên Hành Trình: quá trình làm việc, thu nhập và lương, kỹ năng, chứng chỉ, kế hoạch và nhật ký",
 	"scope.htWrite":
 		"Cập nhật hành trình sự nghiệp của bạn trên Hành Trình: quá trình làm việc, thu nhập và lương, kỹ năng, chứng chỉ, kế hoạch và nhật ký",
+	"scope.htMoney":
+		"Xem và sửa số tiền trên Hành Trình: thu nhập từng năm, lương và mục tiêu thu nhập",
 	"scope.machinesWrite":
 		"Thêm máy này vào danh sách máy của bạn trên Chat và Localman",
 	"scope.unknown": "Quyền “{scope}”",

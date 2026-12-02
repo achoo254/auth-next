@@ -24,7 +24,8 @@ const { tunnel, chatMcp, localmanMcp, kbMcp, hanhtrinhMcp } = RESOURCES;
 let idp: TestIdp;
 
 beforeAll(async () => {
-	idp = await startTestIdp({ interactions: "auto" });
+	// Each device login makes several device-endpoint requests; this file signs in more often than the limit allows.
+	idp = await startTestIdp({ interactions: "auto", rateLimits: [] });
 });
 
 afterAll(async () => {
@@ -191,6 +192,28 @@ describe("one tunelo-agent grant, three resources", () => {
 			aud: kbMcp,
 			scope: "kb:read kb:write",
 		});
+	});
+
+	it("refreshes into a Hành Trình token carrying ht:money only when the login asked for it", async () => {
+		const { config, tokens } = await agentLogin(
+			[tunnel, chatMcp, localmanMcp, kbMcp, hanhtrinhMcp],
+			`${SCOPE} ht:money`,
+		);
+		const next = await client.refreshTokenGrant(
+			config,
+			tokens.refresh_token ?? "",
+			{ resource: hanhtrinhMcp },
+		);
+		expect(claimsOf(next.access_token)).toEqual({
+			aud: hanhtrinhMcp,
+			scope: "ht:read ht:write ht:money",
+		});
+		const chat = await client.refreshTokenGrant(
+			config,
+			next.refresh_token ?? "",
+			{ resource: chatMcp },
+		);
+		expect(String(claimsOf(chat.access_token).scope)).not.toContain("ht:");
 	});
 
 	// A machine signed in before Knowledge Base existed holds a grant for the

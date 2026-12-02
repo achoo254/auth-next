@@ -80,10 +80,15 @@ export const KB_MCP_SCOPES = ["kb:read", "kb:write"] as const;
 
 /**
  * Scopes the Hành Trình MCP endpoint accepts: read and write the user's
- * career journey data. Only the Tunelo agent may target this resource; DCR
- * clients cannot.
+ * career journey data, and `ht:money` on top to see or change its amounts
+ * (income, salary, income goals). Only the Tunelo agent may target this
+ * resource; DCR clients cannot.
  */
-export const HANHTRINH_MCP_SCOPES = ["ht:read", "ht:write"] as const;
+export const HANHTRINH_MCP_SCOPES = [
+	"ht:read",
+	"ht:write",
+	"ht:money",
+] as const;
 
 /**
  * The linked Telegram chat, at userinfo only; just `localman-web` may ask

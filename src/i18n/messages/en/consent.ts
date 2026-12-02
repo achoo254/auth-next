@@ -57,6 +57,8 @@ export const enConsent = {
 		"Read your career journey on Hành Trình: your work history, income and salary, skills, certifications, plans and journal",
 	"scope.htWrite":
 		"Update your career journey on Hành Trình: your work history, income and salary, skills, certifications, plans and journal",
+	"scope.htMoney":
+		"See and change the amounts on Hành Trình: your income per year, salary and income goals",
 	"scope.machinesWrite":
 		"Add this machine to your machines in Chat and Localman",
 	"scope.unknown": "Permission “{scope}”",
