@@ -50,10 +50,6 @@ export const viApps: Translation<typeof enApps> = {
 	"apps.hanhtrinhWeb.description":
 		"Kho trí nhớ sự nghiệp riêng tư: công việc, thu nhập, kỹ năng và kế hoạch các năm tới, AI của bạn ghi giúp qua MCP.",
 	"apps.hanhtrinhWeb.signIn": "Chọn Đăng nhập trên trang để mở kho của bạn.",
-	"apps.kbWeb.description":
-		"Kho kiến thức song ngữ Anh – Việt về hạ tầng và kỹ thuật phần mềm: đọc không cần tài khoản, tự viết bài, hỏi AI bằng key riêng.",
-	"apps.kbWeb.signIn":
-		"Chọn Đăng nhập trên trang để viết bài và hỏi AI; đọc không cần đăng nhập.",
 	"apps.steps.title": "Đăng nhập diễn ra thế nào",
 	"apps.steps.choose.title": "Chọn một ứng dụng",
 	"apps.steps.choose.body":

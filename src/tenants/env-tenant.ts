@@ -16,8 +16,9 @@ export const PRIMARY_TENANT_ID = "primary";
  * before (any shape, so the conformance harness keeps working), its domain
  * `TENANT_DOMAIN` (resources and audiences follow from it), its web apps
  * `LOCALMAN_WEB_URL`, `TUNELO_WEB_URL`, `CHAT_WEB_URL` and, once their client
- * secrets are set, `SCRIBE_WEB_URL`, `TIEUDE_WEB_URL`,
- * `HANHTRINH_WEB_URL` and `KB_WEB_URL`.
+ * secrets are set, `SCRIBE_WEB_URL`, `TIEUDE_WEB_URL` and
+ * `HANHTRINH_WEB_URL`. `KB_WEB_URL` configures only the Knowledge Base
+ * clients (envKbClients): it moved into Chat and is not a web app here.
  */
 export function envTenant(
 	env: Pick<
@@ -34,8 +35,6 @@ export function envTenant(
 		| "TIEUDE_WEB_CLIENT_SECRET"
 		| "HANHTRINH_WEB_URL"
 		| "HANHTRINH_WEB_CLIENT_SECRET"
-		| "KB_WEB_URL"
-		| "KB_WEB_CLIENT_SECRET"
 	>,
 ): Tenant {
 	return {
@@ -49,9 +48,6 @@ export function envTenant(
 			chat: env.CHAT_WEB_URL,
 			...(env.SCRIBE_WEB_CLIENT_SECRET ? { scribe: env.SCRIBE_WEB_URL } : {}),
 			...signInOnlyOrigins(envSignInOnlyApps(env)),
-			...(env.KB_WEB_URL && env.KB_WEB_CLIENT_SECRET
-				? { kb: env.KB_WEB_URL }
-				: {}),
 		},
 	};
 }

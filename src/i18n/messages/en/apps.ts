@@ -50,10 +50,6 @@ export const enApps = {
 		"Your private career memory: jobs, income, skills and plans for the years ahead, kept up by your own AI over MCP.",
 	"apps.hanhtrinhWeb.signIn":
 		"Choose Sign in on the site to open your own career memory.",
-	"apps.kbWeb.description":
-		"A bilingual English–Vietnamese library on infrastructure and software engineering: read without an account, write your own articles, ask AI with your own key.",
-	"apps.kbWeb.signIn":
-		"Choose Sign in on the site to write articles and ask AI; reading needs no account.",
 	"apps.steps.title": "How sign-in works",
 	"apps.steps.choose.title": "Pick an app",
 	"apps.steps.choose.body":

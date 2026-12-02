@@ -33,8 +33,8 @@ function code(value: string): SafeHtml {
 
 /**
  * The first-party apps of src/oidc/clients.ts, plus the MCP clients that
- * register themselves for the MCP resources of Localman and Chat, the web
- * apps of OPTIONAL_WEB_APPS once configured, and Scribe MCP once Scribe is.
+ * register themselves for the MCP resources of Localman and Chat, the
+ * optional web apps once configured, and Scribe MCP once Scribe is.
  */
 export function listedApps(
 	tenant: AppDirectoryTenant,
@@ -42,16 +42,7 @@ export function listedApps(
 ): ListedApp[] {
 	const deviceUrl = new URL(OIDC_ROUTES.code_verification, tenant.issuer).href;
 	return [
-		{
-			id: STATIC_CLIENT_IDS.localmanWeb,
-			name: "Localman",
-			tone: "violet",
-			icon: "localman",
-			kind: "apps.kind.web",
-			description: "apps.localmanWeb.description",
-			signIn: html`${i18n.t("apps.localmanWeb.signIn")}`,
-			href: tenant.webApps.localman,
-		},
+		webApp(LOCALMAN_WEB, tenant.webApps.localman, i18n),
 		{
 			id: "localman-mcp",
 			name: "Localman MCP",
@@ -75,37 +66,15 @@ export function listedApps(
 				device: html`<a class="link" href="${deviceUrl}">${deviceUrl}</a>`,
 			}),
 		},
-		{
-			id: STATIC_CLIENT_IDS.tuneloWeb,
-			name: "Tunelo",
-			tone: "amber",
-			icon: "tunnel",
-			kind: "apps.kind.web",
-			description: "apps.tuneloWeb.description",
-			signIn: html`${i18n.t("apps.tuneloWeb.signIn")}`,
-			href: tenant.webApps.tunelo,
-		},
-		chatWeb(tenant, i18n),
+		webApp(TUNELO_WEB, tenant.webApps.tunelo, i18n),
+		webApp(CHAT_WEB, tenant.webApps.chat, i18n),
 		chatMcp(tenant, i18n),
 		...OPTIONAL_WEB_APPS.flatMap((app) => {
 			const href = tenant.webApps[app.key];
-			return href ? [optionalWebApp(app, href, i18n)] : [];
+			return href ? [webApp(app, href, i18n)] : [];
 		}),
 		...(tenant.webApps.scribe ? [scribeMcp(tenant, i18n)] : []),
 	];
-}
-
-function chatWeb(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
-	return {
-		id: STATIC_CLIENT_IDS.chatWeb,
-		name: "Chat",
-		tone: "blue",
-		icon: "chat",
-		kind: "apps.kind.web",
-		description: "apps.chatWeb.description",
-		signIn: html`${i18n.t("apps.chatWeb.signIn")}`,
-		href: tenant.webApps.chat,
-	};
 }
 
 function chatMcp(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
@@ -136,13 +105,61 @@ function scribeMcp(tenant: AppDirectoryTenant, i18n: Translator): ListedApp {
 	};
 }
 
+/** A web app with a page of its own, keyed by its `Tenant.webApps` entry. */
+export interface WebAppEntry {
+	readonly key: WebAppKey;
+	readonly id: string;
+	readonly name: string;
+	readonly tone: AppTone;
+	readonly icon: AppIconName;
+	readonly description: MessageKey;
+	readonly signIn: MessageKey;
+}
+
+/**
+ * The `Tenant.webApps` entries offered as apps; each key is also the app's
+ * id in the shared cross-sell table. Tiểu Đệ keeps its client (the owner's
+ * dashboard signs in) but is a private tool of the owner, not offered.
+ * Knowledge Base keeps its clients too (the old site still signs in,
+ * read-only) but moved into Chat and has no `webApps` entry.
+ */
+export type WebAppKey = Exclude<keyof Tenant["webApps"], "tieude">;
+
+const LOCALMAN_WEB: WebAppEntry = {
+	key: "localman",
+	id: STATIC_CLIENT_IDS.localmanWeb,
+	name: "Localman",
+	tone: "violet",
+	icon: "localman",
+	description: "apps.localmanWeb.description",
+	signIn: "apps.localmanWeb.signIn",
+};
+
+const TUNELO_WEB: WebAppEntry = {
+	key: "tunelo",
+	id: STATIC_CLIENT_IDS.tuneloWeb,
+	name: "Tunelo",
+	tone: "amber",
+	icon: "tunnel",
+	description: "apps.tuneloWeb.description",
+	signIn: "apps.tuneloWeb.signIn",
+};
+
+const CHAT_WEB: WebAppEntry = {
+	key: "chat",
+	id: STATIC_CLIENT_IDS.chatWeb,
+	name: "Chat",
+	tone: "blue",
+	icon: "chat",
+	description: "apps.chatWeb.description",
+	signIn: "apps.chatWeb.signIn",
+};
+
 /**
  * Web apps listed only once their client is configured (their `webApps`
- * entry is set from the environment): Scribe, Hành Trình, Knowledge Base.
- * Tiểu Đệ keeps its client (the owner's dashboard signs in) but is a private
- * tool of the owner, not listed here.
+ * entry is set from the environment): Scribe, Hành Trình.
  */
-export const OPTIONAL_WEB_APPS = [
+const OPTIONAL_WEB_APPS: readonly WebAppEntry[] = [
 	{
 		key: "scribe",
 		id: STATIC_CLIENT_IDS.scribeWeb,
@@ -161,30 +178,17 @@ export const OPTIONAL_WEB_APPS = [
 		description: "apps.hanhtrinhWeb.description",
 		signIn: "apps.hanhtrinhWeb.signIn",
 	},
-	{
-		key: "kb",
-		id: STATIC_CLIENT_IDS.kbWeb,
-		name: "Knowledge Base",
-		tone: "blue",
-		icon: "kb",
-		description: "apps.kbWeb.description",
-		signIn: "apps.kbWeb.signIn",
-	},
-] as const satisfies readonly {
-	readonly key: "scribe" | "hanhtrinh" | "kb";
-	readonly id: string;
-	readonly name: string;
-	readonly tone: AppTone;
-	readonly icon: AppIconName;
-	readonly description: MessageKey;
-	readonly signIn: MessageKey;
-}[];
+];
 
-function optionalWebApp(
-	app: (typeof OPTIONAL_WEB_APPS)[number],
-	href: string,
-	i18n: Translator,
-): ListedApp {
+/** Every web app offered to the account, the always-there ones first. */
+export const WEB_APPS: readonly WebAppEntry[] = [
+	CHAT_WEB,
+	LOCALMAN_WEB,
+	TUNELO_WEB,
+	...OPTIONAL_WEB_APPS,
+];
+
+function webApp(app: WebAppEntry, href: string, i18n: Translator): ListedApp {
 	return {
 		id: app.id,
 		name: app.name,

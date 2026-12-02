@@ -102,11 +102,11 @@ export async function signUp(page: Page, user: TestUser): Promise<void> {
 export async function continuePastWelcome(page: Page): Promise<void> {
 	const suggested = page.locator('[data-id^="welcome-open-"]');
 	await expect(suggested).toHaveCount(1);
-	await expect(suggested).toHaveAttribute("data-id", "welcome-open-kb");
+	await expect(suggested).toHaveAttribute("data-id", "welcome-open-chat");
 	await expect(suggested).toHaveAttribute("target", "_blank");
 	await expect(suggested).toHaveAttribute(
 		"href",
-		/^https:\/\/kb\.hoandat\.com\/\?utm_source=cross_sell&utm_medium=welcome&utm_campaign=\w+$/,
+		/^https:\/\/chat\.hoandat\.com\/\?utm_source=cross_sell&utm_medium=welcome&utm_campaign=\w+$/,
 	);
 	await page.locator('[data-id="welcome-continue"]').click();
 }

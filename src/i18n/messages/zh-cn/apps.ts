@@ -48,10 +48,6 @@ export const zhApps: Translation<typeof enApps> = {
 	"apps.hanhtrinhWeb.description":
 		"私密的职业记忆库：工作、收入、技能和未来几年的计划，由你自己的 AI 通过 MCP 帮你记录。",
 	"apps.hanhtrinhWeb.signIn": "在网站上选择“登录”即可打开你自己的记忆库。",
-	"apps.kbWeb.description":
-		"英越双语的基础设施与软件工程知识库：无需账号即可阅读，可自己写文章，用自己的密钥向 AI 提问。",
-	"apps.kbWeb.signIn":
-		"在网站上选择登录，即可写文章并向 AI 提问；阅读无需登录。",
 	"apps.steps.title": "登录流程",
 	"apps.steps.choose.title": "选择一个应用",
 	"apps.steps.choose.body": "在它的网站上选择登录，或在终端运行 {command}。",

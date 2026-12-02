@@ -76,9 +76,9 @@ describe("welcome screen of a new account", () => {
 		expect(account?.username).toBe("welcome_one");
 		expect(account?.welcomedAt).toBeInstanceOf(Date);
 		expect(html).toContain("You&#39;re in. Welcome aboard!");
-		// Localman is paired with Knowledge Base: the one card.
+		// Localman gets the shared fallback, Chat: the one card.
 		const suggestion = welcomeSuggestion(idp.tenant, "localman-web");
-		expect(suggestion?.key).toBe("kb");
+		expect(suggestion?.key).toBe("chat");
 		expect(suggestion?.href).toMatch(
 			/\?utm_source=cross_sell&utm_medium=welcome&utm_campaign=localman$/,
 		);
@@ -224,7 +224,7 @@ describe("welcome page", () => {
 		});
 		expect(html).toContain(">Quay lại Tiểu Đệ</button>");
 		expect(html).toContain("Đã thích Tiểu Đệ");
-		expect(html).toContain('data-id="welcome-open-kb"');
+		expect(html).toContain('data-id="welcome-open-chat"');
 	});
 
 	it("suggests the shared pairing of the app the account came from", () => {
@@ -233,15 +233,21 @@ describe("welcome page", () => {
 		for (const clientId of [
 			"tieude-web",
 			"hanhtrinh-web",
-			"chat-web",
 			"scribe-web",
 			"localman-web",
+			"tunelo-web",
+			"kb-web",
 			"hoandat-account",
 		]) {
-			expect(suggested(clientId), clientId).toBe("kb");
+			expect(suggested(clientId), clientId).toBe("chat");
 		}
+		// Chat never suggests itself: its pair is Localman.
+		expect(suggested("chat-web")).toBe("localman");
 		expect(welcomeSuggestion(idp.tenant, "tieude-web")?.href).toBe(
-			"https://kb.hoandat.com/?utm_source=cross_sell&utm_medium=welcome&utm_campaign=tieude",
+			"https://chat.hoandat.com/?utm_source=cross_sell&utm_medium=welcome&utm_campaign=tieude",
+		);
+		expect(welcomeSuggestion(idp.tenant, "chat-web")?.href).toBe(
+			"https://localman.hoandat.com/?utm_source=cross_sell&utm_medium=welcome&utm_campaign=chat",
 		);
 	});
 
@@ -253,27 +259,19 @@ describe("welcome page", () => {
 		expect(originAppOf(undefined)).toBeUndefined();
 	});
 
-	it("falls back to the first configured app, never the origin", () => {
-		const webApps = idp.tenant.webApps;
-		// Knowledge Base's pair is not a listed web app and the shared fallback
-		// is Knowledge Base itself or unlisted: the first configured app it is.
-		expect(welcomeSuggestion(idp.tenant, "kb-web")?.key).toBe("scribe");
-		const onlyTieude = {
-			localman: webApps.localman,
-			tunelo: webApps.tunelo,
-			chat: webApps.chat,
-			tieude: webApps.tieude,
-		};
-		expect(
-			welcomeSuggestion({ webApps: onlyTieude }, "tieude-web"),
-		).toBeUndefined();
-		// Tiểu Đệ is the owner's private tool: never suggested to anyone.
-		expect(
-			welcomeSuggestion({ webApps: onlyTieude }, "chat-web"),
-		).toBeUndefined();
-		expect(
-			welcomeSuggestion({ webApps: onlyTieude }, "localman-web"),
-		).toBeUndefined();
+	it("never suggests Knowledge Base, Tiểu Đệ or the origin app", () => {
+		for (const clientId of [
+			undefined,
+			"tieude-web",
+			"chat-web",
+			"localman-web",
+			"kb-web",
+		]) {
+			const suggestion = welcomeSuggestion(idp.tenant, clientId);
+			expect(suggestion?.key, clientId).not.toMatch(/^(kb|tieude)$/);
+			expect(suggestion?.href, clientId).not.toContain("kb.");
+			expect(suggestion?.key, clientId).not.toBe(originAppOf(clientId));
+		}
 	});
 });
 

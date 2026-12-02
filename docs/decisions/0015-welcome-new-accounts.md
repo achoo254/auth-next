@@ -52,3 +52,5 @@ Ba thẻ cùng lúc ít người bấm, và Chat, Chùa Nhỏ, Clip, KB chưa đ
 Ghi chú 28/11/2026: Miu World đã ngừng; thẻ và câu giới thiệu của nó đã gỡ khỏi màn chào mừng.
 
 Ghi chú 29/11/2026: Web Nhanh đã ngừng; thẻ và câu giới thiệu của nó đã gỡ, nên app dự phòng là app theo bảng ghép mới của `@achoo254/app-switcher/cross-sell`, rồi app đầu tiên đã cấu hình.
+
+Ghi chú 02/12/2026: Knowledge Base chuyển vào Chat nên không còn được gợi ý; app gợi ý mặc định là Chat, còn Chat gợi ý Localman. Màn chào mừng chọn trong mọi web app (Chat, Localman, Tunelo, Scribe, Hành Trình), không chỉ app tuỳ chọn.

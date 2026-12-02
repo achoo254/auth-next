@@ -40,7 +40,6 @@ export const zhSignIn: Translation<typeof enSignIn> = {
 	"welcome.subtitleFrom":
 		"一个 {brand} 账号通用于所有应用。喜欢 {app} 的话，这个应该也合你胃口：",
 	"welcome.suggested": "为你推荐",
-	"welcome.pitch.kb": "各类主题的双语知识库，老板问难题时让 AI 帮你答。",
 	"welcome.open": "打开",
 	"welcome.newTab": "（在新标签页中打开）",
 	"welcome.continueTo": "返回 {app}",

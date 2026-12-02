@@ -184,12 +184,12 @@ Knowledge Base (repo `kb-next`, `https://kb.hoandat.com`, knowledge base song ng
 
 | Biến | Ý nghĩa |
 |---|---|
-| `KB_WEB_URL` + `KB_WEB_CLIENT_SECRET` | đặt cả hai hoặc không (secret ≥ 32 ký tự; production bắt buộc https công khai): bật `kb-web` và thẻ Knowledge Base ở `/apps`. Cùng secret là `AUTH_CLIENT_SECRET` trong `.env` của Knowledge Base |
+| `KB_WEB_URL` + `KB_WEB_CLIENT_SECRET` | đặt cả hai hoặc không (secret ≥ 32 ký tự; production bắt buộc https công khai): bật `kb-web` (Knowledge Base đã chuyển vào Chat nên không còn thẻ ở `/apps` hay trên màn chào mừng). Cùng secret là `AUTH_CLIENT_SECRET` trong `.env` của Knowledge Base |
 | `KB_WEB_DEV_URL` + `KB_WEB_DEV_CLIENT_SECRET` | đặt cả hai hoặc không: bật `kb-web-dev` (redirect loopback cổng khớp chính xác, vd `http://localhost:5321/auth/callback`, không back-channel vì IdP không gọi được máy dev) |
 
 Bật trên production: sinh secret thẳng vào `.env` của IdP (`printf 'KB_WEB_CLIENT_SECRET=%s\n' "$(openssl rand -base64 48 | tr -d '\n')" >> /var/www/hoandat-auth/.env`, thêm dòng `KB_WEB_URL=https://kb.hoandat.com`), chép secret sang `.env` của Knowledge Base, `systemctl restart hoandat-auth`, rồi `pnpm seed:clients` phải liệt kê `kb-web "Knowledge Base"` với back-channel `https://kb.hoandat.com/auth/backchannel-logout`.
 
-Rollback: xoá hai dòng `KB_WEB_*` rồi reload; nút đăng nhập của Knowledge Base trả lỗi, thẻ Knowledge Base rời `/apps`.
+Rollback: xoá hai dòng `KB_WEB_*` rồi reload; nút đăng nhập của Knowledge Base trả lỗi.
 
 Trạng thái production (04/11/2026): cả `kb-web-dev` (`KB_WEB_DEV_URL=http://localhost:5321`) và `kb-web` (`KB_WEB_URL=https://kb.hoandat.com`) đã bật, cùng ngày Knowledge Base lên `kb.hoandat.com`. Secret của `kb-web` sinh trên server, cùng giá trị ghi vào env của Knowledge Base (`/etc/kb/production.env`). File env của IdP trước mỗi lần thay đổi được giữ trên server với hậu tố `.bak-20261104-kb` và `.bak-<stamp>-kbweb`.
 

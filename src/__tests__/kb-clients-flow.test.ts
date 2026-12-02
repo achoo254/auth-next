@@ -272,17 +272,17 @@ describe("configuration", () => {
 	const devUrl = "http://localhost:5321";
 	const devSecret = "d".repeat(32);
 
-	it("registers kb-web only with both KB_WEB_URL and its secret, and lists it then", () => {
+	it("registers kb-web only with both KB_WEB_URL and its secret, never as a listed web app", () => {
 		const unset = parseEnv(BASE_ENV);
 		expect(envKbClients(unset)).toEqual({});
-		expect(envTenant(unset).webApps.kb).toBeUndefined();
+		expect(envTenant(unset).webApps).not.toHaveProperty("kb");
 		const configured = parseEnv({
 			...BASE_ENV,
 			KB_WEB_URL: url,
 			KB_WEB_CLIENT_SECRET: secret,
 		});
 		expect(envKbClients(configured)).toEqual({ web: { url, secret } });
-		expect(envTenant(configured).webApps.kb).toBe(url);
+		expect(envTenant(configured).webApps).not.toHaveProperty("kb");
 		expect(() => parseEnv({ ...BASE_ENV, KB_WEB_URL: url })).toThrow(
 			/KB_WEB_CLIENT_SECRET: must be set together/,
 		);
@@ -307,7 +307,7 @@ describe("configuration", () => {
 		expect(envKbClients(configured)).toEqual({
 			dev: { url: devUrl, secret: devSecret },
 		});
-		expect(envTenant(configured).webApps.kb).toBeUndefined();
+		expect(envTenant(configured).webApps).not.toHaveProperty("kb");
 		expect(() => parseEnv({ ...BASE_ENV, KB_WEB_DEV_URL: devUrl })).toThrow(
 			/KB_WEB_DEV_CLIENT_SECRET: must be set together/,
 		);

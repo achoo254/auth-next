@@ -62,7 +62,6 @@ describe("app list page", () => {
 				webApps: {
 					...STAGING.webApps,
 					scribe: "https://scribe.staging.example",
-					kb: "https://kb.staging.example",
 				},
 			},
 			testPage("en", "/apps"),
@@ -72,8 +71,8 @@ describe("app list page", () => {
 				/(?:src|href)="\/assets\/img\/(apps\/[a-z0-9-]+\.webp)"/g,
 			),
 		].map((match) => match[1]);
-		// Localman, Tunelo, Chat, Scribe, Knowledge Base: web apps only.
-		expect(new Set(marks).size).toBe(5);
+		// Localman, Tunelo, Chat, Scribe: web apps only.
+		expect(new Set(marks).size).toBe(4);
 		for (const mark of marks) {
 			expect(existsSync(`${STATIC_DIR}/img/${mark}`), mark).toBe(true);
 		}
@@ -159,28 +158,13 @@ describe("app list page", () => {
 		);
 	});
 
-	it("lists Knowledge Base as a main app with its mark once its client is configured", () => {
-		const kb = "https://kb.staging.example";
-		const withKb = { ...STAGING, webApps: { ...STAGING.webApps, kb } };
-		const html = renderAppsPage(withKb, testPage("en", "/apps"));
-		expect(html).toContain('data-id="app-open-kb-web"');
-		expect(html).toContain(`href="${kb}"`);
-		expect(html).toContain("/assets/img/apps/kb-mark-128.webp");
-		expect(existsSync(`${STATIC_DIR}/img/apps/kb-mark-128.webp`)).toBe(true);
-		expect(html).toContain(
-			"A bilingual English–Vietnamese library on infrastructure and software engineering",
-		);
-		const work = html.slice(html.indexOf('data-id="apps-group-work"'));
-		expect(work).toContain('data-id="app-kb-web"');
-		expect(renderAppsPage(withKb, testPage("vi", "/apps"))).toContain(
-			"Kho kiến thức song ngữ",
-		);
-		expect(renderAppsPage(withKb, testPage("zh-CN", "/apps"))).toContain(
-			"英越双语的基础设施",
-		);
-		expect(renderAppsPage(STAGING, testPage("en", "/apps"))).not.toContain(
-			'data-id="app-kb-web"',
-		);
+	it("no longer offers Knowledge Base, which moved into Chat", () => {
+		for (const locale of ["en", "vi", "zh-CN"] as const) {
+			const html = renderAppsPage(STAGING, testPage(locale, "/apps"));
+			expect(html).not.toContain('data-id="app-kb-web"');
+			expect(html).not.toContain("kb-mark-128.webp");
+			expect(html).not.toContain("kb.staging.example");
+		}
 	});
 
 	it("ends every page with the brand's home link and the privacy policy", () => {

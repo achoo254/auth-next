@@ -8,8 +8,7 @@ export type AppIconName =
 	| "tunnel"
 	| "chat"
 	| "scribe"
-	| "hanhtrinh"
-	| "kb";
+	| "hanhtrinh";
 
 /**
  * The AI-drawn app marks (rounded, transparent corners), served from
@@ -23,7 +22,6 @@ const ICON_FILES: Readonly<Record<AppIconName, string>> = {
 	chat: "chat-mark-128.webp",
 	scribe: "scribe-mark-128.webp",
 	hanhtrinh: "hanhtrinh-mark-128.webp",
-	kb: "kb-mark-128.webp",
 };
 
 /**

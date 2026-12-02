@@ -25,8 +25,6 @@ export interface Tenant {
 		/** Tiểu Đệ and Hành Trình, each once its URL and secret are configured. */
 		readonly tieude?: string;
 		readonly hanhtrinh?: string;
-		/** Knowledge Base, once its URL and secret are configured. */
-		readonly kb?: string;
 	};
 }
 

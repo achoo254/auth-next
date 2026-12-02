@@ -4,7 +4,11 @@ import {
 	crossSellSuggestion,
 } from "@achoo254/app-switcher/cross-sell";
 import { appIcon } from "../app-directory/app-marks.js";
-import { OPTIONAL_WEB_APPS } from "../app-directory/apps-catalog.js";
+import {
+	WEB_APPS,
+	type WebAppEntry,
+	type WebAppKey,
+} from "../app-directory/apps-catalog.js";
 import type { MessageKey } from "../i18n/dictionaries.js";
 import type { Tenant } from "../tenants/tenant.js";
 import { csrfField, pageTitle, submitButton } from "../ui/components.js";
@@ -13,21 +17,11 @@ import { renderPage } from "../ui/layout.js";
 import type { PageContext } from "../ui/page-context.js";
 import { appOfClient } from "../usage/usage-apps.js";
 
-type WelcomeAppKey = (typeof OPTIONAL_WEB_APPS)[number]["key"];
-
 /** `utm_medium` of the suggested link (the switcher's is `app_switcher`). */
 export const WELCOME_UTM_MEDIUM = "welcome";
 
 /** `utm_campaign` when the account was made on the IdP itself (the /account pages). */
 export const WELCOME_UNKNOWN_ORIGIN = "auth";
-
-/**
- * The one line that sells each app the pairing can suggest. Any other app
- * falls back to its line on the app directory.
- */
-const PITCHES: Partial<Record<WelcomeAppKey, MessageKey>> = {
-	kb: "welcome.pitch.kb",
-};
 
 /**
  * The app (its id in the shared cross-sell table) whose sign-in made the
@@ -39,10 +33,11 @@ export function originAppOf(clientId: string | undefined): string | undefined {
 }
 
 export interface WelcomeSuggestion {
-	readonly key: WelcomeAppKey;
+	readonly key: WebAppKey;
 	readonly name: string;
-	readonly tone: (typeof OPTIONAL_WEB_APPS)[number]["tone"];
-	readonly icon: (typeof OPTIONAL_WEB_APPS)[number]["icon"];
+	readonly tone: WebAppEntry["tone"];
+	readonly icon: WebAppEntry["icon"];
+	/** Its line on the app directory. */
 	readonly pitch: MessageKey;
 	/** The app's address with `utm_source=cross_sell&utm_medium=welcome&utm_campaign=<origin>`. */
 	readonly href: string;
@@ -51,8 +46,8 @@ export interface WelcomeSuggestion {
 /**
  * The app suggested to an account made from `clientId`: the shared pairing
  * of @achoo254/app-switcher; when this tenant has not configured that app,
- * the shared fallback, then the first configured app. Never
- * the origin app itself; undefined only when no other app is configured.
+ * the shared fallback, then the first configured web app. Never the origin
+ * app itself; undefined only when no other app is configured.
  */
 export function welcomeSuggestion(
 	tenant: Pick<Tenant, "webApps">,
@@ -62,11 +57,11 @@ export function welcomeSuggestion(
 	const preferred: readonly string[] = [
 		crossSellSuggestion(origin),
 		CROSS_SELL_FALLBACK,
-		...OPTIONAL_WEB_APPS.map((entry) => entry.key),
+		...WEB_APPS.map((entry) => entry.key),
 	];
 	const app = preferred
 		.filter((key) => key !== origin)
-		.map((key) => OPTIONAL_WEB_APPS.find((entry) => entry.key === key))
+		.map((key) => WEB_APPS.find((entry) => entry.key === key))
 		.find((entry) => entry !== undefined && tenant.webApps[entry.key]);
 	const address = app ? tenant.webApps[app.key] : undefined;
 	if (!app || !address) return undefined;
@@ -75,7 +70,7 @@ export function welcomeSuggestion(
 		name: app.name,
 		tone: app.tone,
 		icon: app.icon,
-		pitch: PITCHES[app.key] ?? app.description,
+		pitch: app.description,
 		href: crossSellHref(
 			address,
 			origin ?? WELCOME_UNKNOWN_ORIGIN,
