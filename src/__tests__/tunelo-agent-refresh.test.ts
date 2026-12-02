@@ -101,7 +101,7 @@ describe("one tunelo-agent grant, three resources", () => {
 			scope: "tunnels:open tunnels:read",
 		});
 		const steps: readonly [number, string, string][] = [
-			[29, chatMcp, "chat:read chat:write machines:write"],
+			[29, chatMcp, "chat:read chat:write machines:write kb:read kb:write"],
 			[
 				58,
 				localmanMcp,
@@ -109,7 +109,7 @@ describe("one tunelo-agent grant, three resources", () => {
 			],
 			[87, tunnel, "tunnels:open tunnels:read"],
 			// Past the 90-day cap of other clients: the device grant slides on.
-			[116, chatMcp, "chat:read chat:write machines:write"],
+			[116, chatMcp, "chat:read chat:write machines:write kb:read kb:write"],
 		];
 		const refreshTokens = [tokens.refresh_token ?? ""];
 		for (const [day, resource, scope] of steps) {
@@ -212,6 +212,9 @@ describe("one tunelo-agent grant, three resources", () => {
 			aud: chatMcp,
 			scope: expect.stringContaining("chat:read"),
 		});
+		// The Knowledge Base in Chat needs a new device login: the old grant
+		// keeps the Chat scopes it was approved with.
+		expect(String(claimsOf(chat.access_token).scope)).not.toContain("kb:");
 		expect(await refreshOutcome(config, chat.refresh_token ?? "", kbMcp)).toBe(
 			"invalid_target",
 		);

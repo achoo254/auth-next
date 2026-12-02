@@ -153,6 +153,28 @@ describe("tunelo-agent leaves every other client as it was", () => {
 	});
 });
 
+describe("Knowledge Base scopes on the Chat MCP resource", () => {
+	it("go to the agent's Chat MCP tokens and to no other client's", () => {
+		const policy = createResourcePolicy(RESOURCES);
+		const scopesOf = (resource: string, clientId?: string) =>
+			String(policy.resourceServerInfo(resource, clientId).scope).split(" ");
+		expect(scopesOf(RESOURCES.chatMcp, AGENT)).toEqual(
+			expect.arrayContaining(["kb:read", "kb:write"]),
+		);
+		for (const other of [
+			undefined,
+			STATIC_CLIENT_IDS.tuneloCli,
+			STATIC_CLIENT_IDS.localmanWeb,
+			"some-mcp-client",
+		]) {
+			expect(scopesOf(RESOURCES.chatMcp, other)).not.toContain("kb:read");
+			expect(scopesOf(RESOURCES.chatMcp, other)).not.toContain("kb:write");
+		}
+		expect(scopesOf(RESOURCES.localmanMcp, AGENT)).not.toContain("kb:read");
+		expect(scopesOf(RESOURCES.tunnel, AGENT)).not.toContain("kb:read");
+	});
+});
+
 describe("tunelo-agent client", () => {
 	it("is a public device client for tunnel, Chat, Localman, Knowledge Base and Hành Trình MCP with an explicit scope list", async () => {
 		const metadata = await metadataOf(AGENT);

@@ -72,7 +72,9 @@ export const SCRIBE_MCP_SCOPES = ["scribe:read"] as const;
 /**
  * Scopes the Knowledge Base MCP endpoint accepts: read the documents the
  * user may read (private ones included) and save a private note. Only the
- * Tunelo agent may target this resource; DCR clients cannot.
+ * Tunelo agent may target this resource; DCR clients cannot. The same two
+ * scopes reach the agent's Chat MCP tokens too (`scopesOf`), where the
+ * Knowledge Base now lives.
  */
 export const KB_MCP_SCOPES = ["kb:read", "kb:write"] as const;
 
@@ -172,6 +174,12 @@ export function createResourcePolicy(
 		const scopes = [...(scopesByResource.get(resource) ?? [])];
 		if (clientId === TUNELO_AGENT_CLIENT_ID && machineResources.has(resource)) {
 			scopes.push(MACHINES_WRITE_SCOPE);
+		}
+		// The Knowledge Base lives inside Chat: the agent reads and writes it
+		// through the Chat MCP resource. Kept out of CHAT_MCP_SCOPES so no
+		// other client (a DCR one included) can ask for it there.
+		if (clientId === TUNELO_AGENT_CLIENT_ID && resource === resources.chatMcp) {
+			scopes.push(...KB_MCP_SCOPES);
 		}
 		return scopes;
 	};
