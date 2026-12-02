@@ -70,7 +70,7 @@ test("/account fits a 375 px phone without sideways scrolling", async ({
 	await page.getByLabel("Username").fill(user.username);
 	await page.locator('[data-id="upstream-signup-submit"]').click();
 	// The welcome screen fits the phone too.
-	await expect(page.locator('[data-id="welcome-app-kb"]')).toBeVisible();
+	await expect(page.locator('[data-id="welcome-app-chat"]')).toBeVisible();
 	expect(
 		await page.evaluate(
 			() => document.documentElement.scrollWidth - window.innerWidth,
@@ -90,7 +90,7 @@ test("/apps fits a 375 px phone without sideways scrolling", async ({
 	await page.setViewportSize({ width: 375, height: 812 });
 	await page.goto("/apps");
 	await expect(page.locator('[data-id="apps-hub"]')).toBeVisible();
-	await expect(page.locator('[data-id^="app-list-"] > li')).toHaveCount(4);
+	await expect(page.locator('[data-id^="app-list-"] > li')).toHaveCount(3);
 	const overflow = await page.evaluate(
 		() => document.documentElement.scrollWidth - window.innerWidth,
 	);
