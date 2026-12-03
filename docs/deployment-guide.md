@@ -191,6 +191,8 @@ Bật trên production: sinh secret thẳng vào `.env` của IdP (`printf 'KB_W
 
 Rollback: xoá hai dòng `KB_WEB_*` rồi reload; nút đăng nhập của Knowledge Base trả lỗi.
 
+**Từ 03/12/2026 cả `kb-web` và `kb-web-dev` đã tắt**: Knowledge Base cũ đã gỡ (nay là mục Knowledge trong Chat), bốn biến `KB_WEB_*` đã bỏ khỏi `.env` của IdP (bản cũ `.env.bak-20261203-kb-web`), IdP thôi gửi thông báo xoá tài khoản và logout tới `kb.hoandat.com`. Tài nguyên MCP `https://kb.hoandat.com/mcp` vẫn còn trong danh sách của `tunelo-agent` cho bản tunelo cũ, gỡ cùng lần sửa tunelo. Đoạn dưới là lịch sử.
+
 Trạng thái production (04/11/2026): cả `kb-web-dev` (`KB_WEB_DEV_URL=http://localhost:5321`) và `kb-web` (`KB_WEB_URL=https://kb.hoandat.com`) đã bật, cùng ngày Knowledge Base lên `kb.hoandat.com`. Secret của `kb-web` sinh trên server, cùng giá trị ghi vào env của Knowledge Base (`/etc/kb/production.env`). File env của IdP trước mỗi lần thay đổi được giữ trên server với hậu tố `.bak-20261104-kb` và `.bak-<stamp>-kbweb`.
 
 ## App iOS "Tài khoản" (`account-ios`, AASA, APNs)
