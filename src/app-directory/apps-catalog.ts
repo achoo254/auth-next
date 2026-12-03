@@ -120,8 +120,8 @@ export interface WebAppEntry {
  * The `Tenant.webApps` entries offered as apps; each key is also the app's
  * id in the shared cross-sell table. Tiểu Đệ keeps its client (the owner's
  * dashboard signs in) but is a private tool of the owner, not offered.
- * Knowledge Base keeps its clients too (the old site still signs in,
- * read-only) but moved into Chat and has no `webApps` entry.
+ * Knowledge Base moved into Chat and has no `webApps` entry; its old
+ * clients are off in production since its site was removed (2026-12-03).
  */
 export type WebAppKey = Exclude<keyof Tenant["webApps"], "tieude">;
 
