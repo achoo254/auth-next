@@ -204,6 +204,7 @@ describe("tunelo-agent client", () => {
 				"ht:read",
 				"ht:write",
 				"ht:money",
+				"ht:intel",
 			].sort(),
 		);
 	});
@@ -231,7 +232,7 @@ describe("tunelo-agent client", () => {
 		);
 	});
 
-	it("gets ht:read, ht:write and ht:money, and nothing else, on the Hành Trình MCP resource", () => {
+	it("gets ht:read, ht:write, ht:money and ht:intel, and nothing else, on the Hành Trình MCP resource", () => {
 		const policy = createResourcePolicy(RESOURCES);
 		expect(RESOURCES.hanhtrinhMcp).toBe(
 			`https://hanhtrinh.${PRIMARY_TEST_TENANT.domain}/mcp`,
@@ -239,12 +240,12 @@ describe("tunelo-agent client", () => {
 		expect(
 			policy.resourceServerInfo(RESOURCES.hanhtrinhMcp, AGENT),
 		).toMatchObject({
-			scope: "ht:read ht:write ht:money",
+			scope: "ht:read ht:write ht:money ht:intel",
 			audience: RESOURCES.hanhtrinhMcp,
 			accessTokenFormat: "jwt",
 		});
 		expect(SUPPORTED_SCOPES).toEqual(
-			expect.arrayContaining(["ht:read", "ht:write", "ht:money"]),
+			expect.arrayContaining(["ht:read", "ht:write", "ht:money", "ht:intel"]),
 		);
 	});
 

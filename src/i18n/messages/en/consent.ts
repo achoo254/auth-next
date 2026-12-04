@@ -59,6 +59,8 @@ export const enConsent = {
 		"Update your career journey on Hành Trình: your work history, income and salary, skills, certifications, plans and journal",
 	"scope.htMoney":
 		"See and change the amounts on Hành Trình: your income per year, salary and income goals",
+	"scope.htIntel":
+		"Hand over the security news your machine read to the Intelligence section on Hành Trình (it can read nothing else)",
 	"scope.machinesWrite":
 		"Add this machine to your machines in Chat and Localman",
 	"scope.unknown": "Permission “{scope}”",

@@ -210,6 +210,28 @@ describe("one tunelo-agent grant, three resources", () => {
 		expect(String(claimsOf(chat.access_token).scope)).not.toContain("ht:");
 	});
 
+	it("refreshes into a Hành Trình token carrying ht:intel only when the login asked for it", async () => {
+		const { config, tokens } = await agentLogin(
+			[tunnel, chatMcp, localmanMcp, hanhtrinhMcp],
+			`${SCOPE} ht:intel`,
+		);
+		const next = await client.refreshTokenGrant(
+			config,
+			tokens.refresh_token ?? "",
+			{ resource: hanhtrinhMcp },
+		);
+		expect(claimsOf(next.access_token)).toEqual({
+			aud: hanhtrinhMcp,
+			scope: "ht:read ht:write ht:intel",
+		});
+		const chat = await client.refreshTokenGrant(
+			config,
+			next.refresh_token ?? "",
+			{ resource: chatMcp },
+		);
+		expect(String(claimsOf(chat.access_token).scope)).not.toContain("ht:");
+	});
+
 	// A machine signed in before Hành Trình existed holds a grant for the
 	// three older resources: it keeps refreshing them, and Hành Trình is
 	// refused until the machine signs in again.

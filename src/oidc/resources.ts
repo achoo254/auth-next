@@ -80,14 +80,16 @@ export const KB_MCP_SCOPES = ["kb:read", "kb:write"] as const;
 
 /**
  * Scopes the Hành Trình MCP endpoint accepts: read and write the user's
- * career journey data, and `ht:money` on top to see or change its amounts
- * (income, salary, income goals). Only the Tunelo agent may target this
- * resource; DCR clients cannot.
+ * career journey data, `ht:money` on top to see or change its amounts
+ * (income, salary, income goals), and `ht:intel` to hand over security news
+ * the owner's own machine read (it lets a token call one tool and nothing
+ * else). Only the Tunelo agent may target this resource; DCR clients cannot.
  */
 export const HANHTRINH_MCP_SCOPES = [
 	"ht:read",
 	"ht:write",
 	"ht:money",
+	"ht:intel",
 ] as const;
 
 /**

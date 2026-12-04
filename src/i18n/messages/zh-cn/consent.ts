@@ -58,6 +58,8 @@ export const zhConsent: Translation<typeof enConsent> = {
 	"scope.htWrite":
 		"更新你在 Hành Trình 上的职业历程：工作经历、收入和薪资、技能、证书、计划和日志",
 	"scope.htMoney": "查看和修改 Hành Trình 上的金额：每年收入、薪资和收入目标",
+	"scope.htIntel":
+		"把你的电脑读到的安全资讯交给 Hành Trình 的情报栏目（无法读取其他内容）",
 	"scope.machinesWrite": "将这台电脑添加到你在 Chat 和 Localman 的电脑列表",
 	"scope.unknown": "权限“{scope}”",
 	"device.input.title": "设备登录",
