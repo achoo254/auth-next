@@ -70,11 +70,11 @@ export const CHAT_MCP_SCOPES = [
 export const SCRIBE_MCP_SCOPES = ["scribe:read"] as const;
 
 /**
- * Scopes the Knowledge Base MCP endpoint accepts: read the documents the
- * user may read (private ones included) and save a private note. Only the
- * Tunelo agent may target this resource; DCR clients cannot. The same two
- * scopes reach the agent's Chat MCP tokens too (`scopesOf`), where the
- * Knowledge Base now lives.
+ * Knowledge Base scopes: read the documents the user may read (private
+ * ones included) and save a private note. The Knowledge Base lives inside
+ * Chat and has no resource of its own (its old `kb.<domain>/mcp` was
+ * removed); only the Tunelo agent's Chat MCP tokens carry these scopes
+ * (`scopesOf`).
  */
 export const KB_MCP_SCOPES = ["kb:read", "kb:write"] as const;
 
@@ -162,7 +162,6 @@ export function createResourcePolicy(
 		[resources.tunnel, TUNNEL_SCOPES],
 		[resources.chatMcp, CHAT_MCP_SCOPES],
 		[resources.scribeMcp, SCRIBE_MCP_SCOPES],
-		[resources.kbMcp, KB_MCP_SCOPES],
 		[resources.hanhtrinhMcp, HANHTRINH_MCP_SCOPES],
 	]);
 	const isResourceIndicator = (value: unknown): value is string =>

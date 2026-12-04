@@ -4,7 +4,6 @@ import type { Env } from "../config/env.js";
 import { createLogger } from "../logger.js";
 import {
 	envClientSecrets,
-	envKbClients,
 	envScribeClients,
 	envSignInOnlyApps,
 	envTenant,
@@ -13,7 +12,6 @@ import { inTenant } from "../tenants/tenant-data.js";
 import { createInMemoryAccountStore } from "./claims.js";
 import { STATIC_CLIENT_IDS, TOKEN_EXCHANGE_GRANT } from "./clients.js";
 import { RSA_ID_TOKEN_ALG, SIGNING_ALG, type SigningJwks } from "./jwks.js";
-import { isKbClientId } from "./kb-clients.js";
 import { collectionNameFor } from "./mongo-adapter.js";
 import { createProvider } from "./provider.js";
 import { isScribeClientId } from "./scribe-clients.js";
@@ -55,11 +53,7 @@ function text(value: unknown): string {
 
 /** Static clients that exist only when the environment configures them. */
 function isOptionalClientId(clientId: string): boolean {
-	return (
-		isScribeClientId(clientId) ||
-		isSignInOnlyClientId(clientId) ||
-		isKbClientId(clientId)
-	);
+	return isScribeClientId(clientId) || isSignInOnlyClientId(clientId);
 }
 
 /**
@@ -83,7 +77,6 @@ export async function inspectStaticClients(deps: {
 		chatMobileRedirectUri: deps.env.CHAT_MOBILE_REDIRECT_URI,
 		scribeClients: envScribeClients(deps.env),
 		signInOnlyApps: envSignInOnlyApps(deps.env),
-		kbClients: envKbClients(deps.env),
 		clientSecrets: envClientSecrets(deps.env),
 		accountStore: createInMemoryAccountStore([]),
 		logger: createLogger("silent"),
@@ -91,8 +84,7 @@ export async function inspectStaticClients(deps: {
 	const clients: StaticClientSummary[] = [];
 	for (const clientId of Object.values(STATIC_CLIENT_IDS)) {
 		const client = await provider.Client.find(clientId);
-		// Scribe's, Knowledge Base's and the sign-in-only apps' exist only
-		// when configured.
+		// Scribe's and the sign-in-only apps' exist only when configured.
 		if (!client && isOptionalClientId(clientId)) continue;
 		if (!client) throw new Error(`Static client ${clientId} is missing`);
 		const metadata = client.metadata();

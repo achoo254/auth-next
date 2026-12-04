@@ -94,9 +94,8 @@ export async function signUp(page: Page, user: TestUser): Promise<void> {
 }
 
 /**
- * The new account's welcome screen: one suggested app (Knowledge Base, the
- * only optional app the e2e IdP configures and the shared pairing of Localman
- * and /account) opens in a new tab with the cross-sell tags, and the button
+ * The new account's welcome screen: one suggested app (Chat, the shared
+ * pairing of Localman and /account) opens in a new tab with the cross-sell tags, and the button
  * finishes the sign-in back to the app.
  */
 export async function continuePastWelcome(page: Page): Promise<void> {

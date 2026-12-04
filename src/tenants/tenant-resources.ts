@@ -11,8 +11,6 @@ export interface TenantResources {
 	readonly tunnel: string;
 	readonly chatMcp: string;
 	readonly scribeMcp: string;
-	/** Knowledge Base MCP; only the Tunelo agent may target it. */
-	readonly kbMcp: string;
 	/** Hành Trình MCP; only the Tunelo agent may target it. */
 	readonly hanhtrinhMcp: string;
 }
@@ -25,7 +23,6 @@ export function resourcesFor(domain: string): TenantResources {
 		tunnel: `https://${hosts.tunnel}`,
 		chatMcp: `https://${hosts.chat}/mcp`,
 		scribeMcp: `https://${hosts.scribe}/mcp`,
-		kbMcp: `https://${hosts.kb}/mcp`,
 		hanhtrinhMcp: `https://${hosts.hanhtrinh}/mcp`,
 	};
 }

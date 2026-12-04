@@ -24,7 +24,6 @@ import {
 } from "../../services.js";
 import {
 	envClientSecrets,
-	envKbClients,
 	envScribeClients,
 	envSignInOnlyApps,
 	envTenant,
@@ -153,7 +152,6 @@ export async function startTestIdp(options: TestIdpOptions): Promise<TestIdp> {
 		chatMobileRedirectUri: env.CHAT_MOBILE_REDIRECT_URI,
 		scribeClients: envScribeClients(env),
 		signInOnlyApps: envSignInOnlyApps(env),
-		kbClients: envKbClients(env),
 		clientSecrets: envClientSecrets(env),
 		accountStore:
 			options.interactions === "real"

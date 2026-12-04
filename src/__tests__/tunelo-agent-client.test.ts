@@ -20,7 +20,6 @@ import {
 import { hasHardCap } from "../oidc/sliding-grants.js";
 import {
 	envClientSecrets,
-	envKbClients,
 	envScribeClients,
 	envSignInOnlyApps,
 	envTenant,
@@ -67,13 +66,15 @@ async function deviceAuthorization(
 		.catch((error: { error?: string }) => error.error ?? "error");
 }
 
-const FIVE = [
+const FOUR = [
 	RESOURCES.tunnel,
 	RESOURCES.chatMcp,
 	RESOURCES.localmanMcp,
-	RESOURCES.kbMcp,
 	RESOURCES.hanhtrinhMcp,
 ];
+
+/** The old Knowledge Base MCP resource, removed now the KB lives in Chat. */
+const OLD_KB_MCP = `https://kb.${PRIMARY_TEST_TENANT.domain}/mcp`;
 
 describe("tunelo-agent leaves every other client as it was", () => {
 	it("keeps the DCR scopes and the scopes of tunelo-cli, tunelo-web, chat-web, localman-web", async () => {
@@ -115,7 +116,6 @@ describe("tunelo-agent leaves every other client as it was", () => {
 			env.CHAT_MOBILE_REDIRECT_URI,
 			envScribeClients(env),
 			envSignInOnlyApps(env),
-			envKbClients(env),
 		);
 		// Every static client is built, optional ones included.
 		expect(clients.map((entry) => entry.client_id).sort()).toEqual(
@@ -176,13 +176,13 @@ describe("Knowledge Base scopes on the Chat MCP resource", () => {
 });
 
 describe("tunelo-agent client", () => {
-	it("is a public device client for tunnel, Chat, Localman, Knowledge Base and Hành Trình MCP with an explicit scope list", async () => {
+	it("is a public device client for tunnel, Chat, Localman and Hành Trình MCP with an explicit scope list", async () => {
 		const metadata = await metadataOf(AGENT);
 		expect(metadata).toMatchObject({
 			application_type: "native",
 			token_endpoint_auth_method: "none",
 			grant_types: [DEVICE_CODE_GRANT, "refresh_token"],
-			allowed_resources: FIVE,
+			allowed_resources: FOUR,
 		});
 		expect(String(metadata.scope).split(" ").sort()).toEqual(
 			[
@@ -208,16 +208,24 @@ describe("tunelo-agent client", () => {
 		);
 	});
 
-	it("gets kb:read and kb:write, and nothing else, on the Knowledge Base MCP resource", () => {
+	it("has no Knowledge Base MCP resource any more: the KB scopes ride on Chat MCP", async () => {
 		const policy = createResourcePolicy(RESOURCES);
-		expect(RESOURCES.kbMcp).toBe(
-			`https://kb.${PRIMARY_TEST_TENANT.domain}/mcp`,
-		);
-		expect(policy.resourceServerInfo(RESOURCES.kbMcp, AGENT)).toMatchObject({
-			scope: "kb:read kb:write",
-			audience: RESOURCES.kbMcp,
-			accessTokenFormat: "jwt",
-		});
+		expect(policy.isResourceIndicator(OLD_KB_MCP)).toBe(false);
+		expect(Object.values(RESOURCES)).not.toContain(OLD_KB_MCP);
+		expect(
+			await deviceAuthorization(AGENT, "openid kb:read kb:write", [OLD_KB_MCP]),
+		).toBe("invalid_target");
+		expect(
+			await deviceAuthorization(AGENT, "openid chat:read kb:read", [
+				...FOUR,
+				OLD_KB_MCP,
+			]),
+		).toBe("invalid_target");
+		expect(
+			String(policy.resourceServerInfo(RESOURCES.chatMcp, AGENT).scope).split(
+				" ",
+			),
+		).toEqual(expect.arrayContaining(["kb:read", "kb:write"]));
 		expect(SUPPORTED_SCOPES).toEqual(
 			expect.arrayContaining(["kb:read", "kb:write"]),
 		);
@@ -246,22 +254,12 @@ describe("tunelo-agent client", () => {
 		expect(hasHardCap(AGENT)).toBe(false);
 	});
 
-	it("starts a device login for the five resources", async () => {
+	it("starts a device login for the four resources", async () => {
 		expect(
 			await deviceAuthorization(
 				AGENT,
 				"openid offline_access tunnels:open chat:read machines:write mock:read kb:read kb:write ht:read ht:write",
-				FIVE,
-			),
-		).toBe("accepted");
-	});
-
-	it("still starts the device login of an agent that does not know Knowledge Base", async () => {
-		expect(
-			await deviceAuthorization(
-				AGENT,
-				"openid offline_access tunnels:open chat:read machines:write mock:read",
-				FIVE.slice(0, 3),
+				FOUR,
 			),
 		).toBe("accepted");
 	});
@@ -271,7 +269,7 @@ describe("tunelo-agent client", () => {
 			await deviceAuthorization(
 				AGENT,
 				"openid offline_access tunnels:open chat:read machines:write mock:read kb:read kb:write",
-				FIVE.slice(0, 4),
+				FOUR.slice(0, 3),
 			),
 		).toBe("accepted");
 	});
@@ -280,7 +278,7 @@ describe("tunelo-agent client", () => {
 		"refuses %s",
 		async (scope) => {
 			expect(
-				await deviceAuthorization(AGENT, `openid chat:read ${scope}`, FIVE),
+				await deviceAuthorization(AGENT, `openid chat:read ${scope}`, FOUR),
 			).toBe("invalid_scope");
 		},
 	);

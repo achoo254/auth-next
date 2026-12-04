@@ -13,7 +13,7 @@ const REQUIRED = {
 /**
  * Settings of domain tenants, self-hosting and Scribe on tenants, gone
  * with them, and of retired apps' clients (Web Nhanh, Tử Vi, Clip, Chùa
- * Nhỏ). Production's .env may still hold them for a while after the release
+ * Nhỏ, the old Knowledge Base). Production's .env may still hold them for a while after the release
  * that removed them, even with values the old checks refused (a URL without
  * its client secret, a secret too short).
  */
@@ -38,6 +38,10 @@ const REMOVED_SETTINGS = {
 	CLIP_WEB_CLIENT_SECRET: "short",
 	CHUANHO_WEB_URL: "https://chuanho.hoandat.com",
 	CHUANHO_WEB_CLIENT_SECRET: "c".repeat(32),
+	KB_WEB_URL: "https://kb.hoandat.com",
+	KB_WEB_CLIENT_SECRET: "short",
+	KB_WEB_DEV_URL: "http://10.0.0.2:5321",
+	KB_WEB_DEV_CLIENT_SECRET: "k".repeat(32),
 };
 
 describe("parseEnv after domain tenants were removed", () => {

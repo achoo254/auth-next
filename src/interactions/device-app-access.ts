@@ -18,9 +18,9 @@ const APPS: readonly {
 	readonly scopes: readonly string[];
 }[] = [
 	{ id: "tunelo", name: "Tunelo", scopes: TUNNEL_SCOPES },
-	{ id: "chat", name: "Chat", scopes: CHAT_MCP_SCOPES },
+	// The Knowledge Base lives in Chat, so its scopes belong to the Chat row.
+	{ id: "chat", name: "Chat", scopes: [...CHAT_MCP_SCOPES, ...KB_MCP_SCOPES] },
 	{ id: "localman", name: "Localman", scopes: LOCALMAN_MCP_SCOPES },
-	{ id: "kb", name: "Knowledge Base", scopes: KB_MCP_SCOPES },
 	{ id: "hanhtrinh", name: "Hành Trình", scopes: HANHTRINH_MCP_SCOPES },
 ];
 
@@ -29,10 +29,9 @@ const APP_SCOPES: ReadonlySet<string> = new Set(
 );
 
 /**
- * The Tunelo agent gets one grant for tunnels, Chat, Localman, Knowledge Base
- * and Hành Trình, so approving a code someone else started would hand them
- * all five. Its
- * device login is guarded harder: the link with the code filled in only
+ * The Tunelo agent gets one grant for tunnels, Chat (its Knowledge Base
+ * included), Localman and Hành Trình, so approving a code someone else
+ * started would hand them all four. Its device login is guarded harder: the link with the code filled in only
  * works from the IP that asked for the code (elsewhere the user types the
  * code shown in the machine's terminal), and the approval page lists access
  * app by app, puts the requesting machine and IP next to the question and

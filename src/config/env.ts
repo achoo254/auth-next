@@ -11,7 +11,6 @@ import {
 	integrationEnvShape,
 } from "./integrations-env.js";
 import { iosEnvShape } from "./ios-env.js";
-import { KB_URL_KEYS, checkKbGroups, kbEnvShape } from "./kb-env.js";
 import { checkScribeDevGroup, scribeEnvShape } from "./scribe-env.js";
 import {
 	SIGN_IN_ONLY_URL_KEYS,
@@ -57,7 +56,6 @@ const PRODUCTION_URLS = [
 const OPTIONAL_PRODUCTION_URLS = [
 	"AUDIT_EVENTS_URL",
 	...SIGN_IN_ONLY_URL_KEYS,
-	...KB_URL_KEYS,
 ] as const;
 
 const envSchema = z
@@ -156,7 +154,6 @@ const envSchema = z
 		...appleEnvShape,
 		...scribeEnvShape,
 		...signInOnlyEnvShape,
-		...kbEnvShape,
 		...iosEnvShape,
 		...usageEnvShape,
 	})
@@ -165,7 +162,6 @@ const envSchema = z
 		checkAppleGroup(env, ctx);
 		checkScribeDevGroup(env, ctx);
 		checkSignInOnlyGroups(env, ctx);
-		checkKbGroups(env, ctx);
 		if (env.NODE_ENV !== "production") return;
 		for (const key of PRODUCTION_URLS) {
 			if (!isPublicHttpsUrl(env[key])) {

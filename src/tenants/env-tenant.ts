@@ -1,6 +1,5 @@
 import type { Env } from "../config/env.js";
 import type { StaticClientSecrets } from "../oidc/clients.js";
-import type { KbClientsConfig } from "../oidc/kb-clients.js";
 import type { PrimaryAppClientsConfig } from "../oidc/primary-app-clients.js";
 import type { SignInOnlyApps } from "../oidc/sign-in-only-clients.js";
 import type { Tenant } from "./tenant.js";
@@ -17,8 +16,7 @@ export const PRIMARY_TENANT_ID = "primary";
  * `TENANT_DOMAIN` (resources and audiences follow from it), its web apps
  * `LOCALMAN_WEB_URL`, `TUNELO_WEB_URL`, `CHAT_WEB_URL` and, once their client
  * secrets are set, `SCRIBE_WEB_URL`, `TIEUDE_WEB_URL` and
- * `HANHTRINH_WEB_URL`. `KB_WEB_URL` configures only the Knowledge Base
- * clients (envKbClients): it moved into Chat and is not a web app here.
+ * `HANHTRINH_WEB_URL`.
  */
 export function envTenant(
 	env: Pick<
@@ -135,33 +133,4 @@ function signInOnlyOrigins(
 	return Object.fromEntries(
 		Object.entries(apps).map(([key, app]) => [key, app.url]),
 	);
-}
-
-/**
- * The primary tenant's Knowledge Base clients, from the environment: each pair
- * counts only when both its origin and its secret are set (parseEnv rejects
- * one alone).
- */
-export function envKbClients(
-	env: Pick<
-		Env,
-		| "KB_WEB_URL"
-		| "KB_WEB_CLIENT_SECRET"
-		| "KB_WEB_DEV_URL"
-		| "KB_WEB_DEV_CLIENT_SECRET"
-	>,
-): KbClientsConfig {
-	return {
-		...(env.KB_WEB_URL && env.KB_WEB_CLIENT_SECRET
-			? { web: { url: env.KB_WEB_URL, secret: env.KB_WEB_CLIENT_SECRET } }
-			: {}),
-		...(env.KB_WEB_DEV_URL && env.KB_WEB_DEV_CLIENT_SECRET
-			? {
-					dev: {
-						url: env.KB_WEB_DEV_URL,
-						secret: env.KB_WEB_DEV_CLIENT_SECRET,
-					},
-				}
-			: {}),
-	};
 }

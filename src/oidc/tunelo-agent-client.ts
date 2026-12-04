@@ -17,11 +17,12 @@ import {
 
 /**
  * The Tunelo machine agent (`tunelo`, repo chat-next): one device
- * login gives the machine one refresh token for five resources (tunnel,
- * Chat MCP, Localman MCP, Knowledge Base MCP, Hành Trình MCP); each refresh
- * names the resource it wants a 15-minute token for. A grant from before a
- * resource was added keeps the resources of its device login: refreshing it
- * for a newer one (Knowledge Base, Hành Trình) is refused (`invalid_target`,
+ * login gives the machine one refresh token for four resources (tunnel,
+ * Chat MCP, Localman MCP, Hành Trình MCP); each refresh names the resource
+ * it wants a 15-minute token for. The Knowledge Base lives in Chat: its
+ * scopes ride on the Chat MCP tokens. A grant from before a resource was
+ * added keeps the resources of its device login: refreshing it for a newer
+ * one (Hành Trình) is refused (`invalid_target`,
  * spending the refresh token), so the agent asks only for resources its
  * device login named. Its grant belongs to the device (`refreshesPerDevice`).
  * Removing the machine in Chat revokes that grant
@@ -72,7 +73,6 @@ export function buildTuneloAgentClients(
 				resources.tunnel,
 				resources.chatMcp,
 				resources.localmanMcp,
-				resources.kbMcp,
 				resources.hanhtrinhMcp,
 			],
 		},

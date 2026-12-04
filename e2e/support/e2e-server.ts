@@ -27,7 +27,6 @@ import {
 } from "../../src/services.js";
 import {
 	envClientSecrets,
-	envKbClients,
 	envScribeClients,
 	envSignInOnlyApps,
 	envTenant,
@@ -65,9 +64,6 @@ const env = parseEnv({
 	TUNELO_WEB_CLIENT_SECRET: randomBytes(32).toString("base64url"),
 	CHAT_WEB_CLIENT_SECRET: randomBytes(32).toString("base64url"),
 	LOCALMAN_WEB_URL: E2E_TOOLS,
-	// The one app a new account is welcomed with (a link only, never opened).
-	KB_WEB_URL: "https://kb.hoandat.com",
-	KB_WEB_CLIENT_SECRET: randomBytes(32).toString("base64url"),
 	LOG_LEVEL: process.env.E2E_LOG_LEVEL ?? "warn",
 	...FAKE_UPSTREAM_ENV,
 });
@@ -87,7 +83,6 @@ const provider = createProvider({
 	chatMobileRedirectUri: env.CHAT_MOBILE_REDIRECT_URI,
 	scribeClients: envScribeClients(env),
 	signInOnlyApps: envSignInOnlyApps(env),
-	kbClients: envKbClients(env),
 	clientSecrets: envClientSecrets(env),
 	accountStore: accounts,
 	logger,

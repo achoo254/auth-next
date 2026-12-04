@@ -36,7 +36,7 @@ ID token mặc định ký **ES256**. Discovery quảng bá `id_token_signing_al
 |---|---|---|---|---|---|
 | `localman-web` | confidential (`client_secret_basic`) | Code + PKCE, refresh (gắn phiên IdP), **token exchange** | `openid profile email telegram` + scope API Localman (không có `offline_access`) | `https://localman.hoandat.com` (chỉ khi xin scope API); đổi được token `https://tunnel.hoandat.com` | `https://localman.hoandat.com/auth/backchannel-logout` |
 | `tunelo-cli` | public (`none`) | Device flow, refresh | `openid offline_access tunnels:open tunnels:read` | `https://tunnel.hoandat.com` | không |
-| `tunelo-agent` | public, native (`none`) | Device flow, refresh (theo thiết bị, không trần 90 ngày; mục 7) | `openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write ht:read ht:write ht:money` (không bao giờ có `bots:*`, `credentials:write`) | một trong năm, theo `resource` của từng lần refresh: `https://tunnel.hoandat.com`, `https://chat.hoandat.com/mcp`, `https://localman.hoandat.com/mcp`, `https://kb.hoandat.com/mcp`, `https://hanhtrinh.hoandat.com/mcp` | không |
+| `tunelo-agent` | public, native (`none`) | Device flow, refresh (theo thiết bị, không trần 90 ngày; mục 7) | `openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write ht:read ht:write ht:money` (không bao giờ có `bots:*`, `credentials:write`) | một trong bốn, theo `resource` của từng lần refresh: `https://tunnel.hoandat.com`, `https://chat.hoandat.com/mcp`, `https://localman.hoandat.com/mcp`, `https://hanhtrinh.hoandat.com/mcp` (`https://kb.hoandat.com/mcp` đã gỡ 04/12/2026: xin là `invalid_target`) | không |
 | `tunelo-web` | confidential (`client_secret_basic`) | Code + PKCE, refresh (gắn phiên IdP) | `openid profile email tunnels:open tunnels:read` (không có `offline_access`; trang web Tunelo xin `openid profile`) | `https://tunnel.hoandat.com` | `https://tunnel.hoandat.com/auth/backchannel-logout` |
 | `chat-web` | confidential (`client_secret_basic`) | Code + PKCE, refresh (gắn phiên IdP) | `openid profile email` (không có `offline_access`) | không có: access token opaque chỉ dùng cho userinfo | `https://chat.hoandat.com/auth/backchannel-logout` |
 | `chat-mobile` | public, native (`none`) | Code + PKCE qua trình duyệt hệ thống, refresh (theo thiết bị, mục 8) | `openid profile email` | không có | không |
@@ -44,8 +44,6 @@ ID token mặc định ký **ES256**. Discovery quảng bá `id_token_signing_al
 | `scribe-mobile` | public, native (`none`) | Code + PKCE qua trình duyệt hệ thống, refresh (theo thiết bị, mục 8) | `openid profile email` | không có | không |
 | `scribe-web-dev` (tuỳ chọn) | confidential (`client_secret_basic`) | Code + PKCE cho dev local, redirect loopback khớp đúng cổng | `openid profile email` | không có | không |
 | `tieude-web`, `hanhtrinh-web` (mỗi client khi có cả `<APP>_WEB_URL` và `<APP>_WEB_CLIENT_SECRET`, `<APP>` là `TIEUDE`, `HANHTRINH`) | confidential (`client_secret_basic`) | Code + PKCE, **không refresh** (chỉ `authorization_code`); redirect `${<APP>_WEB_URL}/auth/callback`, post-logout `${<APP>_WEB_URL}/` | `tieude-web`: `openid` (chỉ cần `sub`); `hanhtrinh-web`: `openid profile email` (tên, ảnh, email đọc ở userinfo cho menu tài khoản; không có trang consent, kể cả khi grant cũ chỉ có `openid`) | không có (app tự giữ cookie; access token opaque chỉ dùng cho userinfo) | không |
-| `kb-web` (khi có cả `KB_WEB_URL` và `KB_WEB_CLIENT_SECRET`) | confidential (`client_secret_basic`) | Code + PKCE, **không refresh** (chỉ `authorization_code`); redirect `${KB_WEB_URL}/auth/callback`, post-logout `${KB_WEB_URL}/` | `openid profile email` (không có trang consent) | không có | `${KB_WEB_URL}/auth/backchannel-logout` |
-| `kb-web-dev` (tuỳ chọn, cả `KB_WEB_DEV_URL` và `KB_WEB_DEV_CLIENT_SECRET`) | confidential (`client_secret_basic`) | Code + PKCE cho dev local, redirect `${KB_WEB_DEV_URL}/auth/callback` loopback khớp đúng cổng, không refresh | `openid profile email` | không có | không |
 | `account-ios` | public, native (`none`) | Code + PKCE qua `ASWebAuthenticationSession`, refresh (theo thiết bị, giữ trần 90 ngày), `require_auth_time` | `openid profile email account` | không có: token opaque cho `/api/account` (mục 13) | không |
 | client MCP (DCR) | public hoặc confidential | Code + PKCE, refresh (gắn phiên IdP) | mặc định `mock:read mock:write client:read client:write client:send chat:read chat:write bots:read bots:write scribe:read`; thêm `credentials:write`, `bots:admin` chỉ khi khai rõ lúc đăng ký; `offline_access` bị bỏ qua (mục 9) | luôn cả ba: `https://localman.hoandat.com/mcp`, `https://chat.hoandat.com/mcp` và `https://scribe.hoandat.com/mcp` | không được khai |
 | `hoandat-account` | nội bộ IdP | không dùng ngoài IdP | | | |
@@ -59,9 +57,8 @@ Redirect URI: `${LOCALMAN_WEB_URL}/auth/callback`, `${TUNELO_WEB_URL}/auth/callb
 | API Localman | `https://localman.hoandat.com` | `mock:*`, `client:*` |
 | MCP của Localman | `https://localman.hoandat.com/mcp` | `mock:*`, `client:*`, `credentials:write`; `machines:write` chỉ cho `tunelo-agent` |
 | API Tunelo | `https://tunnel.hoandat.com` | `tunnels:open`, `tunnels:read` |
-| MCP của Chat | `https://chat.hoandat.com/mcp` | `chat:read`, `chat:write`, `bots:read`, `bots:write`, `bots:admin`; `machines:write`, `kb:read`, `kb:write` chỉ cho `tunelo-agent` (Knowledge Base nằm trong Chat từ 12/2026; không công bố trong metadata của Chat MCP) |
+| MCP của Chat | `https://chat.hoandat.com/mcp` | `chat:read`, `chat:write`, `bots:read`, `bots:write`, `bots:admin`; `machines:write`, `kb:read`, `kb:write` chỉ cho `tunelo-agent` (Knowledge Base nằm trong Chat từ 12/2026, tài nguyên riêng `https://kb.hoandat.com/mcp` và client `kb-web`, `kb-web-dev` đã gỡ 04/12/2026; không công bố trong metadata của Chat MCP) |
 | MCP của Scribe | `https://scribe.hoandat.com/mcp` | `scribe:read` (chỉ đọc) |
-| MCP của Knowledge Base | `https://kb.hoandat.com/mcp` | `kb:read`, `kb:write`; chỉ `tunelo-agent` được xin (client MCP đăng ký động không có) |
 | MCP của Hành Trình | `https://hanhtrinh.hoandat.com/mcp` | `ht:read`, `ht:write`, `ht:money` (xem và sửa số tiền: thu nhập, lương, mục tiêu thu nhập; máy chỉ xin khi chủ máy bật); chỉ `tunelo-agent` được xin (client MCP đăng ký động không có) |
 
 **Scope API và câu hiện trên trang consent** (nguồn: `SCOPE_TEXT` trong `src/interactions/consent-page.ts`; danh sách "Ứng dụng đã cấp quyền" ở `/account` dùng cùng câu):
@@ -252,20 +249,19 @@ const tokens = await oidc.pollDeviceAuthorizationGrant(cli, device);
 - Trang duyệt luôn hỏi "Cho phép `tunelo` trên máy <device_name>?"; đã đăng nhập IdP thì không phải đăng nhập lại. Mỗi máy một grant, thu hồi từng máy ở `/account`.
 - Lưu refresh token với quyền file `0600`. `tunelo logout`: gọi `revocation_endpoint` với refresh token rồi xoá file.
 
-**Tiến trình máy Tunelo (`tunelo-agent`)**: một device login cho năm tài nguyên, một refresh token.
+**Tiến trình máy Tunelo (`tunelo-agent`)**: một device login cho bốn tài nguyên, một refresh token.
 
 ```ts
 const TUNNEL = "https://tunnel.hoandat.com";
 const CHAT = "https://chat.hoandat.com/mcp";
 const LOCALMAN = "https://localman.hoandat.com/mcp";
-const KB = "https://kb.hoandat.com/mcp";
 const HANHTRINH = "https://hanhtrinh.hoandat.com/mcp";
 const agent = await oidc.discovery(new URL(ISSUER), "tunelo-agent", {}, oidc.None());
 const body = new URLSearchParams({
 	scope: "openid offline_access tunnels:open tunnels:read chat:read chat:write machines:write mock:read mock:write client:read client:write client:send kb:read kb:write ht:read ht:write",
 	device_name: os.hostname().slice(0, 64),
 });
-for (const r of [TUNNEL, CHAT, LOCALMAN, KB, HANHTRINH]) body.append("resource", r);
+for (const r of [TUNNEL, CHAT, LOCALMAN, HANHTRINH]) body.append("resource", r);
 const device = await oidc.initiateDeviceAuthorization(agent, body);
 // Mở verification_uri_complete trong trình duyệt của chính máy này; luôn in user_code cho trường hợp khác IP (SSH).
 console.log(`Mở ${device.verification_uri_complete} hoặc ${device.verification_uri} và nhập mã ${device.user_code}`);
@@ -275,9 +271,9 @@ const tokens = await oidc.pollDeviceAuthorizationGrant(agent, device, { resource
 const chat = await oidc.refreshTokenGrant(agent, tokens.refresh_token, { resource: CHAT });
 ```
 
-- Device authorization gửi **đủ năm** `resource` và scope ở bảng mục 2. Refresh chỉ đổi được sang tài nguyên đã nằm trong device login; thiếu thì phải đăng nhập lại. Máy đăng nhập trước khi có Knowledge Base (25/11/2026) giữ grant ba tài nguyên: tunnel, Chat, Localman vẫn refresh như cũ, còn refresh sang `KB` bị `invalid_target` **và đốt refresh token**. Máy đăng nhập trước khi có Hành Trình (29/11/2026) giữ grant không có `HANHTRINH`: các tài nguyên cũ vẫn refresh, refresh sang `HANHTRINH` bị `invalid_target` và đốt refresh token như trên. Agent phải nhớ những tài nguyên đã xin lúc device login và chỉ refresh sang `KB` hay `HANHTRINH` khi có nó; thiếu thì báo người dùng chạy `tunelo login`, không thử refresh.
+- Device authorization gửi **đủ bốn** `resource` và scope ở bảng mục 2. Refresh chỉ đổi được sang tài nguyên đã nằm trong device login; thiếu thì phải đăng nhập lại. Máy đăng nhập trước khi có Hành Trình (29/11/2026) giữ grant không có `HANHTRINH`: các tài nguyên cũ vẫn refresh, refresh sang `HANHTRINH` bị `invalid_target` **và đốt refresh token**. Agent phải nhớ những tài nguyên đã xin lúc device login và chỉ refresh sang `HANHTRINH` khi có nó; thiếu thì báo người dùng chạy `tunelo login`, không thử refresh. Tài nguyên `https://kb.hoandat.com/mcp` đã gỡ 04/12/2026: xin nó (lúc device login hay refresh) là `invalid_target`.
 - **Mọi request ở token endpoint phải có `resource`**, cả lần đổi `device_code` lẫn mỗi lần refresh. Grant có nhiều tài nguyên nên request không có `resource` không chọn được tài nguyên nào (kể cả khi chỉ xin `scope` của một tài nguyên) và nhận `invalid_target`. Lỗi đó **vẫn tiêu token**: `device_code` đã được duyệt bị đốt (lần đổi sau nhận `invalid_grant`, người dùng phải duyệt lại), refresh token bị đốt (lần sau nhận `invalid_grant`, máy phải đăng nhập lại). Tài nguyên ngoài device login hay ngoài danh sách cũng vậy. Chỉ xin đúng các tài nguyên trên.
-- Mỗi refresh nhận JWT 15 phút có đúng `aud` đã xin, scope lọc theo tài nguyên (`machines:write` chỉ có trong token Chat và Localman; `kb:read kb:write` có trong token Chat của máy đăng nhập từ 02/12/2026, máy đăng nhập trước đó phải `tunelo login` lại mới có; token Knowledge Base chỉ có `kb:read kb:write`, token Hành Trình chỉ có `ht:read ht:write`).
+- Mỗi refresh nhận JWT 15 phút có đúng `aud` đã xin, scope lọc theo tài nguyên (`machines:write` chỉ có trong token Chat và Localman; `kb:read kb:write` có trong token Chat của máy đăng nhập từ 02/12/2026, máy đăng nhập trước đó phải `tunelo login` lại mới có; token Hành Trình chỉ có `ht:read ht:write`).
 - Một refresh token dùng chung cho mọi tài nguyên nên mọi refresh đi qua một khoá duy nhất (mục 8); hai refresh song song cho hai tài nguyên sẽ thu hồi cả grant.
 - Link điền sẵn mã chỉ dùng được từ cùng IP: response device authorization của `tunelo-agent` có `verification_uri_complete` như client khác, nhưng trang mở từ link chỉ nhận mã điền sẵn khi IP trình duyệt trùng IP máy đã xin mã (dạng `::ffff:` của IPv4 coi là một). Khác IP (máy qua SSH, link bị gửi sang người khác) thì trang hiện ô gõ mã kèm câu "Mã đang hiện trong terminal của máy bạn muốn kết nối", nên agent luôn phải in `user_code`. Lý do: grant này là quyền mạnh nhất hệ thống (tunnel, Chat, Localman, thêm máy); link điền sẵn bị chuyển tiếp không được trao nó. Cùng NAT (cùng mạng gia đình/công ty) vẫn lọt: chấp nhận.
 - Mọi access token JWT của `tunelo-agent` mang claim `grant_id` (id grant của lần đăng nhập đó, giữ nguyên qua các lần refresh). Không phải credential; Chat đọc nó cùng `sub` khi máy đăng ký.

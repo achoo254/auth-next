@@ -8,7 +8,6 @@ import { createProvider } from "../oidc/provider.js";
 import { type AppServices, createServices } from "../services.js";
 import {
 	envClientSecrets,
-	envKbClients,
 	envScribeClients,
 	envSignInOnlyApps,
 	envTenant,
@@ -46,7 +45,6 @@ export function buildPrimaryRuntime(
 		chatMobileRedirectUri: env.CHAT_MOBILE_REDIRECT_URI,
 		scribeClients: envScribeClients(env),
 		signInOnlyApps: envSignInOnlyApps(env),
-		kbClients: envKbClients(env),
 		clientSecrets: envClientSecrets(env),
 		accountStore: accounts,
 		logger,

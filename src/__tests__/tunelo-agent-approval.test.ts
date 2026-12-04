@@ -48,7 +48,7 @@ function agentApproval(
 
 describe("tunelo-agent approval page", () => {
 	it.each(LOCALES)(
-		"lists the five apps, the requesting machine and IP, and the warning in %s",
+		"lists the four apps, the requesting machine and IP, and the warning in %s",
 		(locale) => {
 			const page = agentApproval(locale, { approverIp: MACHINE_IP });
 			expect(page).toContain("<code>tunelo</code>");
@@ -60,11 +60,17 @@ describe("tunelo-agent approval page", () => {
 			expect(page).toContain('data-id="device-agent-warning"');
 			expect(page).toContain(shown("device.approve.agentWarning", locale));
 			expect(page).toContain(shown("device.agent.purpose", locale));
-			for (const app of ["tunelo", "chat", "localman", "kb", "hanhtrinh"]) {
+			for (const app of ["tunelo", "chat", "localman", "hanhtrinh"]) {
 				expect(page).toContain(`data-id="device-app-${app}"`);
 			}
-			expect(page).toContain(shown("scope.kbRead", locale));
-			expect(page).toContain(shown("scope.kbWrite", locale));
+			// The Knowledge Base lives in Chat: its scopes are in the Chat row.
+			expect(page).not.toContain('data-id="device-app-kb"');
+			const chatRow = page.slice(
+				page.indexOf('data-id="device-app-chat-scopes"'),
+				page.indexOf('data-id="device-group-localman"'),
+			);
+			expect(chatRow).toContain(shown("scope.kbRead", locale));
+			expect(chatRow).toContain(shown("scope.kbWrite", locale));
 			expect(page).toContain(shown("scope.htRead", locale));
 			expect(page).toContain(shown("scope.htWrite", locale));
 			expect(page).toContain(shown("scope.machinesWrite", locale));

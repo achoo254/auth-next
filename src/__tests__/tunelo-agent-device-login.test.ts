@@ -6,7 +6,7 @@ import { type TestIdp, startTestIdp } from "./helpers/test-idp.js";
 import { RESOURCES } from "./helpers/test-tenant.js";
 import { approveAgent } from "./helpers/tunelo-agent-login.js";
 
-const { tunnel, chatMcp, localmanMcp, kbMcp, hanhtrinhMcp } = RESOURCES;
+const { tunnel, chatMcp, localmanMcp, hanhtrinhMcp } = RESOURCES;
 
 let idp: TestIdp;
 
@@ -45,18 +45,16 @@ describe("tunelo-agent device login on the real pages", () => {
 		expect(approvalPage).not.toContain('data-id="device-ip-mismatch"');
 		expect(approvalPage).toContain('data-id="device-agent-warning"');
 		expect(approvalPage).toContain('data-id="device-app-localman"');
-		expect(approvalPage).toContain('data-id="device-app-kb"');
+		// The Knowledge Base lives in Chat: its scopes sit in the Chat row.
+		expect(approvalPage).not.toContain('data-id="device-app-kb"');
+		expect(approvalPage).toMatch(
+			/data-id="device-app-chat-scopes">(?:(?!<\/ul>).)*Knowledge Base/s,
+		);
 		expect(approvalPage).toContain('data-id="device-app-hanhtrinh"');
 
-		// The real consent page granted all five resources.
+		// The real consent page granted all four resources.
 		let latest = refreshToken;
-		for (const resource of [
-			chatMcp,
-			localmanMcp,
-			kbMcp,
-			hanhtrinhMcp,
-			tunnel,
-		]) {
+		for (const resource of [chatMcp, localmanMcp, hanhtrinhMcp, tunnel]) {
 			const next = await client.refreshTokenGrant(agent, latest, {
 				resource,
 			});

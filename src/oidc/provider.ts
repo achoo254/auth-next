@@ -25,7 +25,6 @@ import {
 	promptValuesSupported,
 } from "./interaction-policy.js";
 import { SIGNING_ALG, type SigningJwks, idTokenSigningAlgs } from "./jwks.js";
-import type { KbClientsConfig } from "./kb-clients.js";
 import { createMongoAdapterFactory } from "./mongo-adapter.js";
 import type { PrimaryAppClientsConfig } from "./primary-app-clients.js";
 import { buildProviderFeatures } from "./provider-features.js";
@@ -97,7 +96,6 @@ export interface ProviderDependencies {
 	/** The sign-in-only apps' web clients (Tiểu Đệ, Hành Trình); primary tenant only. */
 	readonly signInOnlyApps?: SignInOnlyApps;
 	/** Knowledge Base's web and development clients; primary tenant only. */
-	readonly kbClients?: KbClientsConfig;
 	readonly accountStore: AccountStore;
 	readonly logger: Logger;
 }
@@ -146,7 +144,6 @@ export function buildProviderConfiguration(
 			deps.chatMobileRedirectUri,
 			deps.scribeClients,
 			deps.signInOnlyApps ?? {},
-			deps.kbClients,
 		),
 		findAccount: createFindAccount(accountStore),
 		jwks: { keys: jwks.keys.map((key) => ({ ...key })) },
